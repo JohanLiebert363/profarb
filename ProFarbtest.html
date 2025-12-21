@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>U Bojama je Razlika</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+  --bg:#0b0f14;
+  --glass:rgba(255,255,255,.08);
+  --glass-strong:rgba(255,255,255,.14);
+  --border:rgba(255,255,255,.18);
+  --text:#ffffff;
+  --soft:#b6bcc8;
+  --accent:#60a5fa;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,sans-serif;
+  background:radial-gradient(circle at top,#111827,var(--bg));
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* CURSOR */
+#cursor{
+  position:fixed;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle, rgba(96,165,250,.35), transparent 70%);
+  transform:translate(-50%,-50%);
+  z-index:3000;
+  mix-blend-mode:screen;
+}
+
+/* NAV */
+nav{
+  position:fixed;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--glass);
+  backdrop-filter:blur(18px);
+  border:1px solid var(--border);
+  padding:14px 30px;
+  border-radius:999px;
+  display:flex;
+  gap:22px;
+  z-index:1000;
+  animation:navIn 1s ease;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:500;
+  opacity:.85;
+  transition:.3s;
+}
+nav a:hover{opacity:1;color:var(--accent)}
+
+/* HERO */
+header{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+}
+header::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%,rgba(96,165,250,.2),transparent 40%),
+    radial-gradient(circle at 80% 80%,rgba(255,255,255,.05),transparent 40%);
+}
+.hero{
+  position:relative;
+  max-width:900px;
+  padding:20px;
+  animation:fadeUp 1.2s ease forwards;
+}
+.hero h1{
+  font-size:clamp(2.8rem,6vw,4.2rem);
+  margin-bottom:20px;
+}
+.hero p{
+  font-size:1.25rem;
+  color:var(--soft);
+}
+.hero a{
+  display:inline-block;
+  margin-top:30px;
+  padding:14px 36px;
+  border-radius:999px;
+  background:var(--accent);
+  color:#081018;
+  font-weight:600;
+  text-decoration:none;
+  transition:.3s;
+}
+.hero a:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px rgba(96,165,250,.4);
+}
+
+/* SECTIONS */
+section{
+  max-width:1200px;
+  margin:auto;
+  padding:120px 20px;
+  opacity:0;
+  transform:translateY(60px);
+  transition:1s cubic-bezier(.2,.8,.2,1);
+}
+section.visible{
+  opacity:1;
+  transform:none;
+}
+h2{
+  font-size:2.4rem;
+  text-align:center;
+  margin-bottom:60px;
+}
+
+/* CARDS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:28px;
+}
+.card{
+  background:var(--glass);
+  backdrop-filter:blur(18px);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:32px;
+  transition:.4s;
+}
+.card:hover{
+  background:var(--glass-strong);
+  transform:translateY(-8px) scale(1.02);
+}
+.card p{color:var(--soft)}
+
+/* WHY */
+ul{
+  max-width:600px;
+  margin:auto;
+  list-style:none;
+  padding:0;
+}
+ul li{
+  padding:14px 0;
+  font-size:1.1rem;
+  color:var(--soft);
+}
+ul li::before{
+  content:"✓";
+  color:var(--accent);
+  margin-right:10px;
+}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+.gallery img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:22px;
+  cursor:pointer;
+  transition:.4s;
+}
+.gallery img:hover{transform:scale(1.06)}
+
+/* LIGHTBOX */
+#lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:2000;
+}
+#lightbox img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:20px;
+}
+
+/* BLOG */
+article{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:30px;
+  margin-bottom:24px;
+}
+article p{color:var(--soft)}
+
+/* CONTACT */
+.contact{
+  max-width:500px;
+  margin:auto;
+  display:grid;
+  gap:18px;
+}
+.contact input,.contact textarea{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  color:white;
+}
+.contact button{
+  background:var(--accent);
+  border:none;
+  padding:14px;
+  border-radius:999px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* REVIEWS */
+blockquote{
+  max-width:700px;
+  margin:30px auto;
+  padding:24px;
+  background:var(--glass);
+  border-left:4px solid var(--accent);
+  border-radius:14px;
+  color:var(--soft);
+}
+
+/* FOOTER */
+footer{
+  padding:60px 20px;
+  text-align:center;
+  color:var(--soft);
+}
+
+/* FAB */
+.fab{
+  position:fixed;
+  bottom:26px;
+  right:26px;
+  background:#E1306C;
+  padding:18px;
+  border-radius:50%;
+  color:white;
+  font-size:1.6rem;
+  box-shadow:0 8px 24px rgba(0,0,0,.4);
+  z-index:1500;
+  transition:.3s;
+}
+.fab:hover{transform:scale(1.1)}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:none}
+}
+@keyframes navIn{
+  from{opacity:0;transform:translate(-50%,-20px)}
+  to{opacity:1;transform:translate(-50%,0)}
+}
+</style>
+</head>
+
+<body>
+
+<div id="cursor"></div>
+<div id="lightbox" onclick="this.style.display='none'"><img></div>
+
+<nav>
+  <a href="#usluge">Usluge</a>
+  <a href="#zasto">Zašto mi</a>
+  <a href="#galerija">Galerija</a>
+  <a href="#kontakt">Kontakt</a>
+  <a href="#blog">Blog</a>
+</nav>
+
+<header>
+  <div class="hero">
+    <h1>U Bojama je Razlika</h1>
+    <p>Boje koje pričaju priču vašeg nameštaja</p>
+    <a href="#kontakt">Zatraži ponudu</a>
+  </div>
+</header>
+
+<section id="usluge">
+  <h2>Šta radimo</h2>
+  <div class="grid">
+    <div class="card"><h3>Profesionalno farbanje</h3><p>MDF i drvo.</p></div>
+    <div class="card"><h3>Restauracija</h3><p>Vraćamo karakter.</p></div>
+    <div class="card"><h3>Ekološke boje</h3><p>Bezbedne i postojane.</p></div>
+    <div class="card"><h3>Unikatna rešenja</h3><p>Po meri.</p></div>
+  </div>
+</section>
+
+<section id="zasto">
+  <h2>Zašto baš mi</h2>
+  <ul>
+    <li>Iskustvo</li>
+    <li>Ručna izrada</li>
+    <li>Zadovoljni klijenti</li>
+  </ul>
+</section>
+
+<section id="galerija">
+  <h2>Galerija</h2>
+  <div class="gallery">
+    <img src="11.jpg">
+    <img src="12.jpg">
+    <img src="13.jpg">
+  </div>
+</section>
+
+<section id="recenzije">
+  <h2>Utisci</h2>
+  <blockquote>“Sto izgleda kao nov.” – Jelena M.</blockquote>
+  <blockquote>“Vrhunska završna obrada.” – Marko V.</blockquote>
+</section>
+
+<section id="blog">
+  <h2>Blog</h2>
+  <article><h3>Kako izabrati boju</h3><p>Boja menja ambijent.</p></article>
+  <article><h3>Saveti iz radionice</h3><p>Očuvajte star nameštaj.</p></article>
+</section>
+
+<section id="kontakt">
+  <h2>Kontakt</h2>
+  <form class="contact">
+    <input placeholder="Ime">
+    <input placeholder="Email">
+    <textarea rows="4" placeholder="Poruka"></textarea>
+    <button>Pošalji</button>
+  </form>
+</section>
+
+<footer>© 2025 U Bojama je Razlika</footer>
+
+<a href="https://www.instagram.com/profesionalno_farbanje" target="_blank" class="fab">
+  <i class="fab fa-instagram"></i>
+</a>
+
+<script>
+/* cursor */
+const cursor=document.getElementById("cursor");
+document.addEventListener("mousemove",e=>{
+  cursor.style.left=e.clientX+"px";
+  cursor.style.top=e.clientY+"px";
+});
+
+/* section reveal */
+const io=new IntersectionObserver(e=>{
+  e.forEach(x=>{if(x.isIntersecting)x.target.classList.add("visible")})
+},{threshold:.2});
+document.querySelectorAll("section").forEach(s=>io.observe(s));
+
+/* lightbox */
+document.querySelectorAll(".gallery img").forEach(img=>{
+  img.onclick=()=>{
+    const lb=document.getElementById("lightbox");
+    lb.style.display="flex";
+    lb.querySelector("img").src=img.src;
+  }
+});
+
+/* parallax hero */
+window.addEventListener("scroll",()=>{
+  const s=window.scrollY;
+  document.querySelector(".hero").style.transform=`translateY(${s*0.15}px)`;
+});
+
+/* magnetic */
+document.querySelectorAll("a,button,.card").forEach(el=>{
+  el.addEventListener("mousemove",e=>{
+    const r=el.getBoundingClientRect();
+    el.style.transform=
+      `translate(${(e.clientX-r.left-r.width/2)/15}px,
+                 ${(e.clientY-r.top-r.height/2)/15}px)`;
+  });
+  el.addEventListener("mouseleave",()=>el.style.transform="");
+});
+</script>
+
+</body>
+</html>
