@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="sr-Latn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Naši radovi — Profesionalno farbanje</title>
+    <meta
+      name="description"
+      content="Galerija radova: farbani kuhinjski frontovi, elementi i nameštaj. Profesionalno farbanje."
+    />
+    <meta name="theme-color" content="#f6ece2" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d1a17'/%3E%3Cpath d='M9 24V8h8a5 5 0 010 10h-8' fill='none' stroke='%23f6ece2' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Hanken+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body class="gallery-page">
+    <a class="skip" href="#sadrzaj">Pređi na sadržaj</a>
+    <header class="site-header" id="top">
+      <a
+        class="wordmark"
+        href="index.html"
+        aria-label="Profesionalno farbanje — početna"
+      >
+        <span class="wordmark__mark" aria-hidden="true"></span>
+        <span>Profesionalno<br />farbanje</span>
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav">
+        <span class="menu-btn__label">Meni</span>
+        <span class="menu-btn__bars" aria-hidden="true"></span>
+      </button>
+      <nav id="nav" class="nav" aria-label="Glavna navigacija">
+        <ul>
+          <li><a href="index.html">Početna</a></li>
+          <li><a href="index.html#usluge">Usluge</a></li>
+          <li><a href="index.html#radovi">Naši radovi</a></li>
+          <li><a href="index.html#o-nama">O nama</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
+        </ul>
+        <a class="btn btn--dark nav__cta" href="index.html#kontakt"
+          >Zatražite ponudu</a
+        >
+      </nav>
+    </header>
+    <main id="sadrzaj">
+      <section class="gal-head">
+        <p class="eyebrow">Naši radovi</p>
+        <h1>Sve fotografije na jednom mestu.</h1>
+        <p>
+          Izbor završenih radova. Još fotografija možete pronaći na
+          <a
+            href="https://www.instagram.com/profesionalno_farbanje"
+            target="_blank"
+            rel="noopener"
+            >Instagram profilu</a
+          >.
+        </p>
+      </section>
+      <section class="gal-grid">
+        <figure class="gal-item reveal">
+          <button
+            type="button"
+            class="work-item__btn"
+            data-full="img/11-1600.webp"
+            data-alt="Kuhinja sa farbanim belim frontovima"
+            aria-label="Uvećaj fotografiju: Kuhinjski frontovi"
+          >
+            <img
+              src="img/11-800.webp"
+              srcset="img/11-800.webp 800w, img/11-1600.webp 1600w"
+              sizes="(min-width:900px) 48vw, 100vw"
+              width="1600"
+              height="901"
+              alt="Kuhinja sa farbanim belim frontovima"
+              loading="lazy"
+            />
+          </button>
+          <figcaption><span>Rad 01</span> Kuhinjski frontovi</figcaption>
+        </figure>
+        <figure class="gal-item reveal">
+          <button
+            type="button"
+            class="work-item__btn"
+            data-full="img/12-1600.webp"
+            data-alt="Farbani element pregrade u dnevnom boravku"
+            aria-label="Uvećaj fotografiju: Element pregrade"
+          >
+            <img
+              src="img/12-800.webp"
+              srcset="img/12-800.webp 800w, img/12-1600.webp 1600w"
+              sizes="(min-width:900px) 48vw, 100vw"
+              width="1600"
+              height="901"
+              alt="Farbani element pregrade u dnevnom boravku"
+              loading="lazy"
+            />
+          </button>
+          <figcaption><span>Rad 02</span> Element pregrade</figcaption>
+        </figure>
+        <figure class="gal-item reveal">
+          <button
+            type="button"
+            class="work-item__btn"
+            data-full="img/13-1600.webp"
+            data-alt="Farbani niski element sa radnom pločom"
+            aria-label="Uvećaj fotografiju: Niski element"
+          >
+            <img
+              src="img/13-800.webp"
+              srcset="img/13-800.webp 800w, img/13-1600.webp 1600w"
+              sizes="(min-width:900px) 48vw, 100vw"
+              width="1600"
+              height="901"
+              alt="Farbani niski element sa radnom pločom"
+              loading="lazy"
+            />
+          </button>
+          <figcaption><span>Rad 03</span> Niski element</figcaption>
+        </figure>
+      </section>
+      <section class="gal-cta">
+        <h2>Imate nešto za farbanje?</h2>
+        <a class="btn btn--accent" href="index.html#kontakt"
+          >Zatražite ponudu</a
+        >
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="footer__top">
+        <p class="footer__brand">Profesionalno<br />farbanje</p>
+        <nav aria-label="Navigacija u podnožju">
+          <ul>
+            <li><a href="index.html">Početna</a></li>
+            <li><a href="index.html#usluge">Usluge</a></li>
+            <li><a href="index.html#radovi">Naši radovi</a></li>
+            <li><a href="index.html#o-nama">O nama</a></li>
+            <li><a href="index.html#kontakt">Kontakt</a></li>
+          </ul>
+        </nav>
+        <address>
+          <a href="tel:+381616115567">+381 61 6115 567</a><br />
+          [email adresa]<br />
+          [adresa / područje rada]
+        </address>
+      </div>
+      <p class="footer__giant" aria-hidden="true">Farbanje</p>
+      <p class="footer__bottom">
+        © <span id="year">2026</span> Profesionalno farbanje. Sva prava
+        zadržana.
+      </p>
+    </footer>
+    <dialog class="lightbox" id="lightbox" aria-label="Uvećana fotografija">
+      <button type="button" class="lightbox__close">Zatvori</button>
+      <img alt="" />
+    </dialog>
+    <script src="main.js" defer></script>
+  </body>
+</html>
