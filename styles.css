@@ -166,7 +166,8 @@ em {
 .site-header.is-scrolled {
   background: rgba(246, 236, 226, 0.94);
   box-shadow: 0 1px 0 var(--line);
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(1px);
+  backdrop-filter: opacity(20%);
 }
 .wordmark {
   display: flex;
