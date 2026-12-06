@@ -1,403 +1,493 @@
-<!DOCTYPE html>
-<html lang="sr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>U Bojama je Razlika</title>
+<!doctype html>
+<html lang="sr-Latn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Profesionalno farbanje — krečenje, gletovanje i završni radovi
+    </title>
+    <meta
+      name="description"
+      content="Profesionalno farbanje: krečenje zidova i plafona, gletovanje, dekorativne tehnike, farbanje stolarije i završni molerski radovi. Zatražite ponudu."
+    />
+    <meta name="theme-color" content="#f6ece2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="sr_RS" />
+    <meta property="og:title" content="Profesionalno farbanje" />
+    <meta
+      property="og:description"
+      content="Boja koja prostoru daje novi karakter."
+    />
+    <meta property="og:image" content="img/11-1600.webp" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d1a17'/%3E%3Cpath d='M9 24V8h8a5 5 0 010 10h-8' fill='none' stroke='%23f6ece2' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Hanken+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HousePainter",
+        "name": "Profesionalno farbanje",
+        "sameAs": ["https://www.instagram.com/profesionalno_farbanje"]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#sadrzaj">Pređi na sadržaj</a>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <header class="site-header" id="top">
+      <a
+        class="wordmark"
+        href="#top"
+        aria-label="Profesionalno farbanje — početna"
+      >
+        <span class="wordmark__mark" aria-hidden="true"></span>
+        <span>Profesionalno<br />farbanje</span>
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav">
+        <span class="menu-btn__label">Meni</span>
+        <span class="menu-btn__bars" aria-hidden="true"></span>
+      </button>
+      <nav id="nav" class="nav" aria-label="Glavna navigacija">
+        <ul>
+          <li><a href="#top">Početna</a></li>
+          <li><a href="#usluge">Usluge</a></li>
+          <li><a href="#radovi">Naši radovi</a></li>
+          <li><a href="#o-nama">O nama</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+        <a class="btn btn--dark nav__cta" href="#kontakt">Zatražite ponudu</a>
+      </nav>
+    </header>
 
-<style>
-:root{
-  --bg:#0b0f14;
-  --glass:rgba(255,255,255,.08);
-  --glass-strong:rgba(255,255,255,.14);
-  --border:rgba(255,255,255,.18);
-  --text:#ffffff;
-  --soft:#b6bcc8;
-  --accent:#60a5fa;
-}
+    <main id="sadrzaj">
+      <section class="hero">
+        <p class="hero__giant" aria-hidden="true">Farbanje</p>
+        <div class="hero__top">
+          <p class="eyebrow">Molerski i farbarski radovi</p>
+          <h1 class="hero__title">
+            <span class="line"><span>Boja koja prostoru daje</span></span>
+            <span class="line"
+              ><span><em>novi karakter.</em></span></span
+            >
+          </h1>
+          <p class="hero__lead">
+            Profesionalno farbanje i završni radovi sa pažnjom posvećenom svakom
+            detalju.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--accent" href="#kontakt">Zatražite ponudu</a>
+            <a class="btn btn--ghost" href="#radovi">Pogledajte naše radove</a>
+          </div>
+        </div>
+        <figure class="hero__frame">
+          <img
+            src="img/11-1600.webp"
+            srcset="img/11-800.webp 800w, img/11-1600.webp 1600w"
+            sizes="(min-width:1200px) 1100px, 90vw"
+            width="1600"
+            height="901"
+            alt="Kuhinja sa farbanim belim frontovima i drvenom radnom pločom"
+            fetchpriority="high"
+          />
+          <figcaption>Farbani kuhinjski frontovi</figcaption>
+        </figure>
+      </section>
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  font-family:Inter,sans-serif;
-  background:radial-gradient(circle at top,#111827,var(--bg));
-  color:var(--text);
-  overflow-x:hidden;
-}
+      <section class="band" aria-label="Fotografija rada">
+        <img
+          src="img/12-1600.webp"
+          srcset="img/12-800.webp 800w, img/12-1600.webp 1600w"
+          sizes="100vw"
+          width="1600"
+          height="901"
+          alt=""
+          loading="lazy"
+        />
+        <p class="band__text reveal">Priprema je <em>pola posla.</em></p>
+      </section>
 
-/* CURSOR */
-#cursor{
-  position:fixed;
-  width:40px;
-  height:40px;
-  border-radius:50%;
-  pointer-events:none;
-  background:radial-gradient(circle, rgba(96,165,250,.35), transparent 70%);
-  transform:translate(-50%,-50%);
-  z-index:3000;
-  mix-blend-mode:screen;
-}
+      <section class="services" id="usluge">
+        <div class="section-head reveal">
+          <p class="eyebrow">01 — Usluge</p>
+          <h2>Od pripreme zida do poslednjeg sloja.</h2>
+        </div>
+        <ol class="service-list">
+          <li class="service reveal">
+            <span class="service__no">01</span>
+            <h3>Krečenje zidova i plafona</h3>
+            <p>
+              Ravnomeran, čist nanos boje na zidovima i plafonima, uz zaštitu
+              poda, nameštaja i svega što ostaje u prostoriji.
+            </p>
+          </li>
+          <li class="service reveal">
+            <span class="service__no">02</span>
+            <h3>Gletovanje i priprema površina</h3>
+            <p>
+              Gletovanje, brušenje i izravnavanje. Dobar završetak počinje od
+              podloge, zato joj posvećujemo najviše pažnje.
+            </p>
+          </li>
+          <li class="service reveal">
+            <span class="service__no">03</span>
+            <h3>Dekorativne tehnike</h3>
+            <p>
+              Strukture i efekti na zidovima za prostore kojima je potreban
+              karakter. Rešenje biramo zajedno, prema prostoru i vašem ukusu.
+            </p>
+          </li>
+          <li class="service reveal">
+            <span class="service__no">04</span>
+            <h3>Farbanje stolarije</h3>
+            <p>
+              Vrata, prozori, radijatori, kuhinjski i drugi frontovi. Površine
+              se pripremaju, farbaju i ostavljaju glatke na dodir.
+            </p>
+          </li>
+          <li class="service reveal">
+            <span class="service__no">05</span>
+            <h3>Završni molerski radovi</h3>
+            <p>
+              Silikoniranje, lajsne, ispravke i poslednji detalji koji
+              razdvajaju završen posao od dobro završenog posla.
+            </p>
+          </li>
+        </ol>
+      </section>
 
-/* NAV */
-nav{
-  position:fixed;
-  top:20px;
-  left:50%;
-  transform:translateX(-50%);
-  background:var(--glass);
-  backdrop-filter:blur(18px);
-  border:1px solid var(--border);
-  padding:14px 30px;
-  border-radius:999px;
-  display:flex;
-  gap:22px;
-  z-index:1000;
-  animation:navIn 1s ease;
-}
-nav a{
-  color:white;
-  text-decoration:none;
-  font-weight:500;
-  opacity:.85;
-  transition:.3s;
-}
-nav a:hover{opacity:1;color:var(--accent)}
+      <section class="work" id="radovi">
+        <div class="section-head reveal">
+          <p class="eyebrow">02 — Naši radovi</p>
+          <h2>Površine koje se vide i osećaju.</h2>
+        </div>
+        <div class="work-grid">
+          <figure class="work-item work-item--a reveal">
+            <button
+              type="button"
+              class="work-item__btn"
+              data-full="img/11-1600.webp"
+              data-alt="Kuhinja sa farbanim belim frontovima"
+              aria-label="Uvećaj fotografiju: kuhinjski frontovi"
+            >
+              <img
+                src="img/11-1600.webp"
+                srcset="img/11-800.webp 800w, img/11-1600.webp 1600w"
+                sizes="(min-width:900px) 62vw, 100vw"
+                width="1600"
+                height="901"
+                alt="Kuhinja sa farbanim belim frontovima"
+                loading="lazy"
+              />
+            </button>
+            <figcaption><span>Rad 01</span> Kuhinjski frontovi</figcaption>
+          </figure>
+          <figure class="work-item work-item--b reveal">
+            <button
+              type="button"
+              class="work-item__btn"
+              data-full="img/12-1600.webp"
+              data-alt="Farbani element pregrade u dnevnom boravku"
+              aria-label="Uvećaj fotografiju: element pregrade"
+            >
+              <img
+                src="img/12-800.webp"
+                srcset="img/12-800.webp 800w, img/12-1600.webp 1600w"
+                sizes="(min-width:900px) 34vw, 100vw"
+                width="1600"
+                height="901"
+                alt="Farbani element pregrade u dnevnom boravku"
+                loading="lazy"
+              />
+            </button>
+            <figcaption><span>Rad 02</span> Element pregrade</figcaption>
+          </figure>
+          <figure class="work-item work-item--c reveal">
+            <button
+              type="button"
+              class="work-item__btn"
+              data-full="img/13-1600.webp"
+              data-alt="Farbani niski element sa radnom pločom"
+              aria-label="Uvećaj fotografiju: niski element"
+            >
+              <img
+                src="img/13-800.webp"
+                srcset="img/13-800.webp 800w, img/13-1600.webp 1600w"
+                sizes="(min-width:900px) 40vw, 100vw"
+                width="1600"
+                height="901"
+                alt="Farbani niski element sa radnom pločom"
+                loading="lazy"
+              />
+            </button>
+            <figcaption><span>Rad 03</span> Niski element</figcaption>
+          </figure>
+        </div>
+        <p class="work__note reveal">
+          Više radova možete pogledati na našem
+          <a
+            href="https://www.instagram.com/profesionalno_farbanje"
+            target="_blank"
+            rel="noopener"
+            >Instagram profilu</a
+          >.
+        </p>
+      </section>
 
-/* HERO */
-header{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  position:relative;
-}
-header::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:
-    radial-gradient(circle at 20% 20%,rgba(96,165,250,.2),transparent 40%),
-    radial-gradient(circle at 80% 80%,rgba(255,255,255,.05),transparent 40%);
-}
-.hero{
-  position:relative;
-  max-width:900px;
-  padding:20px;
-  animation:fadeUp 1.2s ease forwards;
-}
-.hero h1{
-  font-size:clamp(2.8rem,6vw,4.2rem);
-  margin-bottom:20px;
-}
-.hero p{
-  font-size:1.25rem;
-  color:var(--soft);
-}
-.hero a{
-  display:inline-block;
-  margin-top:30px;
-  padding:14px 36px;
-  border-radius:999px;
-  background:var(--accent);
-  color:#081018;
-  font-weight:600;
-  text-decoration:none;
-  transition:.3s;
-}
-.hero a:hover{
-  transform:translateY(-4px);
-  box-shadow:0 12px 30px rgba(96,165,250,.4);
-}
+      <section class="process" id="proces">
+        <div class="process__head reveal">
+          <p class="eyebrow">03 — Proces</p>
+          <h2>Četiri koraka, bez improvizacije.</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__no">01</span>
+            <div>
+              <h3>Dogovor i procena</h3>
+              <p>
+                Pregledamo prostor, razgovaramo o željenom rezultatu i
+                dogovaramo obim radova.
+              </p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step__no">02</span>
+            <div>
+              <h3>Priprema prostora</h3>
+              <p>
+                Zaštita poda i nameštaja, popravka oštećenja i priprema površina
+                za nanošenje boje.
+              </p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step__no">03</span>
+            <div>
+              <h3>Izvođenje radova</h3>
+              <p>
+                Nanošenje slojeva uz pažnju na ivice, prelaze i ujednačenost, uz
+                održavanje urednosti.
+              </p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step__no">04</span>
+            <div>
+              <h3>Završna kontrola</h3>
+              <p>
+                Zajednički pregled posla, ispravke ako su potrebne i čišćenje
+                prostora.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
 
-/* SECTIONS */
-section{
-  max-width:1200px;
-  margin:auto;
-  padding:120px 20px;
-  opacity:0;
-  transform:translateY(60px);
-  transition:1s cubic-bezier(.2,.8,.2,1);
-}
-section.visible{
-  opacity:1;
-  transform:none;
-}
-h2{
-  font-size:2.4rem;
-  text-align:center;
-  margin-bottom:60px;
-}
+      <section class="about" id="o-nama">
+        <div class="about__lead reveal">
+          <p class="eyebrow">04 — O nama</p>
+          <h2>Posao se vidi u detaljima.</h2>
+          <p>
+            Profesionalno farbanje počiva na jednostavnoj ideji: dobro
+            pripremljena površina, pažljivo nanet sloj i uredan prostor kada
+            završimo.
+          </p>
+        </div>
+        <ul class="values">
+          <li class="reveal">
+            <strong>Preciznost</strong
+            ><span>Ravne ivice, ujednačen nanos.</span>
+          </li>
+          <li class="reveal">
+            <strong>Kvalitet izrade</strong
+            ><span>Priprema pre boje, ne posle.</span>
+          </li>
+          <li class="reveal">
+            <strong>Pažnja prema detaljima</strong
+            ><span>Ono što ostaje kada se radovi završe.</span>
+          </li>
+          <li class="reveal">
+            <strong>Urednost tokom rada</strong
+            ><span>Prostor zaštićen i čist.</span>
+          </li>
+          <li class="reveal">
+            <strong>Profesionalan pristup</strong
+            ><span>Jasan dogovor i poštovanje vašeg vremena.</span>
+          </li>
+        </ul>
+      </section>
 
-/* CARDS */
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:28px;
-}
-.card{
-  background:var(--glass);
-  backdrop-filter:blur(18px);
-  border:1px solid var(--border);
-  border-radius:22px;
-  padding:32px;
-  transition:.4s;
-}
-.card:hover{
-  background:var(--glass-strong);
-  transform:translateY(-8px) scale(1.02);
-}
-.card p{color:var(--soft)}
+      <section class="contact" id="kontakt">
+        <div class="contact__intro reveal">
+          <p class="eyebrow">05 — Kontakt</p>
+          <h2>Recite nam šta farbamo.</h2>
+          <p>
+            Opišite prostor ili predmet i javićemo vam se sa predlogom ili
+            ponudom.
+          </p>
+          <dl class="contact__details">
+            <div>
+              <dt>Telefon</dt>
+              <dd>[broj telefona]</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>[email adresa]</dd>
+            </div>
+            <div>
+              <dt>Instagram</dt>
+              <dd>
+                <a
+                  href="https://www.instagram.com/profesionalno_farbanje"
+                  target="_blank"
+                  rel="noopener"
+                  >@profesionalno_farbanje</a
+                >
+              </dd>
+            </div>
+          </dl>
+        </div>
 
-/* WHY */
-ul{
-  max-width:600px;
-  margin:auto;
-  list-style:none;
-  padding:0;
-}
-ul li{
-  padding:14px 0;
-  font-size:1.1rem;
-  color:var(--soft);
-}
-ul li::before{
-  content:"✓";
-  color:var(--accent);
-  margin-right:10px;
-}
+        <form class="form reveal" id="contact-form" novalidate>
+          <input
+            type="hidden"
+            name="access_key"
+            value="88676f07-f0fc-4557-a74c-319f40ec299e"
+          />
+          <input
+            type="hidden"
+            name="subject"
+            value="Novi upit sa sajta Profesionalno farbanje"
+          />
+          <input
+            type="hidden"
+            name="from_name"
+            value="Sajt Profesionalno farbanje"
+          />
+          <input
+            type="checkbox"
+            name="botcheck"
+            class="hp"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
 
-/* GALLERY */
-.gallery{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:24px;
-}
-.gallery img{
-  width:100%;
-  height:220px;
-  object-fit:cover;
-  border-radius:22px;
-  cursor:pointer;
-  transition:.4s;
-}
-.gallery img:hover{transform:scale(1.06)}
+          <div class="field">
+            <label for="f-name">Ime i prezime</label>
+            <input
+              id="f-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              minlength="2"
+            />
+            <p class="field__error" id="e-name" role="alert"></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input
+                id="f-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+              />
+              <p class="field__error" id="e-email" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Telefon</label>
+              <input
+                id="f-phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                inputmode="tel"
+                required
+              />
+              <p class="field__error" id="e-phone" role="alert"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-service">Vrsta usluge</label>
+            <select id="f-service" name="service" required>
+              <option value="">Izaberite uslugu</option>
+              <option>Krečenje zidova i plafona</option>
+              <option>Gletovanje i priprema površina</option>
+              <option>Dekorativne tehnike</option>
+              <option>Farbanje stolarije</option>
+              <option>Završni molerski radovi</option>
+              <option>Nešto drugo</option>
+            </select>
+            <p class="field__error" id="e-service" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-message">Poruka</label>
+            <textarea
+              id="f-message"
+              name="message"
+              rows="5"
+              required
+              minlength="10"
+            ></textarea>
+            <p class="field__error" id="e-message" role="alert"></p>
+          </div>
+          <button class="btn btn--accent form__submit" type="submit">
+            <span class="btn__text">Pošaljite upit</span
+            ><span class="btn__loading" aria-hidden="true">Slanje…</span>
+          </button>
+          <p
+            class="form__status"
+            id="form-status"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </section>
+    </main>
 
-/* LIGHTBOX */
-#lightbox{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.85);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  z-index:2000;
-}
-#lightbox img{
-  max-width:90%;
-  max-height:90%;
-  border-radius:20px;
-}
+    <footer class="footer">
+      <div class="footer__top">
+        <p class="footer__brand">Profesionalno<br />farbanje</p>
+        <nav aria-label="Navigacija u podnožju">
+          <ul>
+            <li><a href="#top">Početna</a></li>
+            <li><a href="#usluge">Usluge</a></li>
+            <li><a href="#radovi">Naši radovi</a></li>
+            <li><a href="#o-nama">O nama</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+          </ul>
+        </nav>
+        <address>
+          [broj telefona]<br />
+          [email adresa]<br />
+          [adresa / područje rada]
+        </address>
+      </div>
+      <p class="footer__giant" aria-hidden="true">Farbanje</p>
+      <p class="footer__bottom">
+        © <span id="year">2026</span> Profesionalno farbanje. Sva prava
+        zadržana.
+      </p>
+    </footer>
 
-/* BLOG */
-article{
-  background:var(--glass);
-  border:1px solid var(--border);
-  border-radius:20px;
-  padding:30px;
-  margin-bottom:24px;
-}
-article p{color:var(--soft)}
+    <dialog class="lightbox" id="lightbox" aria-label="Uvećana fotografija">
+      <button type="button" class="lightbox__close">Zatvori</button>
+      <img alt="" />
+    </dialog>
 
-/* CONTACT */
-.contact{
-  max-width:500px;
-  margin:auto;
-  display:grid;
-  gap:18px;
-}
-.contact input,.contact textarea{
-  background:var(--glass);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:14px;
-  color:white;
-}
-.contact button{
-  background:var(--accent);
-  border:none;
-  padding:14px;
-  border-radius:999px;
-  font-weight:600;
-  cursor:pointer;
-}
-
-/* REVIEWS */
-blockquote{
-  max-width:700px;
-  margin:30px auto;
-  padding:24px;
-  background:var(--glass);
-  border-left:4px solid var(--accent);
-  border-radius:14px;
-  color:var(--soft);
-}
-
-/* FOOTER */
-footer{
-  padding:60px 20px;
-  text-align:center;
-  color:var(--soft);
-}
-
-/* FAB */
-.fab{
-  position:fixed;
-  bottom:26px;
-  right:26px;
-  background:#E1306C;
-  padding:18px;
-  border-radius:50%;
-  color:white;
-  font-size:1.6rem;
-  box-shadow:0 8px 24px rgba(0,0,0,.4);
-  z-index:1500;
-  transition:.3s;
-}
-.fab:hover{transform:scale(1.1)}
-
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(40px)}
-  to{opacity:1;transform:none}
-}
-@keyframes navIn{
-  from{opacity:0;transform:translate(-50%,-20px)}
-  to{opacity:1;transform:translate(-50%,0)}
-}
-</style>
-</head>
-
-<body>
-
-<div id="cursor"></div>
-<div id="lightbox" onclick="this.style.display='none'"><img></div>
-
-<nav>
-  <a href="#usluge">Usluge</a>
-  <a href="#zasto">Zašto mi</a>
-  <a href="#galerija">Galerija</a>
-  <a href="#kontakt">Kontakt</a>
-  <a href="#blog">Blog</a>
-</nav>
-
-<header>
-  <div class="hero">
-    <h1>U Bojama je Razlika</h1>
-    <p>Boje koje pričaju priču vašeg nameštaja</p>
-    <a href="#kontakt">Zatraži ponudu</a>
-  </div>
-</header>
-
-<section id="usluge">
-  <h2>Šta radimo</h2>
-  <div class="grid">
-    <div class="card"><h3>Profesionalno farbanje</h3><p>MDF i drvo.</p></div>
-    <div class="card"><h3>Restauracija</h3><p>Vraćamo karakter.</p></div>
-    <div class="card"><h3>Ekološke boje</h3><p>Bezbedne i postojane.</p></div>
-    <div class="card"><h3>Unikatna rešenja</h3><p>Po meri.</p></div>
-  </div>
-</section>
-
-<section id="zasto">
-  <h2>Zašto baš mi</h2>
-  <ul>
-    <li>Iskustvo</li>
-    <li>Ručna izrada</li>
-    <li>Zadovoljni klijenti</li>
-  </ul>
-</section>
-
-<section id="galerija">
-  <h2>Galerija</h2>
-  <div class="gallery">
-    <img src="11.jpg">
-    <img src="12.jpg">
-    <img src="13.jpg">
-  </div>
-</section>
-
-<section id="recenzije">
-  <h2>Utisci</h2>
-  <blockquote>“Sto izgleda kao nov.” – Jelena M.</blockquote>
-  <blockquote>“Vrhunska završna obrada.” – Marko V.</blockquote>
-</section>
-
-<section id="blog">
-  <h2>Blog</h2>
-  <article><h3>Kako izabrati boju</h3><p>Boja menja ambijent.</p></article>
-  <article><h3>Saveti iz radionice</h3><p>Očuvajte star nameštaj.</p></article>
-</section>
-
-<section id="kontakt">
-  <h2>Kontakt</h2>
-  <form class="contact">
-    <input placeholder="Ime">
-    <input placeholder="Email">
-    <textarea rows="4" placeholder="Poruka"></textarea>
-    <button>Pošalji</button>
-  </form>
-</section>
-
-<footer>© 2025 U Bojama je Razlika</footer>
-
-<a href="https://www.instagram.com/profesionalno_farbanje" target="_blank" class="fab">
-  <i class="fab fa-instagram"></i>
-</a>
-
-<script>
-/* cursor */
-const cursor=document.getElementById("cursor");
-document.addEventListener("mousemove",e=>{
-  cursor.style.left=e.clientX+"px";
-  cursor.style.top=e.clientY+"px";
-});
-
-/* section reveal */
-const io=new IntersectionObserver(e=>{
-  e.forEach(x=>{if(x.isIntersecting)x.target.classList.add("visible")})
-},{threshold:.2});
-document.querySelectorAll("section").forEach(s=>io.observe(s));
-
-/* lightbox */
-document.querySelectorAll(".gallery img").forEach(img=>{
-  img.onclick=()=>{
-    const lb=document.getElementById("lightbox");
-    lb.style.display="flex";
-    lb.querySelector("img").src=img.src;
-  }
-});
-
-/* parallax hero */
-window.addEventListener("scroll",()=>{
-  const s=window.scrollY;
-  document.querySelector(".hero").style.transform=`translateY(${s*0.15}px)`;
-});
-
-/* magnetic */
-document.querySelectorAll("a,button,.card").forEach(el=>{
-  el.addEventListener("mousemove",e=>{
-    const r=el.getBoundingClientRect();
-    el.style.transform=
-      `translate(${(e.clientX-r.left-r.width/2)/15}px,
-                 ${(e.clientY-r.top-r.height/2)/15}px)`;
-  });
-  el.addEventListener("mouseleave",()=>el.style.transform="");
-});
-</script>
-
-</body>
+    <script src="main.js" defer></script>
+  </body>
 </html>
