@@ -1257,35 +1257,29 @@ body {
   color: #1d1a17 !important;
 }
 
-/* Remove dark sections */
-.work,
-.footer {
-  background: #e6dccb !important;
+/* FORCE LIGHT THEME — INCLUDING MOBILE */
+:root {
+  color-scheme: light !important;
+}
+
+html,
+body {
+  background: #f6ece2 !important;
   color: #1d1a17 !important;
-}
-
-.work .eyebrow,
-.work__note,
-.work__note a,
-.work-item figcaption span,
-.footer address,
-.footer__bottom {
-  color: #4b423b !important;
-}
-
-.footer__giant {
-  color: rgba(29, 26, 23, 0.12) !important;
 }
 
 /* Mobile navigation */
 @media (max-width: 860px) {
-  .nav {
+  .nav,
+  .nav.is-open,
+  body.menu-open .nav {
     background: #f6ece2 !important;
     color: #1d1a17 !important;
   }
 
   body.menu-open .menu-btn,
-  body.menu-open .wordmark {
+  body.menu-open .wordmark,
+  .nav a:not(.btn) {
     color: #1d1a17 !important;
   }
 
@@ -1301,4 +1295,20 @@ body {
     background: #1d1a17 !important;
     color: #f6ece2 !important;
   }
+}
+
+/* Other dark sections */
+.work,
+.footer {
+  background: #e6dccb !important;
+  color: #1d1a17 !important;
+}
+
+.work *,
+.footer * {
+  color: inherit;
+}
+
+.footer__giant {
+  color: rgba(29, 26, 23, 0.12) !important;
 }
