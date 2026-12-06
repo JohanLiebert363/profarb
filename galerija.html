@@ -20,9 +20,42 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
-    <script>
-      document.documentElement.classList.add("js");
-    </script>
+    <section class="gal-grid" id="galerija-grid" aria-label="Galerija radova">
+      <script>
+        const gallery = document.currentScript.parentElement;
+
+        for (let i = 1; i <= 45; i++) {
+          const number = String(i).padStart(2, "0");
+
+          const figure = document.createElement("figure");
+          figure.className = "gal-item reveal";
+
+          figure.innerHTML = `
+        <button
+          type="button"
+          class="work-item__btn"
+          data-full="${i}.jpg"
+          data-alt="Fotografija radova ${number}"
+          aria-label="Uvećaj fotografiju ${number}"
+        >
+          <img
+            src="${i}.jpg"
+            alt="Radovi profesionalnog farbanja – ${number}"
+            loading="lazy"
+            decoding="async"
+          />
+        </button>
+
+        <figcaption>
+          <span>Rad ${number}</span>
+          Profesionalno farbanje
+        </figcaption>
+      `;
+
+          gallery.appendChild(figure);
+        }
+      </script>
+    </section>
   </head>
   <body class="gallery-page">
     <a class="skip" href="#sadrzaj">Pređi na sadržaj</a>
