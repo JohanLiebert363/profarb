@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light !important;
   --bg: #f6ece2;
   --sand: #e6dccb;
   --ink: #1d1a17;
@@ -1239,23 +1240,6 @@ h2 {
   }
 }
 /* Force light mode throughout the website */
-
-:root {
-  color-scheme: light;
-
-  --bg: #f6ece2;
-  --sand: #e6dccb;
-  --ink: #1d1a17;
-  --ink-soft: #4b423b;
-  --accent: #2f5d46;
-  --line: rgba(29, 26, 23, 0.22);
-}
-
-html,
-body {
-  background: #f6ece2 !important;
-  color: #1d1a17 !important;
-}
 
 /* FORCE LIGHT THEME — INCLUDING MOBILE */
 :root {
