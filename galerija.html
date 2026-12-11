@@ -3,199 +3,335 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Naši radovi — Profesionalno farbanje</title>
-    <meta
-      name="description"
-      content="Galerija radova: farbani kuhinjski frontovi, elementi i nameštaj. Profesionalno farbanje."
-    />
+    <meta name="color-scheme" content="light" />
+    <title>Galerija radova — Profesionalno farbanje</title>
+    <meta name="description" content="Galerija radova: farbane kuhinje, nameštaj, površine u visokom sjaju i sobna vrata. Profesionalno farbanje." />
     <meta name="theme-color" content="#f6ece2" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d1a17'/%3E%3Cpath d='M9 24V8h8a5 5 0 010 10h-8' fill='none' stroke='%23f6ece2' stroke-width='3'/%3E%3C/svg%3E"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Hanken+Grotesk:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d1a17'/%3E%3Cpath d='M9 24V8h8a5 5 0 010 10h-8' fill='none' stroke='%23f6ece2' stroke-width='3'/%3E%3C/svg%3E" />
+    <link rel="preload" href="fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
-    <section class="gal-grid" id="galerija-grid" aria-label="Galerija radova">
-      <script>
-        const gallery = document.currentScript.parentElement;
-
-        for (let i = 1; i <= 45; i++) {
-          const number = String(i).padStart(2, "0");
-
-          const figure = document.createElement("figure");
-          figure.className = "gal-item reveal";
-
-          figure.innerHTML = `
-        <button
-          type="button"
-          class="work-item__btn"
-          data-full="${i}.jpg"
-          data-alt="Fotografija radova ${number}"
-          aria-label="Uvećaj fotografiju ${number}"
-        >
-          <img
-            src="${i}.jpg"
-            alt="Radovi profesionalnog farbanja – ${number}"
-            loading="lazy"
-            decoding="async"
-          />
-        </button>
-
-        <figcaption>
-          <span>Rad ${number}</span>
-          Profesionalno farbanje
-        </figcaption>
-      `;
-
-          gallery.appendChild(figure);
-        }
-      </script>
-    </section>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
-  <body class="gallery-page">
+  <body>
     <a class="skip" href="#sadrzaj">Pređi na sadržaj</a>
+
     <header class="site-header" id="top">
-      <a
-        class="wordmark"
-        href="index.html"
-        aria-label="Profesionalno farbanje — početna"
-      >
+      <a class="wordmark" href="index.html" aria-label="Profesionalno farbanje — početna">
         <span class="wordmark__mark" aria-hidden="true"></span>
         <span>Profesionalno<br />farbanje</span>
       </a>
-      <button class="menu-btn" aria-expanded="false" aria-controls="nav">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">
         <span class="menu-btn__label">Meni</span>
         <span class="menu-btn__bars" aria-hidden="true"></span>
       </button>
       <nav id="nav" class="nav" aria-label="Glavna navigacija">
         <ul>
-          <li><a href="index.html">Početna</a></li>
           <li><a href="index.html#usluge">Usluge</a></li>
-          <li><a href="index.html#radovi">Naši radovi</a></li>
+          <li><a href="galerija.html" aria-current="page">Radovi</a></li>
+          <li><a href="index.html#proces">Proces</a></li>
           <li><a href="index.html#o-nama">O nama</a></li>
           <li><a href="index.html#kontakt">Kontakt</a></li>
         </ul>
-        <a class="btn btn--dark nav__cta" href="index.html#kontakt"
-          >Zatražite ponudu</a
-        >
+        <a class="btn btn--dark nav__cta" href="index.html#kontakt">Zatražite ponudu</a>
       </nav>
     </header>
+
     <main id="sadrzaj">
-      <section class="gal-head">
-        <p class="eyebrow">Naši radovi</p>
-        <h1>Sve fotografije na jednom mestu.</h1>
-        <p>
-          Izbor završenih radova. Još fotografija možete pronaći na
-          <a
-            href="https://www.instagram.com/profesionalno_farbanje"
-            target="_blank"
-            rel="noopener"
-            >Instagram profilu</a
-          >.
+      <section class="gal-head wrap" aria-labelledby="gal-h">
+        <p class="eyebrow">Galerija radova</p>
+        <h1 id="gal-h">Svi radovi na jednom mestu.</h1>
+        <p class="lead">
+          Završeni radovi i radovi u toku: kuhinje, nameštaj, površine u visokom
+          sjaju i vrata. Kliknite na fotografiju da je uvećate. Novi radovi se
+          objavljuju na <a href="https://www.instagram.com/profesionalno_farbanje" target="_blank" rel="noopener">Instagramu</a>.
         </p>
-      </section>
-      <section class="gal-grid">
-        <figure class="gal-item reveal">
-          <button
-            type="button"
-            class="work-item__btn"
-            data-full="img/11-1600.webp"
-            data-alt="Kuhinja sa farbanim belim frontovima"
-            aria-label="Uvećaj fotografiju: Kuhinjski frontovi"
-          >
-            <img
-              src="img/11-800.webp"
-              srcset="img/11-800.webp 800w, img/11-1600.webp 1600w"
-              sizes="(min-width:900px) 48vw, 100vw"
-              width="1600"
-              height="901"
-              alt="Kuhinja sa farbanim belim frontovima"
-              loading="lazy"
-            />
-          </button>
-          <figcaption><span>Rad 01</span> Kuhinjski frontovi</figcaption>
-        </figure>
-        <figure class="gal-item reveal">
-          <button
-            type="button"
-            class="work-item__btn"
-            data-full="img/12-1600.webp"
-            data-alt="Farbani element pregrade u dnevnom boravku"
-            aria-label="Uvećaj fotografiju: Element pregrade"
-          >
-            <img
-              src="img/12-800.webp"
-              srcset="img/12-800.webp 800w, img/12-1600.webp 1600w"
-              sizes="(min-width:900px) 48vw, 100vw"
-              width="1600"
-              height="901"
-              alt="Farbani element pregrade u dnevnom boravku"
-              loading="lazy"
-            />
-          </button>
-          <figcaption><span>Rad 02</span> Element pregrade</figcaption>
-        </figure>
-        <figure class="gal-item reveal">
-          <button
-            type="button"
-            class="work-item__btn"
-            data-full="img/13-1600.webp"
-            data-alt="Farbani niski element sa radnom pločom"
-            aria-label="Uvećaj fotografiju: Niski element"
-          >
-            <img
-              src="img/13-800.webp"
-              srcset="img/13-800.webp 800w, img/13-1600.webp 1600w"
-              sizes="(min-width:900px) 48vw, 100vw"
-              width="1600"
-              height="901"
-              alt="Farbani niski element sa radnom pločom"
-              loading="lazy"
-            />
-          </button>
-          <figcaption><span>Rad 03</span> Niski element</figcaption>
-        </figure>
-      </section>
-      <section class="gal-cta">
-        <h2>Imate nešto za farbanje?</h2>
-        <a class="btn btn--accent" href="index.html#kontakt"
-          >Zatražite ponudu</a
-        >
-      </section>
-    </main>
-    <footer class="footer">
-      <div class="footer__top">
-        <p class="footer__brand">Profesionalno<br />farbanje</p>
-        <nav aria-label="Navigacija u podnožju">
-          <ul>
-            <li><a href="index.html">Početna</a></li>
-            <li><a href="index.html#usluge">Usluge</a></li>
-            <li><a href="index.html#radovi">Naši radovi</a></li>
-            <li><a href="index.html#o-nama">O nama</a></li>
-            <li><a href="index.html#kontakt">Kontakt</a></li>
+        <nav aria-label="Kategorije galerije">
+          <ul class="gal-index">
+          <li><a href="#kuhinje">Kuhinje<span>13</span></a></li>
+          <li><a href="#namestaj">Nameštaj<span>9</span></a></li>
+          <li><a href="#visoki-sjaj">Visoki sjaj i detalji<span>14</span></a></li>
+          <li><a href="#vrata-enterijer">Vrata i enterijer<span>2</span></a></li>
           </ul>
         </nav>
-        <address>
-          <a href="tel:+381616115567">+381 61 6115 567</a><br />
-          [email adresa]<br />
-          [adresa / područje rada]
-        </address>
+      </section>
+
+      <section class="gal-chapter wrap" id="kuhinje" aria-labelledby="kuhinje-h">
+        <div class="gal-chapter__head">
+          <h2 id="kuhinje-h">Kuhinje</h2>
+          <p>Frontovi, šankovi i vitrine. 13 fotografija</p>
+        </div>
+        <div class="gal-grid">
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/11-1280.webp" aria-label="Uvećaj fotografiju: Bela kuhinja u obliku slova L sa farbanim frontovima">
+              <img src="img/radovi/11-640.webp" srcset="img/radovi/11-640.webp 640w, img/radovi/11-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="721" alt="Bela kuhinja u obliku slova L sa farbanim frontovima" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/07-1280.webp" aria-label="Uvećaj fotografiju: Kuhinja sa belim profilisanim frontovima">
+              <img src="img/radovi/07-640.webp" srcset="img/radovi/07-640.webp 640w, img/radovi/07-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="721" alt="Kuhinja sa belim profilisanim frontovima" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/24-1280.webp" aria-label="Uvećaj fotografiju: Bela kuhinja sa profilisanim frontovima i visokim ormarom">
+              <img src="img/radovi/24-640.webp" srcset="img/radovi/24-640.webp 640w, img/radovi/24-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="720" alt="Bela kuhinja sa profilisanim frontovima i visokim ormarom" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/21-1280.webp" aria-label="Uvećaj fotografiju: Bela kuhinja sa vitrinama i zidom od kamena">
+              <img src="img/radovi/21-640.webp" srcset="img/radovi/21-640.webp 640w, img/radovi/21-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="720" alt="Bela kuhinja sa vitrinama i zidom od kamena" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/20-1280.webp" aria-label="Uvećaj fotografiju: Gornji kuhinjski elementi sa staklenim vratima i ukrsnim letvicama">
+              <img src="img/radovi/20-640.webp" srcset="img/radovi/20-640.webp 360w, img/radovi/20-1280.webp 720w" sizes="(min-width: 1000px) 30vw, 48vw" width="720" height="1280" alt="Gornji kuhinjski elementi sa staklenim vratima i ukrsnim letvicama" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/39-1280.webp" aria-label="Uvećaj fotografiju: Uska bela kuhinja sa visokim frižiderom">
+              <img src="img/radovi/39-640.webp" srcset="img/radovi/39-640.webp 480w, img/radovi/39-1280.webp 960w" sizes="(min-width: 1000px) 30vw, 48vw" width="960" height="1280" alt="Uska bela kuhinja sa visokim frižiderom" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/37-1280.webp" aria-label="Uvećaj fotografiju: Bela kuhinja sa tamnom radnom pločom">
+              <img src="img/radovi/37-640.webp" srcset="img/radovi/37-640.webp 480w, img/radovi/37-1280.webp 960w" sizes="(min-width: 1000px) 30vw, 48vw" width="960" height="1280" alt="Bela kuhinja sa tamnom radnom pločom" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/27-1280.webp" aria-label="Uvećaj fotografiju: Profilisani kuhinjski front u krem boji u ruci majstora">
+              <img src="img/radovi/27-640.webp" srcset="img/radovi/27-640.webp 640w, img/radovi/27-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="1280" alt="Profilisani kuhinjski front u krem boji u ruci majstora" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/01-1280.webp" aria-label="Uvećaj fotografiju: Kuhinja sa ljubičastim frontovima u visokom sjaju i ugradnim frižiderom">
+              <img src="img/radovi/01-640.webp" srcset="img/radovi/01-640.webp 640w, img/radovi/01-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="960" alt="Kuhinja sa ljubičastim frontovima u visokom sjaju i ugradnim frižiderom" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/25-1280.webp" aria-label="Uvećaj fotografiju: Kuhinja sa ljubičastim i belim frontovima u visokom sjaju, tokom montaže">
+              <img src="img/radovi/25-640.webp" srcset="img/radovi/25-640.webp 640w, img/radovi/25-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="960" alt="Kuhinja sa ljubičastim i belim frontovima u visokom sjaju, tokom montaže" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/26-1280.webp" aria-label="Uvećaj fotografiju: Kuhinja sa ljubičastim šankom i belim frontovima">
+              <img src="img/radovi/26-640.webp" srcset="img/radovi/26-640.webp 640w, img/radovi/26-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="960" alt="Kuhinja sa ljubičastim šankom i belim frontovima" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/12-1280.webp" aria-label="Uvećaj fotografiju: Šank-element sa sivim farbanim frontom i tamnom pločom">
+              <img src="img/radovi/12-640.webp" srcset="img/radovi/12-640.webp 640w, img/radovi/12-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="721" alt="Šank-element sa sivim farbanim frontom i tamnom pločom" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/13-1280.webp" aria-label="Uvećaj fotografiju: Šank-element sa sivim frontom, pogled spreda">
+              <img src="img/radovi/13-640.webp" srcset="img/radovi/13-640.webp 640w, img/radovi/13-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="721" alt="Šank-element sa sivim frontom, pogled spreda" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+        </div>
+      </section>
+      <section class="gal-chapter wrap" id="namestaj" aria-labelledby="namestaj-h">
+        <div class="gal-chapter__head">
+          <h2 id="namestaj-h">Nameštaj</h2>
+          <p>Komode, vitrine, ormari, kreveti i stolovi. 9 fotografija</p>
+        </div>
+        <div class="gal-grid">
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/15-1280.webp" aria-label="Uvećaj fotografiju: Komplet nameštaja u boji mahagonija: vitrina i komoda">
+              <img src="img/radovi/15-640.webp" srcset="img/radovi/15-640.webp 480w, img/radovi/15-1280.webp 960w" sizes="(min-width: 1000px) 30vw, 48vw" width="960" height="1280" alt="Komplet nameštaja u boji mahagonija: vitrina i komoda" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/17-1280.webp" aria-label="Uvećaj fotografiju: Bela komoda sa dekorativnim ornamentima i izvijenim nogama">
+              <img src="img/radovi/17-640.webp" srcset="img/radovi/17-640.webp 640w, img/radovi/17-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="960" alt="Bela komoda sa dekorativnim ornamentima i izvijenim nogama" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/33-1280.webp" aria-label="Uvećaj fotografiju: Stočić sa intarzijom u visokom sjaju">
+              <img src="img/radovi/33-640.webp" srcset="img/radovi/33-640.webp 480w, img/radovi/33-1280.webp 960w" sizes="(min-width: 1000px) 30vw, 48vw" width="960" height="1280" alt="Stočić sa intarzijom u visokom sjaju" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/16-1280.webp" aria-label="Uvećaj fotografiju: Vitrina i komoda u boji mahagonija, pogled spreda">
+              <img src="img/radovi/16-640.webp" srcset="img/radovi/16-640.webp 640w, img/radovi/16-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="960" alt="Vitrina i komoda u boji mahagonija, pogled spreda" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/14-1280.webp" aria-label="Uvećaj fotografiju: Komoda u tamnocrvenoj boji u visokom sjaju, detalj ploče">
+              <img src="img/radovi/14-640.webp" srcset="img/radovi/14-640.webp 480w, img/radovi/14-1280.webp 960w" sizes="(min-width: 1000px) 30vw, 48vw" width="960" height="1280" alt="Komoda u tamnocrvenoj boji u visokom sjaju, detalj ploče" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/09-1280.webp" aria-label="Uvećaj fotografiju: Visok dvokrilni ormar u krem boji sa crnim fiokama">
+              <img src="img/radovi/09-640.webp" srcset="img/radovi/09-640.webp 360w, img/radovi/09-1280.webp 720w" sizes="(min-width: 1000px) 30vw, 48vw" width="720" height="1280" alt="Visok dvokrilni ormar u krem boji sa crnim fiokama" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/10-1280.webp" aria-label="Uvećaj fotografiju: Beli krevet tokom farbanja">
+              <img src="img/radovi/10-640.webp" srcset="img/radovi/10-640.webp 480w, img/radovi/10-1280.webp 960w" sizes="(min-width: 1000px) 30vw, 48vw" width="960" height="1280" alt="Beli krevet tokom farbanja" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/08-1280.webp" aria-label="Uvećaj fotografiju: Dve fioke, bela i crna, sa lučnim ručkama">
+              <img src="img/radovi/08-640.webp" srcset="img/radovi/08-640.webp 640w, img/radovi/08-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="720" alt="Dve fioke, bela i crna, sa lučnim ručkama" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/32-1280.webp" aria-label="Uvećaj fotografiju: Stočić sa intarzijom u visokom sjaju, pogled odozgo">
+              <img src="img/radovi/32-640.webp" srcset="img/radovi/32-640.webp 640w, img/radovi/32-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="960" alt="Stočić sa intarzijom u visokom sjaju, pogled odozgo" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+        </div>
+      </section>
+      <section class="gal-chapter wrap" id="visoki-sjaj" aria-labelledby="visoki-sjaj-h">
+        <div class="gal-chapter__head">
+          <h2 id="visoki-sjaj-h">Visoki sjaj i detalji</h2>
+          <p>Površine izbliza, tokom i posle rada. 14 fotografija</p>
+        </div>
+        <div class="gal-grid">
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/04-1280.webp" aria-label="Uvećaj fotografiju: Detalj drvene površine u visokom sjaju sa izraženom šarom">
+              <img src="img/radovi/04-640.webp" srcset="img/radovi/04-640.webp 640w, img/radovi/04-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="960" alt="Detalj drvene površine u visokom sjaju sa izraženom šarom" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/05-1280.webp" aria-label="Uvećaj fotografiju: Ugao drvene ploče u visokom sjaju u kojoj se ogleda dvorište">
+              <img src="img/radovi/05-640.webp" srcset="img/radovi/05-640.webp 640w, img/radovi/05-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="960" alt="Ugao drvene ploče u visokom sjaju u kojoj se ogleda dvorište" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/06-1280.webp" aria-label="Uvećaj fotografiju: Ugao drvene ploče u visokom sjaju sa tamnom ivicom">
+              <img src="img/radovi/06-640.webp" srcset="img/radovi/06-640.webp 480w, img/radovi/06-1280.webp 960w" sizes="(min-width: 1000px) 30vw, 48vw" width="960" height="1280" alt="Ugao drvene ploče u visokom sjaju sa tamnom ivicom" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/22-1280.webp" aria-label="Uvećaj fotografiju: Ljubičasta površina u visokom sjaju, detalj">
+              <img src="img/radovi/22-640.webp" srcset="img/radovi/22-640.webp 640w, img/radovi/22-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="960" alt="Ljubičasta površina u visokom sjaju, detalj" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/23-1280.webp" aria-label="Uvećaj fotografiju: Bela površina u visokom sjaju sa odsjajem prozora">
+              <img src="img/radovi/23-640.webp" srcset="img/radovi/23-640.webp 640w, img/radovi/23-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="960" alt="Bela površina u visokom sjaju sa odsjajem prozora" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/03-1280.webp" aria-label="Uvećaj fotografiju: Bež ploča u visokom sjaju sa odsjajem svetla">
+              <img src="img/radovi/03-640.webp" srcset="img/radovi/03-640.webp 640w, img/radovi/03-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="720" alt="Bež ploča u visokom sjaju sa odsjajem svetla" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/02-1280.webp" aria-label="Uvećaj fotografiju: Tamnobraon lakirana ploča na stalku">
+              <img src="img/radovi/02-640.webp" srcset="img/radovi/02-640.webp 480w, img/radovi/02-1280.webp 960w" sizes="(min-width: 1000px) 30vw, 48vw" width="960" height="1280" alt="Tamnobraon lakirana ploča na stalku" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/28-1280.webp" aria-label="Uvećaj fotografiju: Roze front u visokom sjaju na tamnoj površini">
+              <img src="img/radovi/28-640.webp" srcset="img/radovi/28-640.webp 640w, img/radovi/28-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="960" alt="Roze front u visokom sjaju na tamnoj površini" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/29-1280.webp" aria-label="Uvećaj fotografiju: Roze front u visokom sjaju, pogled odozgo">
+              <img src="img/radovi/29-640.webp" srcset="img/radovi/29-640.webp 480w, img/radovi/29-1280.webp 960w" sizes="(min-width: 1000px) 30vw, 48vw" width="960" height="1280" alt="Roze front u visokom sjaju, pogled odozgo" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/31-1280.webp" aria-label="Uvećaj fotografiju: Ugao roze fronta u visokom sjaju">
+              <img src="img/radovi/31-640.webp" srcset="img/radovi/31-640.webp 640w, img/radovi/31-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="960" alt="Ugao roze fronta u visokom sjaju" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/18-1280.webp" aria-label="Uvećaj fotografiju: Bele ploče u visokom sjaju sa otvorom, pre ugradnje">
+              <img src="img/radovi/18-640.webp" srcset="img/radovi/18-640.webp 640w, img/radovi/18-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, 48vw" width="1280" height="960" alt="Bele ploče u visokom sjaju sa otvorom, pre ugradnje" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/19-1280.webp" aria-label="Uvećaj fotografiju: Beli kuhinjski frontovi u visokom sjaju tokom sušenja">
+              <img src="img/radovi/19-640.webp" srcset="img/radovi/19-640.webp 480w, img/radovi/19-1280.webp 960w" sizes="(min-width: 1000px) 30vw, 48vw" width="960" height="1280" alt="Beli kuhinjski frontovi u visokom sjaju tokom sušenja" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/30-1280.webp" aria-label="Uvećaj fotografiju: Sive ploče u visokom sjaju tokom sušenja">
+              <img src="img/radovi/30-640.webp" srcset="img/radovi/30-640.webp 480w, img/radovi/30-1280.webp 960w" sizes="(min-width: 1000px) 30vw, 48vw" width="960" height="1280" alt="Sive ploče u visokom sjaju tokom sušenja" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/35-1280.webp" aria-label="Uvećaj fotografiju: Duga bela ploča u visokom sjaju">
+              <img src="img/radovi/35-640.webp" srcset="img/radovi/35-640.webp 480w, img/radovi/35-1280.webp 960w" sizes="(min-width: 1000px) 30vw, 48vw" width="960" height="1280" alt="Duga bela ploča u visokom sjaju" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+        </div>
+      </section>
+      <section class="gal-chapter wrap" id="vrata-enterijer" aria-labelledby="vrata-enterijer-h">
+        <div class="gal-chapter__head">
+          <h2 id="vrata-enterijer-h">Vrata i enterijer</h2>
+          <p>Sobna vrata i drugi elementi prostora. 2 fotografije</p>
+        </div>
+        <div class="gal-grid">
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/40-1280.webp" aria-label="Uvećaj fotografiju: Hodnik sa dvoje belih sobnih vrata">
+              <img src="img/radovi/40-640.webp" srcset="img/radovi/40-640.webp 480w, img/radovi/40-1280.webp 960w" sizes="(min-width: 1000px) 30vw, 48vw" width="960" height="1280" alt="Hodnik sa dvoje belih sobnih vrata" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+          <figure class="gal-item">
+            <button type="button" class="photo-btn" data-full="img/radovi/42-1280.webp" aria-label="Uvećaj fotografiju: Dekorativni plafon sa drvenim letvama i LED osvetljenjem">
+              <img src="img/radovi/42-640.webp" srcset="img/radovi/42-640.webp 361w, img/radovi/42-1280.webp 721w" sizes="(min-width: 1000px) 30vw, 48vw" width="721" height="1280" alt="Dekorativni plafon sa drvenim letvama i LED osvetljenjem" loading="lazy" decoding="async" />
+            </button>
+          </figure>
+        </div>
+      </section>
+
+      <section class="gal-cta wrap" aria-labelledby="cta-h">
+        <h2 id="cta-h">Imate nešto za farbanje?</h2>
+        <a class="btn btn--accent" href="index.html#kontakt">Zatražite ponudu</a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer__top">
+          <div>
+            <p class="footer__brand">Profesionalno<br />farbanje</p>
+            <p class="footer__brand-note">Farbanje i obnova nameštaja, kuhinjskih frontova i vrata.</p>
+          </div>
+          <nav aria-label="Navigacija u podnožju">
+            <h2>Sajt</h2>
+            <ul>
+              <li><a href="index.html#usluge">Usluge</a></li>
+              <li><a href="galerija.html">Galerija radova</a></li>
+              <li><a href="index.html#proces">Proces</a></li>
+              <li><a href="index.html#kontakt">Kontakt</a></li>
+            </ul>
+          </nav>
+          <div>
+            <h2>Kontakt</h2>
+            <address>
+              <a href="tel:+381616115567">+381 61 6115 567</a><br />
+              <a href="mailto:adistahiri97@gmail.com">adistahiri97@gmail.com</a><br />
+              <a href="https://www.instagram.com/profesionalno_farbanje" target="_blank" rel="noopener">Instagram</a>
+            </address>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p>© <span class="js-year">2026</span> Profesionalno farbanje</p>
+          <p><a href="politika-privatnosti.html">Politika privatnosti</a></p>
+        </div>
       </div>
-      <p class="footer__giant" aria-hidden="true">Farbanje</p>
-      <p class="footer__bottom">
-        © <span id="year">2026</span> Profesionalno farbanje. Sva prava
-        zadržana.
-      </p>
     </footer>
-    <dialog class="lightbox" id="lightbox" aria-label="Uvećana fotografija">
-      <button type="button" class="lightbox__close">Zatvori</button>
-      <img alt="" />
+
+    <dialog class="lightbox" id="lightbox" aria-label="Pregled fotografije">
+      <div class="lightbox__bar">
+        <p class="lightbox__count" aria-live="polite"></p>
+        <button type="button" class="lightbox__close">Zatvori</button>
+      </div>
+      <figure class="lightbox__stage">
+        <img alt="" />
+        <figcaption class="lightbox__caption"></figcaption>
+      </figure>
+      <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Prethodna fotografija">←</button>
+      <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Sledeća fotografija">→</button>
     </dialog>
+
     <script src="main.js" defer></script>
   </body>
 </html>

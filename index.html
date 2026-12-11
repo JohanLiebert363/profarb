@@ -2,44 +2,32 @@
 <html lang="sr-Latn">
   <head>
     <meta charset="UTF-8" />
-    <meta name="color-scheme" content="light" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>
-      Profesionalno farbanje — krečenje, gletovanje i završni radovi
-    </title>
-    <meta
-      name="description"
-      content="Profesionalno farbanje: krečenje zidova i plafona, gletovanje, dekorativne tehnike, farbanje stolarije i završni molerski radovi. Zatražite ponudu."
-    />
+    <meta name="color-scheme" content="light" />
+    <title>Profesionalno farbanje — farbanje i obnova nameštaja, kuhinja i vrata</title>
+    <meta name="description" content="Farbanje i obnova nameštaja, kuhinjskih frontova i sobnih vrata. Mat ili visoki sjaj, pažljiva priprema i uredan završetak. Pošaljite upit za ponudu." />
     <meta name="theme-color" content="#f6ece2" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="sr_RS" />
-    <meta property="og:title" content="Profesionalno farbanje" />
-    <meta
-      property="og:description"
-      content="Boja koja prostoru daje novi karakter."
-    />
-    <meta property="og:image" content="img/11-1600.webp" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d1a17'/%3E%3Cpath d='M9 24V8h8a5 5 0 010 10h-8' fill='none' stroke='%23f6ece2' stroke-width='3'/%3E%3C/svg%3E"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Hanken+Grotesk:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d1a17'/%3E%3Cpath d='M9 24V8h8a5 5 0 010 10h-8' fill='none' stroke='%23f6ece2' stroke-width='3'/%3E%3C/svg%3E" />
+    <link rel="preload" href="fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <script>
       document.documentElement.classList.add("js");
     </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="sr_RS" />
+    <meta property="og:title" content="Profesionalno farbanje" />
+    <meta property="og:description" content="Farbanje i obnova nameštaja, kuhinjskih frontova i vrata." />
+    <!-- og:image mora biti pun URL (https://…) kada domen bude poznat -->
+    <meta property="og:image" content="img/11-1600.webp" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "HousePainter",
+        "@type": "LocalBusiness",
         "name": "Profesionalno farbanje",
+        "description": "Farbanje i obnova nameštaja, kuhinjskih frontova i vrata.",
         "telephone": "+381616115567",
+        "email": "adistahiri97@gmail.com",
         "sameAs": ["https://www.instagram.com/profesionalno_farbanje"]
       }
     </script>
@@ -48,23 +36,19 @@
     <a class="skip" href="#sadrzaj">Pređi na sadržaj</a>
 
     <header class="site-header" id="top">
-      <a
-        class="wordmark"
-        href="#top"
-        aria-label="Profesionalno farbanje — početna"
-      >
+      <a class="wordmark" href="#top" aria-label="Profesionalno farbanje — početna">
         <span class="wordmark__mark" aria-hidden="true"></span>
         <span>Profesionalno<br />farbanje</span>
       </a>
-      <button class="menu-btn" aria-expanded="false" aria-controls="nav">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">
         <span class="menu-btn__label">Meni</span>
         <span class="menu-btn__bars" aria-hidden="true"></span>
       </button>
       <nav id="nav" class="nav" aria-label="Glavna navigacija">
         <ul>
-          <li><a href="#top">Početna</a></li>
           <li><a href="#usluge">Usluge</a></li>
-          <li><a href="#radovi">Naši radovi</a></li>
+          <li><a href="#radovi">Radovi</a></li>
+          <li><a href="#proces">Proces</a></li>
           <li><a href="#o-nama">O nama</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
         </ul>
@@ -73,417 +57,302 @@
     </header>
 
     <main id="sadrzaj">
-      <section class="hero">
-        <p class="hero__giant" aria-hidden="true">Farbanje</p>
-        <div class="hero__top">
-          <p class="eyebrow">Molerski i farbarski radovi</p>
-          <h1 class="hero__title">
-            <span class="line"><span>Boja koja prostoru daje</span></span>
-            <span class="line"
-              ><span><em>novi karakter.</em></span></span
-            >
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__inner wrap">
+          <p class="eyebrow">Farbanje · Lakiranje · Obnova</p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="line"><span>Nameštaj kao nov.</span></span>
+            <span class="line"><span><em>Rad s pažnjom.</em></span></span>
           </h1>
-          <p class="hero__lead">
-            Profesionalno farbanje i završni radovi sa pažnjom posvećenom svakom
-            detalju.
-          </p>
-          <div class="hero__actions">
-            <a class="btn btn--accent" href="#kontakt">Zatražite ponudu</a>
-            <a class="btn btn--ghost" href="#radovi">Pogledajte naše radove</a>
+          <div class="hero__aside">
+            <p class="lead">
+              Farbanje i obnova nameštaja, kuhinjskih frontova i vrata — mat ili
+              u visokom sjaju, sa pažljivom pripremom i urednim završetkom.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--accent" href="#kontakt">Zatražite ponudu</a>
+              <a class="link-arrow" href="#radovi">Pogledajte radove</a>
+            </div>
           </div>
         </div>
-        <figure class="hero__frame">
+        <figure class="hero__media wrap">
           <img
             src="img/11-1600.webp"
             srcset="img/11-800.webp 800w, img/11-1600.webp 1600w"
-            sizes="(min-width:1200px) 1100px, 90vw"
+            sizes="(min-width: 82rem) 78rem, 100vw"
             width="1600"
             height="901"
-            alt="Kuhinja sa farbanim belim frontovima i drvenom radnom pločom"
+            alt="Bela kuhinja u obliku slova L sa farbanim frontovima"
             fetchpriority="high"
           />
-          <figcaption>Farbani kuhinjski frontovi</figcaption>
+          <figcaption>
+            <span>Bela kuhinja, farbani frontovi</span>
+            <a href="galerija.html">Sva galerija</a>
+          </figcaption>
         </figure>
       </section>
 
-      <section class="band" aria-label="Fotografija rada">
-        <img
-          src="img/12-1600.webp"
-          srcset="img/12-800.webp 800w, img/12-1600.webp 1600w"
-          sizes="100vw"
-          width="1600"
-          height="901"
-          alt=""
-          loading="lazy"
-        />
-        <p class="band__text reveal">Priprema je <em>pola posla.</em></p>
-      </section>
-
-      <section class="services" id="usluge">
-        <div class="section-head reveal">
+      <section class="services section wrap" id="usluge" aria-labelledby="usluge-h">
+        <div class="services__head reveal">
           <p class="eyebrow">01 — Usluge</p>
-          <h2>Od pripreme površine do poslednjeg sloja.</h2>
+          <h2 id="usluge-h">Od pripreme površine do poslednjeg sloja.</h2>
+          <p class="lead">
+            Od jedne komode do cele kuhinje: komadi koje želite da sačuvate
+            dobijaju novu boju i novu završnu površinu.
+          </p>
         </div>
         <ol class="service-list">
           <li class="service reveal">
             <span class="service__no">01</span>
-            <h3>Gletovanje i priprema površina</h3>
-            <p>
-              Gletovanje, brušenje i izravnavanje. Dobar završetak počinje od
-              podloge, zato joj posvećujemo najviše pažnje.
-            </p>
+            <h3>Farbanje nameštaja</h3>
+            <p>Stolovi, stolice, komode, ormari i kreveti. Površina se priprema, farba i ostavlja glatka na dodir.</p>
           </li>
           <li class="service reveal">
             <span class="service__no">02</span>
-            <h3>Dekorativne tehnike</h3>
-            <p>
-              Strukture i efekti na zidovima za prostore kojima je potreban
-              karakter. Rešenje biramo zajedno, prema prostoru i vašem ukusu.
-            </p>
+            <h3>Kuhinjski frontovi</h3>
+            <p>Farbanje frontova i elemenata kuhinje, mat ili u visokom sjaju, bez zamene cele kuhinje.</p>
           </li>
           <li class="service reveal">
             <span class="service__no">03</span>
-            <h3>Farbanje stolarije</h3>
-            <p>
-              Vrata, prozori, radijatori, kuhinjski i drugi frontovi. Površine
-              se pripremaju, farbaju i ostavljaju glatke na dodir.
-            </p>
+            <h3>Restauracija i obnova</h3>
+            <p>Skidanje starog sloja, popravka oštećenja, brušenje i novi završni sloj. Stari komadi dobijaju novi život.</p>
           </li>
           <li class="service reveal">
             <span class="service__no">04</span>
-            <h3>Završni molerski radovi</h3>
-            <p>
-              Silikoniranje, lajsne, ispravke i poslednji detalji koji
-              razdvajaju završen posao od dobro završenog posla.
-            </p>
+            <h3>Vrata i unutrašnja stolarija</h3>
+            <p>Farbanje sobnih vrata, štokova i drugih drvenih elemenata u prostoru.</p>
+          </li>
+          <li class="service reveal">
+            <span class="service__no">05</span>
+            <h3>Završni sloj i zaštita</h3>
+            <p>Poslednji slojevi, ispravke i detalji koji razdvajaju završen posao od dobro završenog posla.</p>
           </li>
         </ol>
       </section>
 
-      <section class="work" id="radovi">
-        <div class="section-head reveal">
-          <p class="eyebrow">02 — Naši radovi</p>
-          <h2>Površine koje se vide i osećaju.</h2>
+      <section class="work section" id="radovi" aria-labelledby="radovi-h">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow">02 — Radovi</p>
+              <h2 id="radovi-h">Površine koje se vide i osećaju.</h2>
+            </div>
+            <a class="link-arrow" href="galerija.html">Sva galerija (38)</a>
+          </div>
+          <div class="work-grid">
+          <figure class="work-item work-item--tall reveal">
+            <button type="button" class="photo-btn" data-full="img/radovi/33-1280.webp" aria-label="Uvećaj fotografiju: Stočić sa intarzijom u visokom sjaju">
+              <img src="img/radovi/33-640.webp" srcset="img/radovi/33-640.webp 480w, img/radovi/33-1280.webp 960w" sizes="(min-width: 760px) 38vw, 100vw" width="960" height="1280" alt="Stočić sa intarzijom u visokom sjaju" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Stočić sa intarzijom u visokom sjaju</figcaption>
+          </figure>
+            <div class="work-grid__side">
+          <figure class="work-item work-item--wide reveal">
+            <button type="button" class="photo-btn" data-full="img/radovi/21-1280.webp" aria-label="Uvećaj fotografiju: Bela kuhinja sa vitrinama i zidom od kamena">
+              <img src="img/radovi/21-640.webp" srcset="img/radovi/21-640.webp 640w, img/radovi/21-1280.webp 1280w" sizes="(min-width: 760px) 54vw, 100vw" width="1280" height="720" alt="Bela kuhinja sa vitrinama i zidom od kamena" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Bela kuhinja sa vitrinama</figcaption>
+          </figure>
+          <figure class="work-item work-item--square reveal">
+            <button type="button" class="photo-btn" data-full="img/radovi/17-1280.webp" aria-label="Uvećaj fotografiju: Bela komoda sa dekorativnim ornamentima i izvijenim nogama">
+              <img src="img/radovi/17-640.webp" srcset="img/radovi/17-640.webp 640w, img/radovi/17-1280.webp 1280w" sizes="(min-width: 760px) 26vw, 50vw" width="1280" height="960" alt="Bela komoda sa dekorativnim ornamentima i izvijenim nogama" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Komoda sa ornamentima</figcaption>
+          </figure>
+          <figure class="work-item work-item--square reveal">
+            <button type="button" class="photo-btn" data-full="img/radovi/40-1280.webp" aria-label="Uvećaj fotografiju: Hodnik sa dvoje belih sobnih vrata">
+              <img src="img/radovi/40-640.webp" srcset="img/radovi/40-640.webp 480w, img/radovi/40-1280.webp 960w" sizes="(min-width: 760px) 26vw, 50vw" width="960" height="1280" alt="Hodnik sa dvoje belih sobnih vrata" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Sobna vrata</figcaption>
+          </figure>
+            </div>
+          </div>
+          <div class="work__foot reveal">
+            <p>Novi radovi se redovno objavljuju na
+              <a href="https://www.instagram.com/profesionalno_farbanje" target="_blank" rel="noopener">Instagram profilu</a>.</p>
+            <a class="btn btn--ghost" href="galerija.html">Pogledajte sve radove</a>
+          </div>
         </div>
-        <div class="work-grid">
-          <figure class="work-item work-item--a reveal">
-            <button
-              type="button"
-              class="work-item__btn"
-              data-full="img/11-1600.webp"
-              data-alt="Kuhinja sa farbanim belim frontovima"
-              aria-label="Uvećaj fotografiju: kuhinjski frontovi"
-            >
-              <img
-                src="img/11-1600.webp"
-                srcset="img/11-800.webp 800w, img/11-1600.webp 1600w"
-                sizes="(min-width:900px) 62vw, 100vw"
-                width="1600"
-                height="901"
-                alt="Kuhinja sa farbanim belim frontovima"
-                loading="lazy"
-              />
-            </button>
-            <figcaption><span>Rad 01</span> Kuhinjski frontovi</figcaption>
-          </figure>
-          <figure class="work-item work-item--b reveal">
-            <button
-              type="button"
-              class="work-item__btn"
-              data-full="img/12-1600.webp"
-              data-alt="Farbani element pregrade u dnevnom boravku"
-              aria-label="Uvećaj fotografiju: element pregrade"
-            >
-              <img
-                src="img/12-800.webp"
-                srcset="img/12-800.webp 800w, img/12-1600.webp 1600w"
-                sizes="(min-width:900px) 34vw, 100vw"
-                width="1600"
-                height="901"
-                alt="Farbani element pregrade u dnevnom boravku"
-                loading="lazy"
-              />
-            </button>
-            <figcaption><span>Rad 02</span> Element pregrade</figcaption>
-          </figure>
-          <figure class="work-item work-item--c reveal">
-            <button
-              type="button"
-              class="work-item__btn"
-              data-full="img/13-1600.webp"
-              data-alt="Farbani niski element sa radnom pločom"
-              aria-label="Uvećaj fotografiju: niski element"
-            >
-              <img
-                src="img/13-800.webp"
-                srcset="img/13-800.webp 800w, img/13-1600.webp 1600w"
-                sizes="(min-width:900px) 40vw, 100vw"
-                width="1600"
-                height="901"
-                alt="Farbani niski element sa radnom pločom"
-                loading="lazy"
-              />
-            </button>
-            <figcaption><span>Rad 03</span> Niski element</figcaption>
-          </figure>
-        </div>
-        <p class="work__more reveal">
-          <a class="btn btn--light" href="galerija.html"
-            >Pogledajte sve radove</a
-          >
-        </p>
-        <p class="work__note reveal">
-          Više radova možete pogledati na našem
-          <a
-            href="https://www.instagram.com/profesionalno_farbanje"
-            target="_blank"
-            rel="noopener"
-            >Instagram profilu</a
-          >.
-        </p>
       </section>
 
-      <section class="process" id="proces">
-        <div class="process__head reveal">
-          <p class="eyebrow">03 — Proces</p>
-          <h2>Četiri koraka, bez improvizacije.</h2>
+      <section class="process section wrap" id="proces" aria-labelledby="proces-h">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">03 — Proces</p>
+            <h2 id="proces-h">Priprema je <em>pola posla.</em></h2>
+            <p class="lead">Od prvog upita do završenog posla, u pet jasnih koraka.</p>
+          </div>
         </div>
         <ol class="steps">
           <li class="step reveal">
             <span class="step__no">01</span>
-            <div>
-              <h3>Dogovor i procena</h3>
-              <p>
-                Pregledamo prostor, razgovaramo o željenom rezultatu i
-                dogovaramo obim radova.
-              </p>
-            </div>
+            <h3>Upit</h3>
+            <p>Pošaljite opis i, ako možete, fotografije — preko formulara, telefona ili Instagrama.</p>
           </li>
           <li class="step reveal">
             <span class="step__no">02</span>
-            <div>
-              <h3>Priprema prostora</h3>
-              <p>
-                Zaštita poda i nameštaja, popravka oštećenja i priprema površina
-                za nanošenje boje.
-              </p>
-            </div>
+            <h3>Dogovor i procena</h3>
+            <p>Pogledamo komad ili prostor, razgovaramo o boji i željenom izgledu i dogovaramo obim posla.</p>
           </li>
           <li class="step reveal">
             <span class="step__no">03</span>
-            <div>
-              <h3>Izvođenje radova</h3>
-              <p>
-                Nanošenje slojeva uz pažnju na ivice, prelaze i ujednačenost, uz
-                održavanje urednosti.
-              </p>
-            </div>
+            <h3>Priprema</h3>
+            <p>Zaštita prostora, skidanje starog sloja, popravka oštećenja i brušenje.</p>
           </li>
           <li class="step reveal">
             <span class="step__no">04</span>
-            <div>
-              <h3>Završna kontrola</h3>
-              <p>
-                Zajednički pregled posla, ispravke ako su potrebne i čišćenje
-                prostora.
-              </p>
-            </div>
+            <h3>Farbanje</h3>
+            <p>Nanošenje slojeva uz pažnju na ivice, prelaze i ujednačenost površine.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__no">05</span>
+            <h3>Završni pregled</h3>
+            <p>Zajedno pregledamo rezultat, sitne ispravke radimo odmah, a prostor ostaje uredan.</p>
           </li>
         </ol>
       </section>
 
-      <section class="about" id="o-nama">
-        <div class="about__lead reveal">
-          <p class="eyebrow">04 — O nama</p>
-          <h2>Posao se vidi u detaljima.</h2>
-          <p>
-            Profesionalno farbanje počiva na jednostavnoj ideji: dobro
-            pripremljena površina, pažljivo nanet sloj i uredan prostor kada
-            završimo.
-          </p>
+      <section class="about section" id="o-nama" aria-labelledby="o-nama-h">
+        <div class="about__grid wrap">
+          <figure class="about__media reveal">
+            <img src="img/radovi/27-640.webp" srcset="img/radovi/27-640.webp 640w, img/radovi/27-1280.webp 1280w" sizes="(min-width: 900px) 40vw, 100vw" width="1280" height="1280" alt="Profilisani kuhinjski front u krem boji u ruci majstora" loading="lazy" decoding="async" />
+            <figcaption>Profilisani kuhinjski front, završen</figcaption>
+          </figure>
+          <div class="about__text reveal">
+            <p class="eyebrow">04 — O nama</p>
+            <h2 id="o-nama-h">Posao se vidi u detaljima.</h2>
+            <p class="lead">
+              Iza Profesionalnog farbanja stoji majstor koji je sa vama od prve
+              procene do poslednjeg sloja — razgovarate sa osobom koja će raditi
+              na vašem nameštaju.
+            </p>
+            <dl class="values">
+              <div><dt>Preciznost</dt><dd>Ravne ivice i ujednačen nanos.</dd></div>
+              <div><dt>Priprema pre boje</dt><dd>Dobra površina počinje od podloge.</dd></div>
+              <div><dt>Urednost</dt><dd>Prostor zaštićen tokom rada i čist posle.</dd></div>
+              <div><dt>Jasan dogovor</dt><dd>Znate šta se radi i kojim redosledom.</dd></div>
+            </dl>
+          </div>
         </div>
-        <ul class="values">
-          <li class="reveal">
-            <strong>Preciznost</strong
-            ><span>Ravne ivice, ujednačen nanos.</span>
-          </li>
-          <li class="reveal">
-            <strong>Kvalitet izrade</strong
-            ><span>Priprema pre boje, ne posle.</span>
-          </li>
-          <li class="reveal">
-            <strong>Pažnja prema detaljima</strong
-            ><span>Ono što ostaje kada se radovi završe.</span>
-          </li>
-          <li class="reveal">
-            <strong>Urednost tokom rada</strong
-            ><span>Prostor zaštićen i čist.</span>
-          </li>
-          <li class="reveal">
-            <strong>Profesionalan pristup</strong
-            ><span>Jasan dogovor i poštovanje vašeg vremena.</span>
-          </li>
-        </ul>
       </section>
 
-      <section class="contact" id="kontakt">
-        <div class="contact__intro reveal">
-          <p class="eyebrow">05 — Kontakt</p>
-          <h2>Recite nam šta farbamo.</h2>
-          <p>
-            Opišite prostor ili predmet i javićemo vam se sa predlogom ili
-            ponudom.
-          </p>
-          <dl class="contact__details">
-            <div>
-              <dt>Telefon</dt>
-              <dd><a href="tel:+381616115567">+381 61 6115 567</a></dd>
+      <section class="contact section" id="kontakt" aria-labelledby="kontakt-h">
+        <div class="contact__grid wrap">
+          <div class="contact__intro reveal">
+            <p class="eyebrow">05 — Kontakt</p>
+            <h2 id="kontakt-h">Recite nam šta farbamo.</h2>
+            <p class="lead">
+              Opišite komad nameštaja, kuhinju ili vrata i javićemo vam se sa
+              predlogom ili ponudom.
+            </p>
+            <dl class="contact__details">
+              <div><dt>Telefon</dt><dd><a href="tel:+381616115567">+381 61 6115 567</a></dd></div>
+              <div><dt>Email</dt><dd><a href="mailto:adistahiri97@gmail.com">adistahiri97@gmail.com</a></dd></div>
+              <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/profesionalno_farbanje" target="_blank" rel="noopener">@profesionalno_farbanje</a></dd></div>
+            </dl>
+          </div>
+
+          <form class="form reveal" id="contact-form" novalidate aria-labelledby="form-h">
+            <h3 class="form__title" id="form-h">Pošaljite upit</h3>
+            <input type="hidden" name="access_key" value="88676f07-f0fc-4557-a74c-319f40ec299e" />
+            <input type="hidden" name="subject" value="Novi upit sa sajta Profesionalno farbanje" />
+            <input type="hidden" name="from_name" value="Sajt Profesionalno farbanje" />
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <div class="field">
+              <label for="f-name">Ime i prezime</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" />
+              <p class="field__error" id="e-name"></p>
             </div>
-            <div>
-              <dt>Email</dt>
-              <dd>adistahiri97@gmail.com</dd>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required />
+                <p class="field__error" id="e-email"></p>
+              </div>
+              <div class="field">
+                <label for="f-phone">Telefon</label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
+                <p class="field__error" id="e-phone"></p>
+              </div>
             </div>
-            <div>
-              <dt>Instagram</dt>
-              <dd>
-                <a
-                  href="https://www.instagram.com/profesionalno_farbanje"
-                  target="_blank"
-                  rel="noopener"
-                  >@profesionalno_farbanje</a
-                >
-              </dd>
+            <div class="field">
+              <label for="f-service">Vrsta usluge</label>
+              <select id="f-service" name="service" required>
+                <option value="">Izaberite uslugu</option>
+                <option>Farbanje nameštaja</option>
+                <option>Kuhinjski frontovi</option>
+                <option>Restauracija i obnova</option>
+                <option>Vrata i unutrašnja stolarija</option>
+                <option>Završni sloj i zaštita</option>
+                <option>Nešto drugo</option>
+              </select>
+              <p class="field__error" id="e-service"></p>
             </div>
-          </dl>
+            <div class="field">
+              <label for="f-message">Poruka</label>
+              <p class="field__hint" id="h-message">Šta treba farbati, približne dimenzije, željena boja ili sjaj.</p>
+              <textarea id="f-message" name="message" rows="5" required minlength="10" aria-describedby="h-message"></textarea>
+              <p class="field__error" id="e-message"></p>
+            </div>
+            <div class="form__foot">
+              <button class="btn btn--accent form__submit" type="submit">
+                <span class="btn__text">Pošaljite upit</span><span class="btn__loading" aria-hidden="true">Slanje…</span>
+              </button>
+              <p class="form__privacy">
+                Podatke iz formulara koristimo samo da bismo odgovorili na vaš
+                upit. Više u <a href="politika-privatnosti.html">politici privatnosti</a>.
+              </p>
+              <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
         </div>
-
-        <form class="form reveal" id="contact-form" novalidate>
-          <input
-            type="hidden"
-            name="access_key"
-            value="88676f07-f0fc-4557-a74c-319f40ec299e"
-          />
-          <input
-            type="hidden"
-            name="subject"
-            value="Novi upit sa sajta Profesionalno farbanje"
-          />
-          <input
-            type="hidden"
-            name="from_name"
-            value="Sajt Profesionalno farbanje"
-          />
-          <input
-            type="checkbox"
-            name="botcheck"
-            class="hp"
-            tabindex="-1"
-            autocomplete="off"
-            aria-hidden="true"
-          />
-
-          <div class="field">
-            <label for="f-name">Ime i prezime</label>
-            <input
-              id="f-name"
-              name="name"
-              type="text"
-              autocomplete="name"
-              required
-              minlength="2"
-            />
-            <p class="field__error" id="e-name" role="alert"></p>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="f-email">Email</label>
-              <input
-                id="f-email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                required
-              />
-              <p class="field__error" id="e-email" role="alert"></p>
-            </div>
-            <div class="field">
-              <label for="f-phone">Telefon</label>
-              <input
-                id="f-phone"
-                name="phone"
-                type="tel"
-                autocomplete="tel"
-                inputmode="tel"
-                required
-              />
-              <p class="field__error" id="e-phone" role="alert"></p>
-            </div>
-          </div>
-          <div class="field">
-            <label for="f-service">Vrsta usluge</label>
-            <select id="f-service" name="service" required>
-              <option value="">Izaberite uslugu</option>
-              <option>Farbanje stolarije</option>
-              <option>Gletovanje i priprema površina</option>
-              <option>Dekorativne tehnike</option>
-              <option>Završni molerski radovi</option>
-              <option>Nešto drugo</option>
-            </select>
-            <p class="field__error" id="e-service" role="alert"></p>
-          </div>
-          <div class="field">
-            <label for="f-message">Poruka</label>
-            <textarea
-              id="f-message"
-              name="message"
-              rows="5"
-              required
-              minlength="10"
-            ></textarea>
-            <p class="field__error" id="e-message" role="alert"></p>
-          </div>
-          <button class="btn btn--accent form__submit" type="submit">
-            <span class="btn__text">Pošaljite upit</span
-            ><span class="btn__loading" aria-hidden="true">Slanje…</span>
-          </button>
-          <p
-            class="form__status"
-            id="form-status"
-            role="status"
-            aria-live="polite"
-          ></p>
-        </form>
       </section>
     </main>
 
     <footer class="footer">
-      <div class="footer__top">
-        <p class="footer__brand">Profesionalno<br />farbanje</p>
-        <nav aria-label="Navigacija u podnožju">
-          <ul>
-            <li><a href="#top">Početna</a></li>
-            <li><a href="#usluge">Usluge</a></li>
-            <li><a href="#radovi">Naši radovi</a></li>
-            <li><a href="#o-nama">O nama</a></li>
-            <li><a href="#kontakt">Kontakt</a></li>
-          </ul>
-        </nav>
-        <address>
-          <a href="tel:+381616115567">+381 61 6115 567</a><br />
-          [email adresa]<br />
-          [adresa / područje rada]
-        </address>
+      <div class="wrap">
+        <div class="footer__top">
+          <div>
+            <p class="footer__brand">Profesionalno<br />farbanje</p>
+            <p class="footer__brand-note">Farbanje i obnova nameštaja, kuhinjskih frontova i vrata.</p>
+          </div>
+          <nav aria-label="Navigacija u podnožju">
+            <h2>Sajt</h2>
+            <ul>
+              <li><a href="#usluge">Usluge</a></li>
+              <li><a href="galerija.html">Galerija radova</a></li>
+              <li><a href="#proces">Proces</a></li>
+              <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+          </nav>
+          <div>
+            <h2>Kontakt</h2>
+            <address>
+              <a href="tel:+381616115567">+381 61 6115 567</a><br />
+              <a href="mailto:adistahiri97@gmail.com">adistahiri97@gmail.com</a><br />
+              <a href="https://www.instagram.com/profesionalno_farbanje" target="_blank" rel="noopener">Instagram</a>
+            </address>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p>© <span class="js-year">2026</span> Profesionalno farbanje</p>
+          <p><a href="politika-privatnosti.html">Politika privatnosti</a></p>
+        </div>
       </div>
-      <p class="footer__giant" aria-hidden="true">Farbanje</p>
-      <p class="footer__bottom">
-        © <span id="year">2026</span> Profesionalno farbanje. Sva prava
-        zadržana.
-      </p>
     </footer>
 
-    <dialog class="lightbox" id="lightbox" aria-label="Uvećana fotografija">
-      <button type="button" class="lightbox__close">Zatvori</button>
-      <img alt="" />
+    <dialog class="lightbox" id="lightbox" aria-label="Pregled fotografije">
+      <div class="lightbox__bar">
+        <p class="lightbox__count" aria-live="polite"></p>
+        <button type="button" class="lightbox__close">Zatvori</button>
+      </div>
+      <figure class="lightbox__stage">
+        <img alt="" />
+        <figcaption class="lightbox__caption"></figcaption>
+      </figure>
+      <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Prethodna fotografija">←</button>
+      <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Sledeća fotografija">→</button>
     </dialog>
 
     <script src="main.js" defer></script>
