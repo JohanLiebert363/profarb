@@ -47,10 +47,10 @@
   --paper: #fbf6ef;
   --ink: #1d1a17;
   --ink-soft: #4b423b;
-  --muted: #6b6056;
+  --muted: #655a50; /* same values as styles.css: ≥4.5:1 text, ≥3:1 field borders */
   --accent: #2f5d46;
   --line: rgba(29, 26, 23, 0.16);
-  --line-strong: rgba(29, 26, 23, 0.4);
+  --line-strong: rgba(29, 26, 23, 0.55);
   --error: #8a2f2f;
   --error-bg: rgba(138, 47, 47, 0.08);
   --ok: #2b5a32;
@@ -241,6 +241,25 @@ form {
 /* the browser's own reveal button would duplicate ours */
 .password input::-ms-reveal {
   display: none;
+}
+.caps {
+  margin: 0.4rem 0 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.caps[hidden] {
+  display: none;
+}
+.caps svg {
+  flex: none;
+}
+::selection {
+  background: var(--accent);
+  color: var(--paper);
 }
 
 .form-error {

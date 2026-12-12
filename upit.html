@@ -14,7 +14,8 @@
     <script>
       document.documentElement.classList.add("js");
       try {
-        if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+        var t = localStorage.getItem("theme");
+        if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.dataset.theme = "dark";
       } catch (e) {}
     </script>
   </head>
@@ -166,7 +167,7 @@
         </div>
         <div class="footer__bottom">
           <p>© <span class="js-year">2026</span> Profesionalno farbanje</p>
-          <p><a href="politika-privatnosti.html">Politika privatnosti</a></p>
+          <p class="footer__links"><a href="politika-privatnosti.html">Politika privatnosti</a><a class="footer__admin" href="/admin/" rel="nofollow"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="11" x="4" y="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></g></svg>Administracija</a></p>
         </div>
       </div>
     </footer>

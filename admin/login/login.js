@@ -3,8 +3,12 @@
 (function () {
   "use strict";
 
+  // same rule as the public site: the visitor's choice, otherwise the system setting
   try {
-    if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+    var theme = localStorage.getItem("theme");
+    if (theme === "dark" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.dataset.theme = "dark";
+    }
   } catch (e) {}
 
   var ADMIN = "/admin/";
@@ -55,6 +59,17 @@
       pass.focus();
     });
     toggle.setAttribute("aria-label", "Prikaži lozinku");
+
+    // warn about Caps Lock while typing the password
+    var caps = document.getElementById("caps");
+    function checkCaps(e) {
+      if (typeof e.getModifierState === "function") caps.hidden = !e.getModifierState("CapsLock");
+    }
+    pass.addEventListener("keydown", checkCaps);
+    pass.addEventListener("keyup", checkCaps);
+    pass.addEventListener("blur", function () {
+      caps.hidden = true;
+    });
 
     function fieldError(input, message) {
       var field = input.closest(".field");

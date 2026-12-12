@@ -27,6 +27,18 @@
     }
   };
   applyTheme(root.dataset.theme === "dark");
+  /* until the visitor picks a theme with the button, follow the system setting */
+  var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+  var chosen = function () {
+    try {
+      return !!localStorage.getItem("theme");
+    } catch (e) {
+      return false;
+    }
+  };
+  systemDark.addEventListener("change", function (e) {
+    if (!chosen()) applyTheme(e.matches);
+  });
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
       var dark = root.dataset.theme !== "dark";
@@ -42,10 +54,15 @@
   var menuBtn = document.querySelector(".menu-btn");
   if (nav && menuBtn) {
     var label = menuBtn.querySelector(".menu-btn__label");
+    /* while the full-screen menu is open, the page behind it can't be reached with Tab */
+    var behind = document.querySelectorAll("main, footer, .skip");
     var setMenu = function (open) {
       nav.classList.toggle("is-open", open);
       document.body.classList.toggle("menu-open", open);
       document.body.style.overflow = open ? "hidden" : "";
+      behind.forEach(function (el) {
+        el.inert = open;
+      });
       menuBtn.setAttribute("aria-expanded", String(open));
       if (label) label.textContent = open ? "Zatvori" : "Meni";
     };

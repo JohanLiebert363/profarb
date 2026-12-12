@@ -117,6 +117,11 @@ test("the proxy fails closed without the GitHub App key", async () => {
   }
 });
 
+test("REPO matches the repository the admin gate checks", async () => {
+  const gate = await readFile(new URL("../admin/gate.js", import.meta.url), "utf8");
+  assert.equal(gate.match(/var REPO = "([^"]+)"/)[1], REPO);
+});
+
 test("REPO matches backend.repo in admin/config.yml", async () => {
   const yml = await readFile(new URL("../admin/config.yml", import.meta.url), "utf8");
   assert.equal(yml.match(/^\s+repo:\s*(\S+)/m)[1], REPO);
