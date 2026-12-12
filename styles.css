@@ -1515,6 +1515,14 @@ p {
 .form.is-done .wizard__progress {
   display: none;
 }
+.form__done-actions {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.form.is-done .form__done-actions {
+  display: flex;
+}
 @media (max-width: 900px) {
   .wizard {
     grid-template-columns: 1fr;
