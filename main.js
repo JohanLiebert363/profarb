@@ -11,6 +11,32 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  /* ---------- dark mode toggle ---------- */
+  var root = document.documentElement;
+  var themeBtn = document.querySelector(".theme-toggle");
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var applyTheme = function (dark) {
+    if (dark) root.dataset.theme = "dark";
+    else delete root.dataset.theme;
+    if (themeMeta) themeMeta.setAttribute("content", dark ? "#171513" : "#f6ece2");
+    if (themeBtn) {
+      var text = dark ? "Svetli režim" : "Tamni režim";
+      themeBtn.setAttribute("aria-pressed", String(dark));
+      themeBtn.setAttribute("aria-label", text);
+      themeBtn.title = text;
+    }
+  };
+  applyTheme(root.dataset.theme === "dark");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var dark = root.dataset.theme !== "dark";
+      applyTheme(dark);
+      try {
+        localStorage.setItem("theme", dark ? "dark" : "light");
+      } catch (e) {}
+    });
+  }
+
   /* ---------- mobile menu ---------- */
   var nav = document.getElementById("nav");
   var menuBtn = document.querySelector(".menu-btn");
@@ -146,15 +172,27 @@
     el.textContent = new Date().getFullYear();
   });
 
-  /* ---------- contact form (Web3Forms) ---------- */
+  /* ---------- step-by-step enquiry form (Web3Forms) ---------- */
   var form = document.getElementById("contact-form");
   if (!form) return;
 
   var status = document.getElementById("form-status");
   var submitBtn = form.querySelector(".form__submit");
+  var nextBtn = form.querySelector(".wizard__next");
+  var backBtn = form.querySelector(".wizard__back");
+  var countEl = document.getElementById("step-count");
+  var bar = form.querySelector(".wizard__bar span");
+  var steps = Array.prototype.slice.call(form.querySelectorAll(".wizard__step"));
+  var current = 0;
   var sending = false;
 
   var rules = {
+    service: function (v) {
+      return v ? "" : "Izaberite vrstu usluge.";
+    },
+    message: function (v) {
+      return v.trim().length >= 10 ? "" : "Poruka treba da ima bar 10 karaktera.";
+    },
     name: function (v) {
       return v.trim().length >= 2 ? "" : "Unesite ime i prezime.";
     },
@@ -164,52 +202,119 @@
     phone: function (v) {
       return /^[+\d][\d\s()\/.-]{5,}$/.test(v.trim()) ? "" : "Unesite ispravan broj telefona.";
     },
-    service: function (v) {
-      return v ? "" : "Izaberite vrstu usluge.";
-    },
-    message: function (v) {
-      return v.trim().length >= 10 ? "" : "Poruka treba da ima bar 10 karaktera.";
-    },
   };
 
+  function fieldsOf(step) {
+    return step.getAttribute("data-fields").split(" ");
+  }
+  function valueOf(name) {
+    return form.elements[name].value || "";
+  }
+  /* the element that carries error state: the radio group, or the input itself */
+  function targetOf(name) {
+    return name === "service" ? document.getElementById("f-service") : form.elements[name];
+  }
+  function focusTarget(name) {
+    if (name === "service") {
+      var picked = form.querySelector('input[name="service"]:checked');
+      return picked || form.querySelector('input[name="service"]');
+    }
+    return form.elements[name];
+  }
+  function wrapOf(name) {
+    return name === "service" ? targetOf(name) : form.elements[name].closest(".field");
+  }
+
   /* keep any static aria-describedby (e.g. the hint) and add/remove the error id */
-  function setDescribedBy(input, errId, on) {
-    var ids = (input.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (id) {
+  function setDescribedBy(el, errId, on) {
+    var ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (id) {
       return id && id !== errId;
     });
     if (on) ids.push(errId);
-    if (ids.length) input.setAttribute("aria-describedby", ids.join(" "));
-    else input.removeAttribute("aria-describedby");
+    if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+    else el.removeAttribute("aria-describedby");
   }
 
   function validateField(name) {
-    var input = form.elements[name];
-    var msg = rules[name](input.value);
+    var msg = rules[name](valueOf(name));
     var err = document.getElementById("e-" + name);
+    var el = targetOf(name);
     err.textContent = msg;
-    input.closest(".field").classList.toggle("has-error", !!msg);
-    input.setAttribute("aria-invalid", msg ? "true" : "false");
-    setDescribedBy(input, err.id, !!msg);
+    wrapOf(name).classList.toggle("has-error", !!msg);
+    el.setAttribute("aria-invalid", msg ? "true" : "false");
+    setDescribedBy(el, err.id, !!msg);
     return !msg;
   }
 
   function clearErrors() {
     Object.keys(rules).forEach(function (n) {
-      var input = form.elements[n];
-      input.closest(".field").classList.remove("has-error");
-      input.removeAttribute("aria-invalid");
-      setDescribedBy(input, "e-" + n, false);
+      var el = targetOf(n);
+      wrapOf(n).classList.remove("has-error");
+      el.removeAttribute("aria-invalid");
+      setDescribedBy(el, "e-" + n, false);
       document.getElementById("e-" + n).textContent = "";
     });
   }
 
+  /* validate one step; returns the first invalid field name, or "" */
+  function checkStep(i) {
+    var bad = "";
+    fieldsOf(steps[i]).forEach(function (n) {
+      if (!validateField(n) && !bad) bad = n;
+    });
+    return bad;
+  }
+
+  function showStep(i, focus) {
+    current = i;
+    steps.forEach(function (step, k) {
+      step.hidden = k !== i;
+    });
+    var last = i === steps.length - 1;
+    backBtn.hidden = i === 0;
+    nextBtn.hidden = last;
+    submitBtn.hidden = !last;
+    countEl.textContent = "Korak " + (i + 1) + " od " + steps.length;
+    bar.style.width = ((i + 1) / steps.length) * 100 + "%";
+    if (focus) focusTarget(fieldsOf(steps[i])[0]).focus();
+  }
+
+  function goNext() {
+    var bad = checkStep(current);
+    if (bad) {
+      focusTarget(bad).focus();
+      return;
+    }
+    showStep(current + 1, true);
+  }
+
+  nextBtn.addEventListener("click", goNext);
+  backBtn.addEventListener("click", function () {
+    showStep(current - 1, true);
+  });
+
+  /* Enter in a one-line field moves to the next step instead of submitting early */
+  form.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" || e.target.tagName === "TEXTAREA" || e.target.tagName === "BUTTON") return;
+    if (current < steps.length - 1) {
+      e.preventDefault();
+      goNext();
+    }
+  });
+
   Object.keys(rules).forEach(function (n) {
-    form.elements[n].addEventListener("blur", function () {
-      if (form.elements[n].value) validateField(n);
+    var el = n === "service" ? targetOf(n) : form.elements[n];
+    el.addEventListener("change", function () {
+      if (wrapOf(n).classList.contains("has-error")) validateField(n);
     });
-    form.elements[n].addEventListener("input", function () {
-      if (form.elements[n].closest(".field").classList.contains("has-error")) validateField(n);
+    el.addEventListener("input", function () {
+      if (wrapOf(n).classList.contains("has-error")) validateField(n);
     });
+    if (n !== "service") {
+      el.addEventListener("blur", function () {
+        if (el.value) validateField(n);
+      });
+    }
   });
 
   function setStatus(text, kind) {
@@ -217,23 +322,31 @@
     status.className = "form__status" + (kind ? " is-" + kind : "");
   }
 
+  showStep(0, false);
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (sending) return;
+    if (current < steps.length - 1) {
+      goNext();
+      return;
+    }
     setStatus("", "");
 
-    var firstInvalid = null;
-    Object.keys(rules).forEach(function (n) {
-      if (!validateField(n) && !firstInvalid) firstInvalid = form.elements[n];
-    });
-    if (firstInvalid) {
-      firstInvalid.focus();
-      return;
+    /* re-check every step; jump back to the first one with a problem */
+    for (var i = 0; i < steps.length; i++) {
+      var bad = checkStep(i);
+      if (bad) {
+        if (i !== current) showStep(i, false);
+        focusTarget(bad).focus();
+        return;
+      }
     }
 
     /* honeypot: bots fill it, humans never see it. Pretend nothing happened, send nothing. */
     if (form.elements.botcheck.checked) {
       form.reset();
+      showStep(0, false);
       return;
     }
 
@@ -266,7 +379,10 @@
         if (r.ok && r.d && r.d.success === true) {
           form.reset();
           clearErrors();
+          form.classList.add("is-done");
           setStatus("Hvala! Vaša poruka je poslata. Javićemo vam se uskoro.", "ok");
+          status.setAttribute("tabindex", "-1");
+          status.focus();
         } else {
           throw new Error("rejected");
         }

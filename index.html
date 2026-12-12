@@ -3,16 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <title>Profesionalno farbanje — farbanje i obnova nameštaja, kuhinja i vrata</title>
     <meta name="description" content="Farbanje i obnova nameštaja, kuhinjskih frontova i sobnih vrata. Mat ili visoki sjaj, pažljiva priprema i uredan završetak. Pošaljite upit za ponudu." />
     <meta name="theme-color" content="#f6ece2" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d1a17'/%3E%3Cpath d='M9 24V8h8a5 5 0 010 10h-8' fill='none' stroke='%23f6ece2' stroke-width='3'/%3E%3C/svg%3E" />
-    <link rel="preload" href="fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <script>
       document.documentElement.classList.add("js");
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch (e) {}
     </script>
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="sr_RS" />
@@ -40,6 +43,10 @@
         <span class="wordmark__mark" aria-hidden="true"></span>
         <span>Profesionalno<br />farbanje</span>
       </a>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Tamni režim" title="Tamni režim">
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">
         <span class="menu-btn__label">Meni</span>
         <span class="menu-btn__bars" aria-hidden="true"></span>
@@ -52,14 +59,13 @@
           <li><a href="#o-nama">O nama</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
         </ul>
-        <a class="btn btn--dark nav__cta" href="#kontakt">Zatražite ponudu</a>
       </nav>
+      <a class="btn btn--dark header-cta" href="upit.html" aria-label="Zatražite ponudu"><span class="header-cta__full">Zatražite ponudu</span><span class="header-cta__short" aria-hidden="true">Ponuda</span></a>
     </header>
 
     <main id="sadrzaj">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero__inner wrap">
-          <p class="eyebrow">Farbanje · Lakiranje · Obnova</p>
           <h1 class="hero__title" id="hero-title">
             <span class="line"><span>Nameštaj kao nov.</span></span>
             <span class="line"><span><em>Rad s pažnjom.</em></span></span>
@@ -70,7 +76,7 @@
               u visokom sjaju, sa pažljivom pripremom i urednim završetkom.
             </p>
             <div class="hero__actions">
-              <a class="btn btn--accent" href="#kontakt">Zatražite ponudu</a>
+              <a class="btn btn--accent" href="upit.html">Zatražite ponudu</a>
               <a class="link-arrow" href="#radovi">Pogledajte radove</a>
             </div>
           </div>
@@ -169,7 +175,7 @@
           </div>
           <div class="work__foot reveal">
             <p>Novi radovi se redovno objavljuju na
-              <a href="https://www.instagram.com/profesionalno_farbanje" target="_blank" rel="noopener">Instagram profilu</a>.</p>
+              <a href="https://www.instagram.com/profesionalno_farbanje" target="_blank" rel="noopener" class="ig-link"><svg class="ig-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram profilu</a>.</p>
             <a class="btn btn--ghost" href="galerija.html">Pogledajte sve radove</a>
           </div>
         </div>
@@ -248,64 +254,15 @@
             <dl class="contact__details">
               <div><dt>Telefon</dt><dd><a href="tel:+381616115567">+381 61 6115 567</a></dd></div>
               <div><dt>Email</dt><dd><a href="mailto:adistahiri97@gmail.com">adistahiri97@gmail.com</a></dd></div>
-              <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/profesionalno_farbanje" target="_blank" rel="noopener">@profesionalno_farbanje</a></dd></div>
+              <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/profesionalno_farbanje" target="_blank" rel="noopener" class="ig-link"><svg class="ig-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>@profesionalno_farbanje</a></dd></div>
             </dl>
           </div>
 
-          <form class="form reveal" id="contact-form" novalidate aria-labelledby="form-h">
-            <h3 class="form__title" id="form-h">Pošaljite upit</h3>
-            <input type="hidden" name="access_key" value="88676f07-f0fc-4557-a74c-319f40ec299e" />
-            <input type="hidden" name="subject" value="Novi upit sa sajta Profesionalno farbanje" />
-            <input type="hidden" name="from_name" value="Sajt Profesionalno farbanje" />
-            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-            <div class="field">
-              <label for="f-name">Ime i prezime</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" />
-              <p class="field__error" id="e-name"></p>
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="f-email">Email</label>
-                <input id="f-email" name="email" type="email" autocomplete="email" required />
-                <p class="field__error" id="e-email"></p>
-              </div>
-              <div class="field">
-                <label for="f-phone">Telefon</label>
-                <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
-                <p class="field__error" id="e-phone"></p>
-              </div>
-            </div>
-            <div class="field">
-              <label for="f-service">Vrsta usluge</label>
-              <select id="f-service" name="service" required>
-                <option value="">Izaberite uslugu</option>
-                <option>Farbanje nameštaja</option>
-                <option>Kuhinjski frontovi</option>
-                <option>Restauracija i obnova</option>
-                <option>Vrata i unutrašnja stolarija</option>
-                <option>Završni sloj i zaštita</option>
-                <option>Nešto drugo</option>
-              </select>
-              <p class="field__error" id="e-service"></p>
-            </div>
-            <div class="field">
-              <label for="f-message">Poruka</label>
-              <p class="field__hint" id="h-message">Šta treba farbati, približne dimenzije, željena boja ili sjaj.</p>
-              <textarea id="f-message" name="message" rows="5" required minlength="10" aria-describedby="h-message"></textarea>
-              <p class="field__error" id="e-message"></p>
-            </div>
-            <div class="form__foot">
-              <button class="btn btn--accent form__submit" type="submit">
-                <span class="btn__text">Pošaljite upit</span><span class="btn__loading" aria-hidden="true">Slanje…</span>
-              </button>
-              <p class="form__privacy">
-                Podatke iz formulara koristimo samo da bismo odgovorili na vaš
-                upit. Više u <a href="politika-privatnosti.html">politici privatnosti</a>.
-              </p>
-              <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
-            </div>
-          </form>
+          <div class="contact__cta reveal">
+            <h3>Pošaljite upit</h3>
+            <p>Četiri kratka koraka: šta farbamo, opis posla, ime i kontakt. Odgovaramo sa predlogom ili ponudom.</p>
+            <a class="btn btn--accent" href="upit.html">Započnite upit →</a>
+          </div>
         </div>
       </section>
     </main>
@@ -331,7 +288,7 @@
             <address>
               <a href="tel:+381616115567">+381 61 6115 567</a><br />
               <a href="mailto:adistahiri97@gmail.com">adistahiri97@gmail.com</a><br />
-              <a href="https://www.instagram.com/profesionalno_farbanje" target="_blank" rel="noopener">Instagram</a>
+              <a href="https://www.instagram.com/profesionalno_farbanje" target="_blank" rel="noopener" class="ig-link"><svg class="ig-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</a>
             </address>
           </div>
         </div>
