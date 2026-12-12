@@ -18,7 +18,7 @@ then rebuilds the site, which takes about 1–2 minutes.
 
 ```
 /admin/login/  ── POST /api/login ──►  checks ADMIN_USERNAME + Argon2id ADMIN_PASSWORD_HASH
-                                        rate limit + session stored in Upstash Redis
+                                        rate limit + session stored in Supabase (Postgres)
                 ◄── HttpOnly session cookie (__Host-profarb_admin)
 /admin/  (admin/gate.js: no session → back to /admin/login/)
    │  Sveltia CMS, served from this site
@@ -53,8 +53,8 @@ are regenerated from `content/` on every deploy.
 
 ## One-time setup
 
-You need four things: a password hash, a Redis database for sessions, the GitHub
-App's private key, and the environment variables in Vercel. Never paste the
+You need four things: a password hash, a Supabase database for sessions, the
+GitHub App's private key, and the environment variables in Vercel. Never paste the
 password, the private key or any token into a chat, an issue or a file in Git.
 
 ### 1. Make the password hash
@@ -75,16 +75,40 @@ That line is `ADMIN_PASSWORD_HASH`. Copy all of it.
 To change the password later, run the script again, replace the variable in
 Vercel and redeploy. All existing sessions end automatically.
 
-### 2. Create the session database (Upstash Redis)
+### 2. Create the session database (Supabase)
 
-Sessions and login attempts are stored server-side in Redis, because Vercel
-functions keep no memory between requests.
+Sessions and login attempts are stored server-side in Supabase Postgres, because
+Vercel functions keep no memory between requests. The free plan is enough.
 
-Vercel → your project → **Storage** → **Create Database** → **Upstash for Redis** (free plan
-is enough) → connect it to this project, **Production** environment.
-This adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` (the variables
-`UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` also work, if you create
-the database at upstash.com yourself).
+1. Create a project at [supabase.com](https://supabase.com) (or use an existing
+   one), or add it from Vercel → your project → **Storage** → **Supabase**.
+2. In the Supabase dashboard open **SQL Editor** → **New query**, paste the whole
+   contents of [`supabase/admin-auth.sql`](supabase/admin-auth.sql) from this
+   repository and click **Run**. It is safe to run again later. It creates:
+   - the private schema `admin_auth` with the tables `sessions` and
+     `login_attempts` (Row Level Security on, no access for any API role);
+   - five functions `public.admin_auth_*`, which are the only way in, and which
+     only `service_role` may call.
+3. Check **Project Settings → Data API**: the Data API is enabled, `public` is
+   among the exposed schemas, and **`admin_auth` is not** (leave it out; it is
+   not exposed unless you add it).
+4. Note two values (Project Settings → **Data API** / **API Keys**):
+   - the **Project URL**, `https://<project-ref>.supabase.co` → `SUPABASE_URL`
+   - a **secret key** (`sb_secret_…`) → `SUPABASE_SERVICE_ROLE_KEY`. On older
+     projects the legacy **`service_role`** key (a long `eyJ…` value) also works.
+     Never use the `anon` or publishable key: the site refuses it.
+
+The secret/service-role key bypasses all database permissions, so treat it
+like a password: put it only in Vercel's environment variables. It is used only
+inside the Vercel functions and never reaches the browser.
+
+If you add Supabase through Vercel's integration, it may create
+`SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` for you (plus other variables
+this site does not use). Check that both exist for Production.
+
+If you had connected a Redis/Upstash database for this before, it is no longer
+used: you can disconnect it and delete `REDIS_URL`, `KV_REST_API_URL` and
+`KV_REST_API_TOKEN` from the environment variables.
 
 ### 3. Give the GitHub App a private key
 
@@ -122,7 +146,8 @@ only, and mark them **Sensitive**:
 | --- | --- |
 | `ADMIN_USERNAME` | the admin login name, e.g. `profarb` |
 | `ADMIN_PASSWORD_HASH` | the `$argon2id$…` line from step 1 |
-| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | added by step 2 (check they are there) |
+| `SUPABASE_URL` | the Project URL from step 2, e.g. `https://abcd1234.supabase.co` (no path after it) |
+| `SUPABASE_SERVICE_ROLE_KEY` | the secret key (`sb_secret_…`) or legacy `service_role` key from step 2 |
 | `GITHUB_APP_ID` | the App ID from step 3 |
 | `GITHUB_APP_PRIVATE_KEY` | open the `.pem` file in a text editor and paste its **whole** contents, including the `-----BEGIN…` and `-----END…` lines |
 | `GITHUB_APP_INSTALLATION_ID` | optional, from step 3.4 |
@@ -161,7 +186,8 @@ why and what to allow; check this once after the first save.
   get the same message.
 - **Server-side sessions.** After login the browser gets a random 256-bit id in
   a `__Host-` cookie with `HttpOnly`, `Secure`, `SameSite=Strict`, `Path=/`.
-  Redis stores only its SHA-256. A session ends after 2 hours without activity
+  The database stores only its SHA-256, and IP addresses only as hashes. A
+  session ends after 2 hours without activity
   and after 8 hours at most, on logout, and when the username or password
   changes. Each login creates a new session id.
 - **Login rate limiting.** At most 5 attempts per IP address per 15 minutes,
@@ -178,7 +204,14 @@ why and what to allow; check this once after the first save.
   1-hour installation token for this one repository with Contents access only.
   It is never sent to the browser. The admin page's CSP no longer allows
   connections to `api.github.com` at all.
-- **Fail closed** when any variable or Redis is missing or unreachable.
+- **Database locked down.** The session and rate-limit tables are in a private
+  schema the Supabase API does not expose, with Row Level Security on and no
+  grants. The site reaches them only through five `SECURITY DEFINER` functions
+  (fixed `search_path`) that only `service_role` can execute; the `anon` and
+  `authenticated` roles get "permission denied". The tests run the real SQL to
+  check this.
+- **Fail closed** when any variable is missing or wrong (including an anon key
+  in place of the service-role key) or the database is unreachable.
 - **Strict Content-Security-Policy on every page** (`vercel.json`). Scripts can
   only come from this site. The admin cannot load code from CDNs: the CMS is
   self-hosted from a version pinned in `package-lock.json`. Every page also sets
@@ -214,7 +247,7 @@ strong, unique admin password and keeping the Vercel and GitHub accounts
 
 ```sh
 npm ci
-npm test          # validation, login, session and proxy tests
+npm test          # validation, login, session, proxy and database (SQL) tests
 npm run preview   # builds dist/ and serves it with the vercel.json headers on http://localhost:5600
 ```
 
@@ -225,6 +258,9 @@ ignored by Git, never commit it):
 ADMIN_USERNAME=test
 ADMIN_PASSWORD_HASH='$argon2id$…'   # from npm run hash-password, use a test password, in single quotes
 ADMIN_DEV_MEMORY_STORE=1            # sessions in memory; refused on Vercel
+# or use a real (test) Supabase project instead of the memory store:
+# SUPABASE_URL=https://….supabase.co
+# SUPABASE_SERVICE_ROLE_KEY=sb_secret_…
 # only if you want the CMS to reach GitHub locally:
 # GITHUB_APP_ID=…
 # GITHUB_APP_PRIVATE_KEY=…          # base64 of the .pem is easiest on one line

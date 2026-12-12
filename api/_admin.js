@@ -4,12 +4,14 @@
 // One administrator account, configured only through environment variables:
 //   ADMIN_USERNAME        – the login name
 //   ADMIN_PASSWORD_HASH   – an Argon2id hash made with `npm run hash-password`
-//   KV_REST_API_URL, KV_REST_API_TOKEN (or UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN)
-//                         – the Upstash Redis database that holds sessions and login attempts
+//   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+//                         – the Supabase project that holds sessions and login attempts
+//                           (schema: supabase/admin-auth.sql). Used only on the server.
 //   SITE_URL              – optional, e.g. https://www.example.rs (defaults to the Vercel production domain)
 //
-// Sessions are server-side: the browser only gets a random id in an HttpOnly cookie, and Redis
-// stores just a SHA-256 of it. Anything missing or malformed turns the admin off (fail closed).
+// Sessions are server-side: the browser only gets a random id in an HttpOnly cookie, and the
+// database stores just a SHA-256 of it. Anything missing or malformed, or the database being
+// unreachable, turns the admin off (fail closed).
 
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
@@ -20,7 +22,6 @@ export const LOGIN_LIMITS = {
   ip: { max: 5, window: 15 * 60 }, // attempts per IP address
   all: { max: 50, window: 60 * 60 }, // attempts from all addresses together
 };
-const KEY = "profarb:admin:";
 const STORE_TIMEOUT_MS = 5_000;
 
 // Argon2id with at least the OWASP minimum cost (19 MiB memory, 2 passes). Weaker or other
@@ -65,85 +66,146 @@ export function adminConfig() {
   };
 }
 
-// ---------- session store (Upstash Redis over HTTPS) ----------
+// ---------- session store (Supabase) ----------
+//
+// Every store has the same five operations. Expiry is decided by the store's own clock.
+//   createSession(tokenHash, { username, credentialTag }, idleSeconds)
+//   touchSession(tokenHash, idleSeconds, maxAgeSeconds) → { username, credentialTag } | null
+//       (a live session gets its idle time extended, never past maxAge from its creation)
+//   deleteSession(tokenHash)
+//   countAttempt(key, windowSeconds) → { count, retryAfter }   (atomic)
+//   clearAttempts(key)
 
-function upstashStore(url, token) {
-  return {
-    /** Runs Redis commands in one request and returns their results in order. */
-    async run(commands) {
-      let r;
-      try {
-        r = await fetch(`${url}/pipeline`, {
-          method: "POST",
-          headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-          body: JSON.stringify(commands),
-          signal: AbortSignal.timeout(STORE_TIMEOUT_MS),
-        });
-      } catch (e) {
-        throw new StoreError(`session store unreachable: ${e.name}`);
-      }
-      const data = await r.json().catch(() => null);
-      if (!r.ok || !Array.isArray(data) || data.length !== commands.length) {
-        throw new StoreError(`session store answered ${r.status}`);
-      }
-      return data.map((d) => {
-        if (d && d.error) throw new StoreError(`session store error: ${d.error}`);
-        return d ? d.result : null;
+/** The headers that authenticate as service_role, or null if the key is not a service-role key. */
+export function supabaseAuthHeaders(key) {
+  key = String(key || "").trim();
+  if (/^sb_secret_[A-Za-z0-9_-]{16,}$/.test(key)) return { apikey: key }; // new-style secret key
+  const parts = key.split(".");
+  if (parts.length === 3 && key.startsWith("eyJ")) {
+    // legacy JWT key: refuse the anon key if it was pasted by mistake
+    try {
+      if (JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8")).role !== "service_role") return null;
+    } catch {
+      return null;
+    }
+    return { apikey: key, Authorization: `Bearer ${key}` };
+  }
+  return null;
+}
+
+function supabaseStore(url, authHeaders) {
+  /** Calls one of the functions from supabase/admin-auth.sql through the REST API. */
+  async function rpc(fn, args) {
+    let r;
+    try {
+      r = await fetch(`${url}/rest/v1/rpc/${fn}`, {
+        method: "POST",
+        headers: { ...authHeaders, "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(args),
+        signal: AbortSignal.timeout(STORE_TIMEOUT_MS),
       });
+    } catch (e) {
+      throw new StoreError(`session store unreachable: ${e.name}`);
+    }
+    const text = await r.text().catch(() => "");
+    if (!r.ok) throw new StoreError(`session store answered ${r.status}`);
+    if (!text) return null;
+    try {
+      return JSON.parse(text);
+    } catch {
+      throw new StoreError("session store sent an unreadable answer");
+    }
+  }
+
+  return {
+    async createSession(tokenHash, { username, credentialTag }, idle) {
+      await rpc("admin_auth_session_create", {
+        p_token_hash: tokenHash,
+        p_username: username,
+        p_credential_tag: credentialTag,
+        p_idle_seconds: idle,
+      });
+    },
+    async touchSession(tokenHash, idle, maxAge) {
+      const s = await rpc("admin_auth_session_touch", {
+        p_token_hash: tokenHash,
+        p_idle_seconds: idle,
+        p_max_age_seconds: maxAge,
+      });
+      if (s === null) return null;
+      if (!s || typeof s.username !== "string" || typeof s.credential_tag !== "string") {
+        throw new StoreError("session store sent an unexpected answer");
+      }
+      return { username: s.username, credentialTag: s.credential_tag };
+    },
+    async deleteSession(tokenHash) {
+      await rpc("admin_auth_session_delete", { p_token_hash: tokenHash });
+    },
+    async countAttempt(key, window) {
+      const a = await rpc("admin_auth_login_attempt", { p_key: key, p_window_seconds: window });
+      if (!a || !Number.isInteger(a.attempts) || !Number.isInteger(a.retry_after)) {
+        throw new StoreError("session store sent an unexpected answer");
+      }
+      return { count: a.attempts, retryAfter: Math.max(1, a.retry_after) };
+    },
+    async clearAttempts(key) {
+      await rpc("admin_auth_login_attempts_clear", { p_key: key });
     },
   };
 }
 
-/** In-process store for local development and tests only. Refused on Vercel. */
+/** In-process store for local development and tests only. Refused on Vercel. Same rules as the SQL. */
 function memoryStore() {
-  const data = new Map(); // key → { value, expires (ms) | 0 }
-  const live = (k) => {
-    const e = data.get(k);
-    if (e && e.expires && e.expires <= Date.now()) data.delete(k);
-    return data.get(k);
-  };
-  const ops = {
-    GET: (k) => live(k)?.value ?? null,
-    SET: (k, v, ...opts) => {
-      const nx = opts.includes("NX");
-      if (nx && live(k)) return null;
-      const ex = opts.indexOf("EX");
-      data.set(k, { value: String(v), expires: ex >= 0 ? Date.now() + Number(opts[ex + 1]) * 1000 : 0 });
-      return "OK";
+  const sessions = new Map(); // tokenHash → { username, credentialTag, created, expires } (ms)
+  const attempts = new Map(); // key → { count, reset } (ms)
+  return {
+    async createSession(tokenHash, { username, credentialTag }, idle) {
+      const now = Date.now();
+      sessions.set(tokenHash, { username, credentialTag, created: now, expires: now + idle * 1000 });
     },
-    DEL: (...ks) => ks.filter((k) => live(k) && data.delete(k)).length,
-    INCR: (k) => {
-      const e = live(k) || { value: "0", expires: 0 };
-      e.value = String(Number(e.value) + 1);
-      data.set(k, e);
-      return Number(e.value);
+    async touchSession(tokenHash, idle, maxAge) {
+      const now = Date.now();
+      const s = sessions.get(tokenHash);
+      if (!s || s.expires <= now || s.created + maxAge * 1000 <= now) {
+        sessions.delete(tokenHash);
+        return null;
+      }
+      s.expires = Math.min(now + idle * 1000, s.created + maxAge * 1000);
+      return { username: s.username, credentialTag: s.credentialTag };
     },
-    EXPIRE: (k, s) => {
-      const e = live(k);
-      if (!e) return 0;
-      e.expires = Date.now() + Number(s) * 1000;
-      return 1;
+    async deleteSession(tokenHash) {
+      sessions.delete(tokenHash);
     },
-    TTL: (k) => {
-      const e = live(k);
-      if (!e) return -2;
-      return e.expires ? Math.ceil((e.expires - Date.now()) / 1000) : -1;
+    async countAttempt(key, window) {
+      const now = Date.now();
+      let a = attempts.get(key);
+      if (!a || a.reset <= now) a = { count: 0, reset: now + window * 1000 };
+      a.count += 1;
+      attempts.set(key, a);
+      return { count: a.count, retryAfter: Math.max(1, Math.ceil((a.reset - now) / 1000)) };
+    },
+    async clearAttempts(key) {
+      attempts.delete(key);
     },
   };
-  return { run: async (commands) => commands.map(([cmd, ...args]) => ops[cmd](...args)) };
 }
 
 let devStore;
 export function sessionStore() {
-  const url = (process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "").replace(/\/+$/, "");
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
-  if (url && token) {
+  const url = (process.env.SUPABASE_URL || "").trim().replace(/\/+$/, "");
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+  if (url || key) {
+    // a half-configured database is an error, never a reason to fall back to something else
+    const auth = supabaseAuthHeaders(key);
+    let u;
     try {
-      if (new URL(url).protocol !== "https:") return null;
+      u = new URL(url);
     } catch {
       return null;
     }
-    return upstashStore(url, token);
+    const local = ["localhost", "127.0.0.1"].includes(u.hostname); // `supabase start` on this computer
+    if (!auth || (u.protocol !== "https:" && !local) || u.pathname !== "/" || u.search) return null;
+    return supabaseStore(u.origin, auth);
   }
   if (process.env.ADMIN_DEV_MEMORY_STORE === "1" && !process.env.VERCEL) {
     devStore ??= memoryStore();
@@ -234,7 +296,6 @@ export function safeEqual(a, b) {
 // ---------- sessions ----------
 
 const TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;
-const sessionKey = (token) => `${KEY}session:${sha256(token)}`;
 
 export const sessionCookie = (token, maxAge = SESSION_MAX_AGE) =>
   `${SESSION_COOKIE}=${token}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Strict`;
@@ -242,8 +303,8 @@ export const clearSessionCookie = () => sessionCookie("", 0);
 
 export async function createSession(cfg) {
   const token = randomBytes(32).toString("base64url");
-  const value = JSON.stringify({ u: cfg.username, c: cfg.credentialTag, iat: Date.now() });
-  await cfg.store.run([["SET", sessionKey(token), value, "EX", String(SESSION_IDLE)]]);
+  // only the SHA-256 of the token is stored
+  await cfg.store.createSession(sha256(token), { username: cfg.username, credentialTag: cfg.credentialTag }, SESSION_IDLE);
   return token;
 }
 
@@ -251,60 +312,41 @@ export async function createSession(cfg) {
 export async function getSession(req, cfg) {
   const token = readCookie(req, SESSION_COOKIE);
   if (!token || !TOKEN_RE.test(token)) return null;
-  const key = sessionKey(token);
-  const [raw] = await cfg.store.run([["GET", key]]);
-  let s;
-  try {
-    s = JSON.parse(raw);
-  } catch {
+  const hash = sha256(token);
+  const s = await cfg.store.touchSession(hash, SESSION_IDLE, SESSION_MAX_AGE);
+  if (!s) return null;
+  if (s.username !== cfg.username || s.credentialTag !== cfg.credentialTag) {
+    // made before the username or password changed
+    await cfg.store.deleteSession(hash);
     return null;
   }
-  const valid =
-    s &&
-    s.u === cfg.username &&
-    s.c === cfg.credentialTag &&
-    typeof s.iat === "number" &&
-    Date.now() - s.iat < SESSION_MAX_AGE * 1000;
-  if (!valid) {
-    await cfg.store.run([["DEL", key]]);
-    return null;
-  }
-  await cfg.store.run([["EXPIRE", key, String(SESSION_IDLE)]]);
-  return { username: s.u };
+  return { username: s.username };
 }
 
 export async function destroySession(req, cfg) {
   const token = readCookie(req, SESSION_COOKIE);
-  if (token && TOKEN_RE.test(token)) await cfg.store.run([["DEL", sessionKey(token)]]);
+  if (token && TOKEN_RE.test(token)) await cfg.store.deleteSession(sha256(token));
 }
 
 // ---------- login rate limiting ----------
 
-const ipKey = (ip) => `${KEY}login:ip:${sha256(ip)}`;
-const allKey = `${KEY}login:all`;
-
-async function bump(store, key, window) {
-  const [, count, ttl] = await store.run([
-    ["SET", key, "0", "EX", String(window), "NX"],
-    ["INCR", key],
-    ["TTL", key],
-  ]);
-  return { count: Number(count), retryAfter: Math.max(1, Number(ttl) > 0 ? Number(ttl) : window) };
-}
+// IP addresses are stored only as hashes
+const ipKey = (ip) => `ip:${sha256(ip)}`;
+const ALL_KEY = "all";
 
 /**
  * Counts a login attempt before the password is checked, so parallel requests cannot slip past
  * the limit. Returns the seconds to wait if the attempt is over a limit, otherwise 0.
  */
 export async function countLoginAttempt(cfg, ip) {
-  const perIp = await bump(cfg.store, ipKey(ip), LOGIN_LIMITS.ip.window);
+  const perIp = await cfg.store.countAttempt(ipKey(ip), LOGIN_LIMITS.ip.window);
   if (perIp.count > LOGIN_LIMITS.ip.max) return perIp.retryAfter;
-  const all = await bump(cfg.store, allKey, LOGIN_LIMITS.all.window);
+  const all = await cfg.store.countAttempt(ALL_KEY, LOGIN_LIMITS.all.window);
   if (all.count > LOGIN_LIMITS.all.max) return all.retryAfter;
   return 0;
 }
 
 /** After a successful login, earlier attempts are no longer held against the address. */
 export async function clearLoginAttempts(cfg, ip) {
-  await cfg.store.run([["DEL", ipKey(ip)]]);
+  await cfg.store.clearAttempts(ipKey(ip));
 }

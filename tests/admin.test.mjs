@@ -8,7 +8,8 @@ import login from "../api/login.js";
 import logout from "../api/logout.js";
 import session from "../api/session.js";
 import github, { resolveRoute } from "../api/github.js";
-import { LOGIN_LIMITS, SESSION_COOKIE, resetDevStore, validPasswordHash } from "../api/_admin.js";
+import { PGlite } from "@electric-sql/pglite";
+import { LOGIN_LIMITS, SESSION_COOKIE, resetDevStore, supabaseAuthHeaders, validPasswordHash } from "../api/_admin.js";
 import { REPO, appJwt, forgetInstallationToken, githubConfig } from "../api/_github.js";
 
 const ORIGIN = "https://site.example";
@@ -466,59 +467,247 @@ test("a GitHub outage is reported without details", async () => {
   assert.equal(res.statusCode, 502);
 });
 
-test("sessions go to Upstash Redis over its REST pipeline, keyed by a hash of the cookie", async () => {
-  delete process.env.ADMIN_DEV_MEMORY_STORE;
-  process.env.KV_REST_API_URL = "https://redis.example/";
-  process.env.KV_REST_API_TOKEN = "kv-token";
-  const db = new Map();
-  const calls = [];
+// ---------- Supabase store ----------
+//
+// The real supabase/admin-auth.sql runs in PGlite (Postgres in-process), owned by a role that is
+// not a superuser, like on hosted Supabase. The store's REST calls are answered by calling the
+// same function as service_role, the way PostgREST does.
+
+const SUPABASE_URL = "https://abcdefghijklmnop.supabase.co";
+const SECRET_KEY = "sb_secret_" + "x".repeat(32);
+const jwt = (payload) =>
+  [{ alg: "HS256", typ: "JWT" }, payload].map((p) => Buffer.from(JSON.stringify(p)).toString("base64url")).join(".") + ".sig";
+const VOID_FUNCTIONS = ["admin_auth_session_create", "admin_auth_session_delete", "admin_auth_login_attempts_clear"];
+
+async function supabaseDb() {
+  const db = new PGlite();
+  await db.exec(`
+    create role anon nologin; create role authenticated nologin; create role service_role nologin;
+    create role app_owner nologin;
+    do $$ begin execute format('grant create on database %I to app_owner', current_database()); end $$;
+    grant create on schema public to app_owner;
+    -- like Supabase: new functions in public are executable by the API roles unless revoked
+    alter default privileges for role app_owner in schema public grant execute on functions to anon, authenticated;
+  `);
+  const sql = await readFile(new URL("../supabase/admin-auth.sql", import.meta.url), "utf8");
+  await db.exec(`set role app_owner; ${sql}; reset role;`);
+  await db.exec(sql.replace(/^/, "set role app_owner;\n") + "\nreset role;"); // safe to run twice
+  return db;
+}
+
+/** Answers fetch() like Supabase's REST API would, backed by PGlite. */
+function mockSupabase(db, calls = []) {
   globalThis.fetch = async (url, opts) => {
-    calls.push({ url: String(url), opts });
-    const results = JSON.parse(opts.body).map(([cmd, key, value]) => {
-      if (cmd === "SET") return db.has(key) && opts.body.includes('"NX"') ? null : (db.set(key, value), "OK");
-      if (cmd === "INCR") return db.set(key, String(Number(db.get(key) || 0) + 1)), Number(db.get(key));
-      if (cmd === "TTL") return 60;
-      if (cmd === "GET") return db.get(key) ?? null;
-      if (cmd === "DEL") return Number(db.delete(key));
-      if (cmd === "EXPIRE") return 1;
-      return null;
-    });
-    return Response.json(results.map((result) => ({ result })));
+    url = String(url);
+    calls.push({ url, opts });
+    const fn = url.slice(`${SUPABASE_URL}/rest/v1/rpc/`.length);
+    const args = JSON.parse(opts.body);
+    const names = Object.keys(args);
+    const sql = `select public.${fn}(${names.map((n, i) => `${n} => $${i + 1}`).join(", ")}) as r`;
+    await db.exec("set role service_role");
+    try {
+      const { rows } = await db.query(sql, Object.values(args));
+      return VOID_FUNCTIONS.includes(fn) ? new Response(null, { status: 204 }) : Response.json(rows[0].r);
+    } catch (e) {
+      return Response.json({ message: e.message }, { status: 400 });
+    } finally {
+      await db.exec("reset role");
+    }
   };
-  try {
-    const cookie = await signIn();
-    const token = cookie.split("=")[1];
-    assert.ok(calls.every((c) => c.url === "https://redis.example/pipeline"));
-    assert.ok(calls.every((c) => c.opts.headers.Authorization === "Bearer kv-token"));
-    const keys = [...db.keys()];
-    assert.ok(keys.some((k) => /^profarb:admin:session:[0-9a-f]{64}$/.test(k)));
-    assert.ok(!JSON.stringify([...db]).includes(token), "the raw session id is never stored");
+  return calls;
+}
 
-    const res = mockRes();
-    await session(mockReq({ url: "/api/session", headers: { cookie } }), res);
-    assert.equal(res.statusCode, 200);
+function useSupabase(key = SECRET_KEY) {
+  delete process.env.ADMIN_DEV_MEMORY_STORE;
+  process.env.SUPABASE_URL = SUPABASE_URL;
+  process.env.SUPABASE_SERVICE_ROLE_KEY = key;
+}
+afterEach(() => {
+  delete process.env.SUPABASE_URL;
+  delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+});
 
-    // the store being down means no access, not open access
-    globalThis.fetch = async () => new Response("down", { status: 500 });
-    const res2 = mockRes();
-    await session(mockReq({ url: "/api/session", headers: { cookie } }), res2);
-    assert.equal(res2.statusCode, 503);
-  } finally {
-    delete process.env.KV_REST_API_URL;
-    delete process.env.KV_REST_API_TOKEN;
+test("only a service-role key is accepted", () => {
+  assert.deepEqual(supabaseAuthHeaders(SECRET_KEY), { apikey: SECRET_KEY });
+  const legacy = jwt({ role: "service_role", iss: "supabase" });
+  assert.deepEqual(supabaseAuthHeaders(legacy), { apikey: legacy, Authorization: `Bearer ${legacy}` });
+  for (const bad of ["", "sb_publishable_" + "x".repeat(32), jwt({ role: "anon" }), jwt({ role: "authenticated" }), "eyJ.x.y", "secret"]) {
+    assert.equal(supabaseAuthHeaders(bad), null, bad);
   }
 });
 
-test("a non-https store URL is refused", async () => {
-  delete process.env.ADMIN_DEV_MEMORY_STORE;
-  process.env.KV_REST_API_URL = "http://redis.example";
-  process.env.KV_REST_API_TOKEN = "kv-token";
-  try {
+test("a wrong or half Supabase configuration turns the admin off, with no fallback", async () => {
+  const cases = [
+    { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY: jwt({ role: "anon" }) },
+    { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY: "" },
+    { SUPABASE_URL: "", SUPABASE_SERVICE_ROLE_KEY: SECRET_KEY },
+    { SUPABASE_URL: "http://abcdefghijklmnop.supabase.co", SUPABASE_SERVICE_ROLE_KEY: SECRET_KEY },
+    { SUPABASE_URL: `${SUPABASE_URL}/rest/v1`, SUPABASE_SERVICE_ROLE_KEY: SECRET_KEY },
+  ];
+  for (const env of cases) {
+    Object.assign(process.env, env); // ADMIN_DEV_MEMORY_STORE=1 is still set: it must not be used
     const res = mockRes();
     await session(mockReq({ url: "/api/session" }), res);
-    assert.equal(res.statusCode, 503);
+    assert.equal(res.statusCode, 503, JSON.stringify(env));
+  }
+});
+
+test("Supabase: login, session and logout through the real SQL functions", async () => {
+  const db = await supabaseDb();
+  useSupabase();
+  const calls = mockSupabase(db);
+
+  const cookie = await signIn();
+  const token = cookie.split("=")[1];
+  assert.ok(calls.every((c) => c.url.startsWith(`${SUPABASE_URL}/rest/v1/rpc/admin_auth_`)));
+  assert.ok(calls.every((c) => c.opts.headers.apikey === SECRET_KEY && !c.opts.headers.Authorization));
+
+  // only the SHA-256 of the session id is stored, and IP addresses only as hashes
+  const stored = (await db.query("select * from admin_auth.sessions")).rows;
+  assert.equal(stored.length, 1);
+  assert.match(stored[0].token_hash, /^[0-9a-f]{64}$/);
+  assert.equal(stored[0].username, "vlasnik");
+  const dump = JSON.stringify([stored, (await db.query("select * from admin_auth.login_attempts")).rows]);
+  assert.ok(!dump.includes(token) && !dump.includes("203.0.113.5"));
+
+  let res = mockRes();
+  await session(mockReq({ url: "/api/session", headers: { cookie } }), res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.json().username, "vlasnik");
+
+  res = mockRes();
+  await logout(mockReq({ method: "POST", url: "/api/logout", headers: { cookie, origin: ORIGIN } }), res);
+  assert.equal(res.statusCode, 200);
+  assert.equal((await db.query("select count(*)::int as n from admin_auth.sessions")).rows[0].n, 0);
+  res = mockRes();
+  await session(mockReq({ url: "/api/session", headers: { cookie } }), res);
+  assert.equal(res.statusCode, 401);
+});
+
+test("Supabase: idle and absolute session expiry", async () => {
+  const db = await supabaseDb();
+  useSupabase();
+  mockSupabase(db);
+  const check = async (cookie) => {
+    const res = mockRes();
+    await session(mockReq({ url: "/api/session", headers: { cookie } }), res);
+    return res.statusCode;
+  };
+
+  // a request extends the idle time, but never past 8 hours from login
+  const cookie = await signIn();
+  await db.exec("update admin_auth.sessions set created_at = now() - interval '7 hours 30 minutes'");
+  assert.equal(await check(cookie), 200);
+  const { rows } = await db.query("select extract(epoch from expires_at - created_at)::int as life from admin_auth.sessions");
+  assert.equal(rows[0].life, 8 * 3600);
+
+  // idle for longer than 2 hours
+  await db.exec("update admin_auth.sessions set created_at = now() - interval '3 hours', expires_at = now() - interval '1 second'");
+  assert.equal(await check(cookie), 401);
+  assert.equal((await db.query("select count(*)::int as n from admin_auth.sessions")).rows[0].n, 0, "the ended session is deleted");
+
+  // active, but older than 8 hours
+  const cookie2 = await signIn();
+  await db.exec("update admin_auth.sessions set created_at = now() - interval '8 hours 1 second', expires_at = now() + interval '1 hour'");
+  assert.equal(await check(cookie2), 401);
+});
+
+test("Supabase: login rate limits count atomically and reset after the window", async () => {
+  const db = await supabaseDb();
+  useSupabase();
+  mockSupabase(db);
+  const wrong = { username: "vlasnik", password: "wrong password!" };
+
+  // parallel attempts cannot all slip under the limit
+  const results = await Promise.all(
+    Array.from({ length: LOGIN_LIMITS.ip.max + 3 }, async () => {
+      const res = mockRes();
+      await login(loginReq(wrong), res);
+      return res.statusCode;
+    }),
+  );
+  assert.equal(results.filter((s) => s === 401).length, LOGIN_LIMITS.ip.max);
+  assert.equal(results.filter((s) => s === 429).length, 3);
+
+  let res = mockRes();
+  await login(loginReq({ username: "vlasnik", password: PASSWORD }), res);
+  assert.equal(res.statusCode, 429);
+  const retry = Number(res.headers["retry-after"]);
+  assert.ok(retry > 0 && retry <= LOGIN_LIMITS.ip.window, String(retry));
+
+  // when the window has passed, the address may try again
+  await db.exec("update admin_auth.login_attempts set reset_at = now() - interval '1 second'");
+  res = mockRes();
+  await login(loginReq({ username: "vlasnik", password: PASSWORD }), res);
+  assert.equal(res.statusCode, 200);
+  const rows = (await db.query("select key, attempts from admin_auth.login_attempts order by key")).rows;
+  assert.deepEqual(rows.map((r) => r.key), ["all"], "the successful login cleared the address's count");
+});
+
+test("Supabase: the tables and functions are closed to the anon and authenticated roles", async () => {
+  const db = await supabaseDb();
+  for (const role of ["anon", "authenticated"]) {
+    await db.exec(`set role ${role}`);
+    try {
+      for (const sql of [
+        "select * from admin_auth.sessions",
+        "select * from admin_auth.login_attempts",
+        "insert into admin_auth.sessions values ('" + "a".repeat(64) + "', 'x', '" + "b".repeat(32) + "', now(), now())",
+        "select public.admin_auth_session_touch('" + "a".repeat(64) + "', 7200, 28800)",
+        "select public.admin_auth_session_create('" + "a".repeat(64) + "', 'x', '" + "b".repeat(32) + "', 7200)",
+        "select public.admin_auth_login_attempts_clear('all')",
+        "select public.admin_auth_login_attempt('all', 60)",
+        "select public.admin_auth_session_delete('x')",
+      ]) {
+        await assert.rejects(db.query(sql), /permission denied/, `${role}: ${sql}`);
+      }
+    } finally {
+      await db.exec("reset role");
+    }
+  }
+  // service_role reaches the data only through the functions
+  await db.exec("set role service_role");
+  try {
+    await assert.rejects(db.query("select * from admin_auth.sessions"), /permission denied/);
+    const { rows } = await db.query("select public.admin_auth_login_attempt('all', 60) as r");
+    assert.deepEqual(Object.keys(rows[0].r).sort(), ["attempts", "retry_after"]);
   } finally {
-    delete process.env.KV_REST_API_URL;
-    delete process.env.KV_REST_API_TOKEN;
+    await db.exec("reset role");
+  }
+  // the functions cannot be tricked by a search_path, and the schema is private
+  const { rows } = await db.query(`
+    select p.proname, p.prosecdef, p.proconfig from pg_proc p
+    join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and p.proname like 'admin_auth_%' order by 1`);
+  assert.equal(rows.length, 5);
+  for (const r of rows) {
+    assert.equal(r.prosecdef, true, r.proname);
+    assert.deepEqual(r.proconfig, ['search_path=""'], r.proname);
+  }
+});
+
+test("Supabase: an unreachable or failing database means no access", async () => {
+  useSupabase();
+  const cookie = `${SESSION_COOKIE}=${"a".repeat(43)}`;
+  for (const fail of [
+    async () => {
+      throw new TypeError("fetch failed");
+    },
+    async () => new Response("bad gateway", { status: 502 }),
+    async () => Response.json({ message: "permission denied" }, { status: 401 }),
+    async () => new Response("<html>", { status: 200 }),
+    async () => Response.json({ unexpected: true }),
+  ]) {
+    globalThis.fetch = fail;
+    let res = mockRes();
+    await session(mockReq({ url: "/api/session", headers: { cookie } }), res);
+    assert.equal(res.statusCode, 503);
+    res = mockRes();
+    await login(loginReq({ username: "vlasnik", password: PASSWORD }), res);
+    assert.equal(res.statusCode, 503);
+    assert.equal(res.headers["set-cookie"], undefined);
+    res = mockRes();
+    await github(mockReq({ url: "/api/github/api/v3/user", headers: { cookie } }), res);
+    assert.equal(res.statusCode, 503);
   }
 });
