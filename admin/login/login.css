@@ -1,0 +1,315 @@
+/* Admin sign-in page. Same palette, type and form style as the public site (styles.css). */
+
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/lora-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/lora-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f6ece2;
+  --paper: #fbf6ef;
+  --ink: #1d1a17;
+  --ink-soft: #4b423b;
+  --muted: #6b6056;
+  --accent: #2f5d46;
+  --line: rgba(29, 26, 23, 0.16);
+  --line-strong: rgba(29, 26, 23, 0.4);
+  --error: #8a2f2f;
+  --error-bg: rgba(138, 47, 47, 0.08);
+  --ok: #2b5a32;
+  --field-focus: rgba(255, 255, 255, 0.4);
+  --serif: "Lora", Georgia, "Times New Roman", serif;
+  --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171513;
+  --paper: #1f1c19;
+  --ink: #efe6da;
+  --ink-soft: #d2c7b9;
+  --muted: #a99d8f;
+  --accent: #8fc2a2;
+  --line: rgba(239, 230, 218, 0.16);
+  --line-strong: rgba(239, 230, 218, 0.4);
+  --error: #e59a9a;
+  --error-bg: rgba(229, 154, 154, 0.1);
+  --ok: #94cc9f;
+  --field-focus: rgba(255, 255, 255, 0.05);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.login {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(1.5rem, 4vw, 2.25rem);
+  padding: clamp(1.25rem, 5vw, 3rem) clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  text-decoration: none;
+  font: 500 1.05rem/1.05 var(--serif);
+}
+.wordmark__mark {
+  width: 1.7rem;
+  height: 1.7rem;
+  background: var(--ink);
+  position: relative;
+  flex: none;
+}
+.wordmark__mark::after {
+  content: "";
+  position: absolute;
+  inset: 0.42rem 0.42rem 0.42rem 0.62rem;
+  background: var(--bg);
+  border-radius: 0 50% 50% 0;
+}
+
+.card {
+  width: 100%;
+  max-width: 27rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(1.75rem, 6vw, 2.75rem);
+}
+.eyebrow {
+  margin: 0 0 0.9rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--muted);
+}
+h1 {
+  margin: 0;
+  font: 500 clamp(2rem, 6vw, 2.6rem) / 1.1 var(--serif);
+  letter-spacing: -0.01em;
+}
+.lead {
+  margin: 0.6rem 0 1.75rem;
+  color: var(--ink-soft);
+}
+
+.notice {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--field-focus);
+  font-size: 0.95rem;
+}
+
+form {
+  display: grid;
+  gap: 1.4rem;
+}
+.field label {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+.field input {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem; /* ≥16px: no zoom on iOS */
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid var(--line-strong);
+  border-radius: 0;
+  padding: 0.7rem 0;
+  transition:
+    border-color 0.25s,
+    background-color 0.25s;
+}
+.field input:hover {
+  border-color: var(--ink);
+}
+.field input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background-color: var(--field-focus);
+}
+.field.has-error input {
+  border-color: var(--error);
+}
+.field__error {
+  margin: 0.4rem 0 0;
+  color: var(--error);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.field__error:empty {
+  display: none;
+}
+
+.password {
+  position: relative;
+}
+.password input {
+  padding-right: 5.5rem;
+}
+.password__toggle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.25rem 0 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 600 0.85rem/1 var(--sans);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.password__toggle:hover {
+  color: var(--ink);
+}
+/* the browser's own reveal button would duplicate ours */
+.password input::-ms-reveal {
+  display: none;
+}
+
+.form-error {
+  color: var(--error);
+  background: var(--error-bg);
+  border-left: 3px solid var(--error);
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.form-error:empty {
+  display: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.9rem 1.6rem;
+  font: 600 0.95rem/1 var(--sans);
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: var(--paper);
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease);
+}
+.btn:hover {
+  background: var(--ink);
+}
+.btn:disabled {
+  cursor: progress;
+  background: var(--accent);
+  opacity: 0.85;
+}
+.spinner {
+  display: none;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+.btn[aria-busy="true"] .spinner {
+  display: inline-block;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2s;
+  }
+}
+
+.back {
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.back:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}

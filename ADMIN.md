@@ -1,6 +1,9 @@
 # Admin panel (changing the photos)
 
-The admin panel is at **`https://<your-domain>/admin/`**. You sign in there with GitHub.
+The admin panel is at **`https://<your-domain>/admin/`**. You sign in on the site's own
+login page, **`/admin/login/`**, with one administrator username and password. There is no
+GitHub sign-in, no registration and no user management.
+
 You can change:
 
 - **Galerija radova**: the categories, and the photos in each one (add, remove,
@@ -14,9 +17,19 @@ then rebuilds the site, which takes about 1–2 minutes.
 ## How it works
 
 ```
-/admin/  (Sveltia CMS, served from this site)
-   │  sign in → /api/auth → GitHub → /api/callback   (Vercel functions)
-   │  save    → commit to content/*.json and img/uploads/ on GitHub
+/admin/login/  ── POST /api/login ──►  checks ADMIN_USERNAME + Argon2id ADMIN_PASSWORD_HASH
+                                        rate limit + session stored in Upstash Redis
+                ◄── HttpOnly session cookie (__Host-profarb_admin)
+/admin/  (admin/gate.js: no session → back to /admin/login/)
+   │  Sveltia CMS, served from this site
+   │  every GitHub API call → /api/github/…   (never api.github.com directly)
+   ▼
+/api/github  (Vercel function)
+   – checks the session cookie (and the Origin on writes)
+   – allows only this repository's endpoints + GraphQL
+   – adds a GitHub App installation token (1 hour, this repo only, Contents read/write)
+   ▼
+GitHub: commit to content/*.json and img/uploads/
    ▼
 Vercel build: scripts/build.mjs
    – validates content/*.json and stops the deploy if anything is wrong
@@ -27,72 +40,145 @@ Vercel build: scripts/build.mjs
 dist/  (the only folder that is published)
 ```
 
+GitHub is used only as storage behind the server. The browser never receives a
+GitHub token, the password or the password hash. Sveltia CMS is given the
+placeholder token `session`, which the proxy ignores.
+
+Commits made from the admin panel are authored by the GitHub App
+(e.g. `profarb-admin[bot]`) instead of your GitHub account.
+
 The source `index.html` and `galerija.html` still contain the current photos, so
 the site still opens directly with Live Server. On Vercel, the photo sections
 are regenerated from `content/` on every deploy.
 
 ## One-time setup
 
-### 1. Create a GitHub App
+You need four things: a password hash, a Redis database for sessions, the GitHub
+App's private key, and the environment variables in Vercel. Never paste the
+password, the private key or any token into a chat, an issue or a file in Git.
 
-Go to GitHub → Settings → Developer settings → GitHub Apps → **New GitHub App**:
+### 1. Make the password hash
+
+On your computer, in the project folder, in **PowerShell, Command Prompt or
+Windows Terminal** (in Git Bash use `winpty npm run hash-password`):
+
+```sh
+npm ci
+npm run hash-password
+```
+
+Type the new admin password twice. It is not shown on screen and not saved
+anywhere. Use at least 12 characters; a passphrase of 4–5 random words is best.
+The script prints one line starting with `$argon2id$v=19$m=65536,t=3,p=1$…`.
+That line is `ADMIN_PASSWORD_HASH`. Copy all of it.
+
+To change the password later, run the script again, replace the variable in
+Vercel and redeploy. All existing sessions end automatically.
+
+### 2. Create the session database (Upstash Redis)
+
+Sessions and login attempts are stored server-side in Redis, because Vercel
+functions keep no memory between requests.
+
+Vercel → your project → **Storage** → **Create Database** → **Upstash for Redis** (free plan
+is enough) → connect it to this project, **Production** environment.
+This adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` (the variables
+`UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` also work, if you create
+the database at upstash.com yourself).
+
+### 3. Give the GitHub App a private key
+
+Use the existing GitHub App (`profarb-admin`). GitHub → Settings → Developer
+settings → GitHub Apps → your app → **Edit**:
 
 | Field | Value |
 | --- | --- |
-| GitHub App name | e.g. `profarb-admin` |
-| Homepage URL | `https://<your-domain>` |
-| Callback URL | `https://<your-domain>/api/callback` |
-| Expire user authorization tokens | **checked** (sign-ins last 8 hours) |
-| Request user authorization during installation | unchecked |
-| Webhook → Active | **unchecked** |
-| Repository permissions → Contents | **Read and write** |
+| Repository permissions → Contents | **Read and write** (as before) |
 | Repository permissions → Metadata | Read-only (set automatically) |
 | Everything else | No access |
-| Where can this app be installed | Only on this account |
+| Callback URL, "Expire user authorization tokens" | no longer used, can stay as they are |
 
-After you create it, click **Generate a new client secret**. Then use **Install
-App** → **Only select repositories** → `profarb`.
+Then:
 
-A GitHub App is safer than a classic OAuth App here. Its sign-in token can only
-change the contents of `profarb`. A classic OAuth App token with `public_repo`
-scope could change every public repository the user has access to.
+1. Note the **App ID** at the top of the app's General page.
+2. Scroll to **Private keys** → **Generate a private key**. A `.pem` file downloads.
+3. Check **Install App**: the app must be installed on your account with
+   **Only select repositories** → `profarb`.
+4. Optional: the installation id is the number at the end of the URL on
+   GitHub → Settings → Applications → Installed GitHub Apps → `profarb-admin` → Configure.
+   Without it, the server looks it up itself.
+5. The old **client secret** is no longer needed. Delete it under "Client secrets".
 
-### 2. Set the environment variables in Vercel
+The installation token the server makes is limited even further than the app:
+only the `profarb` repository, only Contents and Metadata, and it expires after
+1 hour.
 
-Go to Project → Settings → Environment Variables. Set these for **Production only**:
+### 4. Set the environment variables in Vercel
+
+Vercel → Project → Settings → **Environment Variables**. Set these for **Production**
+only, and mark them **Sensitive**:
 
 | Name | Value |
 | --- | --- |
-| `GITHUB_CLIENT_ID` | the App's Client ID |
-| `GITHUB_CLIENT_SECRET` | the client secret from step 1 |
-| `ALLOWED_GITHUB_USERS` | GitHub usernames allowed in, comma-separated, e.g. `JohanLiebert363` |
-| `SITE_URL` | `https://<your-domain>`. Only needed with a custom domain; otherwise the Vercel production domain is used |
+| `ADMIN_USERNAME` | the admin login name, e.g. `profarb` |
+| `ADMIN_PASSWORD_HASH` | the `$argon2id$…` line from step 1 |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | added by step 2 (check they are there) |
+| `GITHUB_APP_ID` | the App ID from step 3 |
+| `GITHUB_APP_PRIVATE_KEY` | open the `.pem` file in a text editor and paste its **whole** contents, including the `-----BEGIN…` and `-----END…` lines |
+| `GITHUB_APP_INSTALLATION_ID` | optional, from step 3.4 |
+| `SITE_URL` | `https://<your-domain>`. Only needed with a custom domain; otherwise the Vercel production domain is used. The admin works only on this address |
 
-Redeploy after you save them. If any variable is missing, sign-in is turned off
-(fail closed).
+After saving the key in Vercel, delete the downloaded `.pem` file (or keep it
+in a password manager). Never put it in the project folder.
 
-### 3. Turn on two-factor authentication
+Remove the variables of the old GitHub sign-in: `GITHUB_CLIENT_ID`,
+`GITHUB_CLIENT_SECRET`, `ALLOWED_GITHUB_USERS`.
 
-Turn on 2FA for every GitHub account in `ALLOWED_GITHUB_USERS`. Anyone who controls
-one of those accounts can change the site, so protect them like a bank login.
+If any required variable is missing or malformed, the admin is turned off
+(fail closed): the login page says sign-in is not configured.
 
-Optional, for more protection: in the repo's Settings → Branches, require signed
-commits or block force-pushes to `main`.
+### 5. Deploy
+
+Merge/push this branch to `main` (or click **Redeploy** in Vercel after changing
+variables). Then:
+
+1. Open `https://<your-domain>/admin/` → you are sent to `/admin/login/`.
+2. Sign in. The CMS opens with your content.
+3. Change a photo description, Save, and check the new commit on GitHub and the
+   new deployment in Vercel.
+
+If the commit appears on GitHub but Vercel does not start a deployment, open the
+project's deployment list in Vercel. Vercel can block a deployment when it does
+not recognise the commit author (here the GitHub App). Its message there says
+why and what to allow; check this once after the first save.
 
 ## Security measures
 
-- **No password database and no server of our own to break into.** Sign-in goes
-  through GitHub (including its 2FA). Saving is a GitHub commit, so every change
-  is recorded in the history and can be reverted.
-- **Allowlist.** Even a valid GitHub login is refused unless the username is in
-  `ALLOWED_GITHUB_USERS`. A refused user's token is revoked immediately.
-- **OAuth hardening.** `/api/auth` sets a random one-time `state` in a
-  `__Host-`, `HttpOnly`, `Secure`, `SameSite=Lax` cookie. `/api/callback`
-  compares it in constant time and clears it. The scope is fixed on the server.
-  The token is passed only to this site's origin with `postMessage`, never to `*`.
-  The callback page has a nonce-based CSP, `no-store` and `no-referrer`.
-- **Short-lived, narrow tokens.** GitHub App tokens expire after 8 hours and can
-  only touch this one repository's contents.
+- **One account, no password in the code.** The username and an Argon2id hash
+  (64 MiB, 3 passes) live only in Vercel's environment variables. Hashes weaker
+  than the OWASP minimum, or of another type, are refused. The password check
+  always runs, so a wrong username takes as long as a wrong password, and both
+  get the same message.
+- **Server-side sessions.** After login the browser gets a random 256-bit id in
+  a `__Host-` cookie with `HttpOnly`, `Secure`, `SameSite=Strict`, `Path=/`.
+  Redis stores only its SHA-256. A session ends after 2 hours without activity
+  and after 8 hours at most, on logout, and when the username or password
+  changes. Each login creates a new session id.
+- **Login rate limiting.** At most 5 attempts per IP address per 15 minutes,
+  and 50 from all addresses together per hour. Attempts are counted before the
+  password is checked, so parallel requests cannot get around it.
+  (Trade-off: someone hammering the login from many addresses can make you wait
+  up to an hour. The password itself stays safe.)
+- **Every admin endpoint is protected**, not just the page. `/api/github`
+  refuses any request without a valid session. `/api/login`, `/api/logout` and
+  every write through `/api/github` must come from this site's origin
+  (CSRF protection on top of `SameSite=Strict`). `/api/login` accepts only JSON.
+- **GitHub stays behind the server.** The proxy allows only GraphQL and this
+  repository's REST endpoints, and does not forward cookies. The token is a
+  1-hour installation token for this one repository with Contents access only.
+  It is never sent to the browser. The admin page's CSP no longer allows
+  connections to `api.github.com` at all.
+- **Fail closed** when any variable or Redis is missing or unreachable.
 - **Strict Content-Security-Policy on every page** (`vercel.json`). Scripts can
   only come from this site. The admin cannot load code from CDNs: the CMS is
   self-hosted from a version pinned in `package-lock.json`. Every page also sets
@@ -108,24 +194,49 @@ commits or block force-pushes to `main`.
 - **Only an allowlist of files is published.** `dist/` contains just the pages,
   CSS, JS, fonts, images and admin. Original uploads in `img/uploads/`, the
   `.git` folder, `content/`, `package.json` and the build scripts are never served.
-- `/admin` is `noindex` and cannot be framed.
+- `/admin` is `noindex` and cannot be framed. Every change is a Git commit, so
+  it is recorded and can be reverted.
 
-No website is immune to every possible attack. This setup removes the usual
-weak points, such as passwords stored on the site, a writable server, upload
-folders that execute files, and third-party scripts. What remains is mainly the
-security of the GitHub accounts on the allowlist, so 2FA matters most.
+No website is immune to every possible attack. What matters most now is a
+strong, unique admin password and keeping the Vercel and GitHub accounts
+(which can change the variables) protected with two-factor authentication.
+
+## Limits
+
+- One request to Vercel can carry at most 4.5 MB. Photos are converted to WebP
+  (max 2560 px) in the browser before upload, which normally gives 0.3–2 MB, and
+  the CMS splits large saves into several commits. A single photo that is still
+  over about 3 MB after conversion cannot be saved; make it smaller first.
+- The admin works on the production address (`SITE_URL`) only, not on Vercel
+  preview deployments.
 
 ## Local development
 
 ```sh
 npm ci
-npm test          # validation and sign-in tests
+npm test          # validation, login, session and proxy tests
 npm run preview   # builds dist/ and serves it with the vercel.json headers on http://localhost:5600
 ```
 
-In Chrome or Edge, `/admin/` → **Work with Local Repository** edits the files on
-disk without signing in. Run `npm run preview` again to see the result.
+To try the login locally, create `.env.local` in the project folder (it is
+ignored by Git, never commit it):
+
+```sh
+ADMIN_USERNAME=test
+ADMIN_PASSWORD_HASH='$argon2id$…'   # from npm run hash-password, use a test password, in single quotes
+ADMIN_DEV_MEMORY_STORE=1            # sessions in memory; refused on Vercel
+# only if you want the CMS to reach GitHub locally:
+# GITHUB_APP_ID=…
+# GITHUB_APP_PRIVATE_KEY=…          # base64 of the .pem is easiest on one line
+```
+
+Without the GitHub App variables you can test the login page and the session,
+but the CMS cannot load content (it reports that GitHub is not reachable). To
+change content without the admin panel, edit `content/*.json` directly and run
+`npm run preview`.
 
 To update the CMS, run `npm install --save-exact @sveltia/cms@<version>`, then
 check `/admin/` in the preview. If a feature is blocked, the browser console
-shows a CSP error.
+shows a CSP error. The proxy depends on how Sveltia signs in (`admin/gate.js`,
+the `sveltia-cms.user` storage entry) and on it reading `permissions.push` from
+the repository; re-test sign-in and saving after an update.

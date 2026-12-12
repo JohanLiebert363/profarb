@@ -8,7 +8,8 @@
     <title>Administracija — Profesionalno farbanje</title>
   </head>
   <body>
-    <!-- Self-hosted Sveltia CMS (copied from node_modules at build time, version pinned in package-lock.json). -->
-    <script src="sveltia-cms.js"></script>
+    <!-- gate.js checks the admin session (or sends the visitor to /admin/login/), then loads the
+         self-hosted Sveltia CMS (copied from node_modules at build time, version pinned in package-lock.json). -->
+    <script src="/admin/gate.js"></script>
   </body>
 </html>

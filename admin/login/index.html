@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="sr-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="same-origin" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Prijava — Profesionalno farbanje</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d1a17'/%3E%3Cpath d='M9 24V8h8a5 5 0 010 10h-8' fill='none' stroke='%23f6ece2' stroke-width='3'/%3E%3C/svg%3E" />
+    <link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/admin/login/login.css" />
+    <script src="/admin/login/login.js" defer></script>
+  </head>
+  <body>
+    <main class="login">
+      <a class="wordmark" href="/" aria-label="Profesionalno farbanje — početna">
+        <span class="wordmark__mark" aria-hidden="true"></span>
+        <span>Profesionalno<br />farbanje</span>
+      </a>
+
+      <section class="card" aria-labelledby="naslov">
+        <p class="eyebrow">Administracija</p>
+        <h1 id="naslov">Prijava</h1>
+        <p class="lead">Prijavite se da biste menjali fotografije na sajtu.</p>
+
+        <p class="notice" id="obavestenje" role="status" hidden></p>
+
+        <form id="prijava" method="post" action="/api/login" novalidate>
+          <div class="field" id="polje-korisnik">
+            <label for="korisnik">Korisničko ime</label>
+            <input
+              id="korisnik"
+              name="username"
+              type="text"
+              autocomplete="username"
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
+              maxlength="100"
+              required
+              aria-describedby="greska-korisnik"
+            />
+            <p class="field__error" id="greska-korisnik"></p>
+          </div>
+
+          <div class="field" id="polje-lozinka">
+            <label for="lozinka">Lozinka</label>
+            <div class="password">
+              <input
+                id="lozinka"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                maxlength="1024"
+                required
+                aria-describedby="greska-lozinka"
+              />
+              <button class="password__toggle" id="prikazi" type="button" aria-controls="lozinka" aria-pressed="false">
+                Prikaži
+              </button>
+            </div>
+            <p class="field__error" id="greska-lozinka"></p>
+          </div>
+
+          <div class="form-error" id="greska" role="alert" aria-live="assertive"></div>
+
+          <button class="btn" id="dugme" type="submit">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="dugme-tekst">Prijavi se</span>
+          </button>
+        </form>
+      </section>
+
+      <a class="back" href="/">← Nazad na sajt</a>
+    </main>
+  </body>
+</html>

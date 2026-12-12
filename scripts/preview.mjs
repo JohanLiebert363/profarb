@@ -1,15 +1,21 @@
-// Local preview of dist/ with the same headers and redirects as vercel.json.
-// Usage: npm run preview  → http://localhost:5600 (admin: /admin/, choose "Work with Local Repository")
+// Local preview of dist/ with the same headers, redirects and API routes as vercel.json.
+// Usage: npm run preview  → http://localhost:5600
+// The admin sign-in needs its environment variables; put them in .env.local (never committed),
+// see ADMIN.md → "Local development". Without them /admin/ says sign-in is not configured.
 // Set CSP_REPORT=1 to log Content-Security-Policy violations to the terminal.
 
+import { existsSync } from "node:fs";
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
 const PORT = Number(process.env.PORT || 5600);
+if (existsSync(path.join(ROOT, ".env.local"))) process.loadEnvFile(path.join(ROOT, ".env.local"));
+process.env.SITE_URL ||= `http://localhost:${PORT}`;
+const API = ["login", "logout", "session", "github"];
 const vercel = JSON.parse(await readFile(path.join(ROOT, "vercel.json"), "utf8"));
 
 const TYPES = {
@@ -62,10 +68,17 @@ createServer(async (req, res) => {
   }
 
   if (pathname.startsWith("/api/")) {
-    const name = pathname.slice(5);
-    if (!["auth", "callback"].includes(name)) return res.writeHead(404).end("Not found");
-    const mod = await import(path.join(ROOT, "api", `${name}.js`));
-    return mod.default(req, res);
+    // /api/github/<path> goes to api/github.js, like the rewrite in vercel.json
+    const name = pathname.startsWith("/api/github/") ? "github" : pathname.slice(5);
+    if (!API.includes(name)) return res.writeHead(404).end("Not found");
+    const mod = await import(pathToFileURL(path.join(ROOT, "api", `${name}.js`)).href);
+    try {
+      return await mod.default(req, res);
+    } catch (e) {
+      console.error(e);
+      if (!res.headersSent) res.writeHead(500);
+      return res.end();
+    }
   }
 
   for (const r of vercel.redirects || []) {

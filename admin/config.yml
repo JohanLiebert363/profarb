@@ -1,13 +1,19 @@
 # Admin panel (Sveltia CMS). Changes are saved as commits to the GitHub repo;
 # Vercel then rebuilds the site with scripts/build.mjs.
 # The site URL placeholder is filled in at build time (SITE_URL or the Vercel production domain).
+#
+# Sign-in is this site's own login page (/admin/login/), not GitHub. The CMS never talks to
+# api.github.com: every call goes to the /api/github proxy, which checks the admin session cookie
+# and adds a GitHub App installation token on the server (see api/github.js and ADMIN.md).
 
 backend:
   name: github
-  repo: JohanLiebert363/profarb
+  repo: JohanLiebert363/profarb # keep in step with REPO in api/_github.js
   branch: main
-  base_url: __SITE_URL__
-  auth_endpoint: api/auth
+  api_root: __SITE_URL__/api/github/api/v3
+  graphql_api_root: __SITE_URL__/api/github/graphql
+  # no "Sign in with GitHub" button; admin/gate.js signs the CMS in after /admin/login/
+  auth_methods: [token]
   commit_messages:
     create: "Admin: dodaj {{collection}} „{{slug}}”"
     update: "Admin: izmeni {{collection}} „{{slug}}”"

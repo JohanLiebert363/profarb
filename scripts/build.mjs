@@ -4,7 +4,7 @@
 // 2. Reads content/*.json (edited in the admin panel), validates every value,
 //    and renders the photo sections of index.html and galerija.html.
 // 3. Makes the 640/1280 (or 800/1600) WebP sizes for new photos with sharp.
-// 4. Copies the self-hosted CMS into dist/admin/.
+// 4. Copies the self-hosted CMS, its sign-in gate and the login page into dist/admin/.
 //
 // Content is treated as untrusted: text is HTML-escaped, image paths are
 // confined to img/, and any invalid value fails the build so nothing broken
@@ -349,7 +349,11 @@ async function copyCms() {
     recursive: true,
     filter: (f) => !f.endsWith(".map"),
   });
-  await cp(path.join(ROOT, "admin/index.html"), path.join(dest, "index.html"));
+  // admin pages: the gate in front of the CMS and the sign-in page
+  for (const f of ["index.html", "gate.js", "login/index.html", "login/login.css", "login/login.js"]) {
+    await mkdir(path.dirname(path.join(dest, f)), { recursive: true });
+    await cp(path.join(ROOT, "admin", f), path.join(dest, f));
+  }
   const config = (await readFile(path.join(ROOT, "admin/config.yml"), "utf8")).replaceAll("__SITE_URL__", siteUrl());
   if (config.includes("__SITE_URL__")) throw new Error("admin/config.yml: placeholder left over");
   await writeFile(path.join(dest, "config.yml"), config);
@@ -391,6 +395,10 @@ async function main() {
   await checkInlineScripts(pages);
 
   await copyCms();
+  await checkInlineScripts([
+    ["admin/index.html", await readFile(path.join(OUT, "admin/index.html"), "utf8")],
+    ["admin/login/index.html", await readFile(path.join(OUT, "admin/login/index.html"), "utf8")],
+  ]);
 
   const gen = await readdir(path.join(OUT, "img/gen")).catch(() => []);
   console.log(`Built dist/: ${cats.length} categories, ${total} gallery photos, ${gen.length} generated image files.`);
