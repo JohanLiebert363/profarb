@@ -1,0 +1,114 @@
+# Admin panel (Sveltia CMS). Changes are saved as commits to the GitHub repo;
+# Vercel then rebuilds the site with scripts/build.mjs.
+# The site URL placeholder is filled in at build time (SITE_URL or the Vercel production domain).
+
+backend:
+  name: github
+  repo: JohanLiebert363/profarb
+  branch: main
+  base_url: __SITE_URL__
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "Admin: dodaj {{collection}} „{{slug}}”"
+    update: "Admin: izmeni {{collection}} „{{slug}}”"
+    delete: "Admin: obriši {{collection}} „{{slug}}”"
+    uploadMedia: "Admin: otpremi {{path}}"
+    deleteMedia: "Admin: obriši {{path}}"
+
+app_title: Profesionalno farbanje — administracija
+site_url: __SITE_URL__
+publish_mode: simple
+
+media_folder: img/uploads
+public_folder: /img/uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 26214400 # 25 MB
+      slugify_filename: true
+      transformations:
+        # converted to WebP in the browser before upload, which also strips EXIF/GPS data
+        raster_image:
+          format: webp
+          quality: 88
+          width: 2560
+          height: 2560
+
+collections:
+  - name: slike
+    label: Slike
+    description: Fotografije na naslovnoj strani i u galeriji. Posle čuvanja sajt se osvežava za 1–2 minuta.
+    files:
+      - name: galerija
+        label: Galerija radova
+        file: content/galerija.json
+        fields:
+          - name: kategorije
+            label: Kategorije
+            label_singular: kategorija
+            widget: list
+            min: 1
+            max: 20
+            summary: "{{fields.naslov}}"
+            fields:
+              - name: naslov
+                label: Naslov
+                widget: string
+                pattern: ['^.{1,80}$', 'Najviše 80 karaktera']
+              - name: id
+                label: Oznaka za link
+                hint: "Samo mala slova bez kvačica, brojevi i crtice, npr. kuhinje ili vrata-enterijer. Koristi se u adresi: galerija.html#kuhinje"
+                widget: string
+                pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Samo mala slova (a–z), brojevi i crtice']
+              - name: podnaslov
+                label: Kratak opis
+                widget: string
+                required: false
+                pattern: ['^.{0,160}$', 'Najviše 160 karaktera']
+              - name: fotografije
+                label: Fotografije
+                label_singular: fotografija
+                widget: list
+                max: 200
+                summary: "{{fields.opis}}"
+                fields:
+                  - name: slika
+                    label: Fotografija
+                    widget: image
+                    choose_url: false
+                  - name: opis
+                    label: Opis fotografije
+                    hint: Šta se vidi na slici. Prikazuje se ispod uvećane slike i čitaju ga čitači ekrana i Google.
+                    widget: string
+                    pattern: ['^.{3,160}$', 'Između 3 i 160 karaktera']
+
+      - name: pocetna
+        label: Naslovna strana
+        file: content/pocetna.json
+        fields:
+          - name: naslovna
+            label: Velika fotografija na vrhu
+            widget: object
+            fields:
+              - { name: slika, label: Fotografija, widget: image, choose_url: false }
+              - { name: opis, label: Opis fotografije, widget: string, pattern: ['^.{3,160}$', 'Između 3 i 160 karaktera'] }
+              - { name: natpis, label: Natpis ispod, widget: string, pattern: ['^.{1,80}$', 'Najviše 80 karaktera'] }
+          - name: izdvojeni_radovi
+            label: Izdvojeni radovi (tačno 4)
+            hint: Prva je visoka, druga široka, treća i četvrta su kvadratne.
+            label_singular: rad
+            widget: list
+            min: 4
+            max: 4
+            summary: "{{fields.natpis}}"
+            fields:
+              - { name: slika, label: Fotografija, widget: image, choose_url: false }
+              - { name: opis, label: Opis fotografije, widget: string, pattern: ['^.{3,160}$', 'Između 3 i 160 karaktera'] }
+              - { name: natpis, label: Natpis ispod, widget: string, pattern: ['^.{1,80}$', 'Najviše 80 karaktera'] }
+          - name: o_nama
+            label: Fotografija u odeljku „O nama”
+            widget: object
+            fields:
+              - { name: slika, label: Fotografija, widget: image, choose_url: false }
+              - { name: opis, label: Opis fotografije, widget: string, pattern: ['^.{3,160}$', 'Između 3 i 160 karaktera'] }
+              - { name: natpis, label: Natpis ispod, widget: string, pattern: ['^.{1,80}$', 'Najviše 80 karaktera'] }

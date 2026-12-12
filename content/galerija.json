@@ -1,0 +1,184 @@
+{
+  "kategorije": [
+    {
+      "id": "kuhinje",
+      "naslov": "Kuhinje",
+      "podnaslov": "Frontovi, šankovi i vitrine.",
+      "fotografije": [
+        {
+          "slika": "/img/radovi/11-1280.webp",
+          "opis": "Bela kuhinja u obliku slova L sa farbanim frontovima"
+        },
+        {
+          "slika": "/img/radovi/07-1280.webp",
+          "opis": "Kuhinja sa belim profilisanim frontovima"
+        },
+        {
+          "slika": "/img/radovi/24-1280.webp",
+          "opis": "Bela kuhinja sa profilisanim frontovima i visokim ormarom"
+        },
+        {
+          "slika": "/img/radovi/21-1280.webp",
+          "opis": "Bela kuhinja sa vitrinama i zidom od kamena"
+        },
+        {
+          "slika": "/img/radovi/20-1280.webp",
+          "opis": "Gornji kuhinjski elementi sa staklenim vratima i ukrsnim letvicama"
+        },
+        {
+          "slika": "/img/radovi/39-1280.webp",
+          "opis": "Uska bela kuhinja sa visokim frižiderom"
+        },
+        {
+          "slika": "/img/radovi/37-1280.webp",
+          "opis": "Bela kuhinja sa tamnom radnom pločom"
+        },
+        {
+          "slika": "/img/radovi/27-1280.webp",
+          "opis": "Profilisani kuhinjski front u krem boji u ruci majstora"
+        },
+        {
+          "slika": "/img/radovi/01-1280.webp",
+          "opis": "Kuhinja sa ljubičastim frontovima u visokom sjaju i ugradnim frižiderom"
+        },
+        {
+          "slika": "/img/radovi/25-1280.webp",
+          "opis": "Kuhinja sa ljubičastim i belim frontovima u visokom sjaju, tokom montaže"
+        },
+        {
+          "slika": "/img/radovi/26-1280.webp",
+          "opis": "Kuhinja sa ljubičastim šankom i belim frontovima"
+        },
+        {
+          "slika": "/img/radovi/12-1280.webp",
+          "opis": "Šank-element sa sivim farbanim frontom i tamnom pločom"
+        },
+        {
+          "slika": "/img/radovi/13-1280.webp",
+          "opis": "Šank-element sa sivim frontom, pogled spreda"
+        }
+      ]
+    },
+    {
+      "id": "namestaj",
+      "naslov": "Nameštaj",
+      "podnaslov": "Komode, vitrine, ormari, kreveti i stolovi.",
+      "fotografije": [
+        {
+          "slika": "/img/radovi/15-1280.webp",
+          "opis": "Komplet nameštaja u boji mahagonija: vitrina i komoda"
+        },
+        {
+          "slika": "/img/radovi/17-1280.webp",
+          "opis": "Bela komoda sa dekorativnim ornamentima i izvijenim nogama"
+        },
+        {
+          "slika": "/img/radovi/33-1280.webp",
+          "opis": "Stočić sa intarzijom u visokom sjaju"
+        },
+        {
+          "slika": "/img/radovi/16-1280.webp",
+          "opis": "Vitrina i komoda u boji mahagonija, pogled spreda"
+        },
+        {
+          "slika": "/img/radovi/14-1280.webp",
+          "opis": "Komoda u tamnocrvenoj boji u visokom sjaju, detalj ploče"
+        },
+        {
+          "slika": "/img/radovi/09-1280.webp",
+          "opis": "Visok dvokrilni ormar u krem boji sa crnim fiokama"
+        },
+        {
+          "slika": "/img/radovi/10-1280.webp",
+          "opis": "Beli krevet tokom farbanja"
+        },
+        {
+          "slika": "/img/radovi/08-1280.webp",
+          "opis": "Dve fioke, bela i crna, sa lučnim ručkama"
+        },
+        {
+          "slika": "/img/radovi/32-1280.webp",
+          "opis": "Stočić sa intarzijom u visokom sjaju, pogled odozgo"
+        }
+      ]
+    },
+    {
+      "id": "visoki-sjaj",
+      "naslov": "Visoki sjaj i detalji",
+      "podnaslov": "Površine izbliza, tokom i posle rada.",
+      "fotografije": [
+        {
+          "slika": "/img/radovi/04-1280.webp",
+          "opis": "Detalj drvene površine u visokom sjaju sa izraženom šarom"
+        },
+        {
+          "slika": "/img/radovi/05-1280.webp",
+          "opis": "Ugao drvene ploče u visokom sjaju u kojoj se ogleda dvorište"
+        },
+        {
+          "slika": "/img/radovi/06-1280.webp",
+          "opis": "Ugao drvene ploče u visokom sjaju sa tamnom ivicom"
+        },
+        {
+          "slika": "/img/radovi/22-1280.webp",
+          "opis": "Ljubičasta površina u visokom sjaju, detalj"
+        },
+        {
+          "slika": "/img/radovi/23-1280.webp",
+          "opis": "Bela površina u visokom sjaju sa odsjajem prozora"
+        },
+        {
+          "slika": "/img/radovi/03-1280.webp",
+          "opis": "Bež ploča u visokom sjaju sa odsjajem svetla"
+        },
+        {
+          "slika": "/img/radovi/02-1280.webp",
+          "opis": "Tamnobraon lakirana ploča na stalku"
+        },
+        {
+          "slika": "/img/radovi/28-1280.webp",
+          "opis": "Roze front u visokom sjaju na tamnoj površini"
+        },
+        {
+          "slika": "/img/radovi/29-1280.webp",
+          "opis": "Roze front u visokom sjaju, pogled odozgo"
+        },
+        {
+          "slika": "/img/radovi/31-1280.webp",
+          "opis": "Ugao roze fronta u visokom sjaju"
+        },
+        {
+          "slika": "/img/radovi/18-1280.webp",
+          "opis": "Bele ploče u visokom sjaju sa otvorom, pre ugradnje"
+        },
+        {
+          "slika": "/img/radovi/19-1280.webp",
+          "opis": "Beli kuhinjski frontovi u visokom sjaju tokom sušenja"
+        },
+        {
+          "slika": "/img/radovi/30-1280.webp",
+          "opis": "Sive ploče u visokom sjaju tokom sušenja"
+        },
+        {
+          "slika": "/img/radovi/35-1280.webp",
+          "opis": "Duga bela ploča u visokom sjaju"
+        }
+      ]
+    },
+    {
+      "id": "vrata-enterijer",
+      "naslov": "Vrata i enterijer",
+      "podnaslov": "Sobna vrata i drugi elementi prostora.",
+      "fotografije": [
+        {
+          "slika": "/img/radovi/40-1280.webp",
+          "opis": "Hodnik sa dvoje belih sobnih vrata"
+        },
+        {
+          "slika": "/img/radovi/42-1280.webp",
+          "opis": "Dekorativni plafon sa drvenim letvama i LED osvetljenjem"
+        }
+      ]
+    }
+  ]
+}

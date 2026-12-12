@@ -1,0 +1,20 @@
+{
+  "name": "profarb",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs && node scripts/preview.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@sveltia/cms": "5.7.4",
+    "sharp": "0.35.6"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
+  }
+}

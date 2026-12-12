@@ -1,0 +1,34 @@
+{
+  "naslovna": {
+    "slika": "/img/11-1600.webp",
+    "opis": "Bela kuhinja u obliku slova L sa farbanim frontovima",
+    "natpis": "Bela kuhinja, farbani frontovi"
+  },
+  "izdvojeni_radovi": [
+    {
+      "slika": "/img/radovi/33-1280.webp",
+      "opis": "Stočić sa intarzijom u visokom sjaju",
+      "natpis": "Stočić sa intarzijom u visokom sjaju"
+    },
+    {
+      "slika": "/img/radovi/21-1280.webp",
+      "opis": "Bela kuhinja sa vitrinama i zidom od kamena",
+      "natpis": "Bela kuhinja sa vitrinama"
+    },
+    {
+      "slika": "/img/radovi/17-1280.webp",
+      "opis": "Bela komoda sa dekorativnim ornamentima i izvijenim nogama",
+      "natpis": "Komoda sa ornamentima"
+    },
+    {
+      "slika": "/img/radovi/40-1280.webp",
+      "opis": "Hodnik sa dvoje belih sobnih vrata",
+      "natpis": "Sobna vrata"
+    }
+  ],
+  "o_nama": {
+    "slika": "/img/radovi/27-1280.webp",
+    "opis": "Profilisani kuhinjski front u krem boji u ruci majstora",
+    "natpis": "Profilisani kuhinjski front, završen"
+  }
+}
