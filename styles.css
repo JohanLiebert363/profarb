@@ -83,6 +83,10 @@
   --header-bg: rgba(246, 236, 226, 0.96);
   --field-focus: rgba(255, 255, 255, 0.4);
   --highlight: #fff1c7;
+  /* frosted glass: text stays ≥7:1 even over a pure black or white photo */
+  --glass: rgba(246, 236, 226, 0.72);
+  --glass-edge: rgba(255, 255, 255, 0.55);
+  --glass-blur: saturate(1.5) blur(16px);
 
   --serif: "Lora", Georgia, "Times New Roman", serif;
   --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -111,6 +115,9 @@
   --header-bg: rgba(23, 21, 19, 0.96);
   --field-focus: rgba(255, 255, 255, 0.05);
   --highlight: #5a4a1c;
+  /* ≥5.5:1 even over a pure white photo */
+  --glass: rgba(23, 21, 19, 0.75);
+  --glass-edge: rgba(239, 230, 218, 0.12);
 }
 :root[data-theme="dark"] img {
   filter: brightness(0.92);
@@ -1736,6 +1743,85 @@ p {
   color: var(--ink);
   padding: 0 0.25em;
   font-weight: 600;
+}
+
+/* ---------- frosted glass ----------
+   Only where something sits on top of photos or the page. Browsers without backdrop-filter
+   keep the solid backgrounds above, so text never ends up on a see-through panel. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  /* header once the page scrolls under it. The glass is on a layer behind the header's
+     content, not on the header: backdrop-filter on the header would make it the containing
+     block of the fixed full-screen mobile menu inside it. */
+  .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: inset 0 -1px 0 var(--glass-edge);
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .site-header.is-scrolled {
+    background: transparent;
+  }
+  .site-header.is-scrolled::before {
+    opacity: 1;
+  }
+
+  /* "Uvećaj" label on photos */
+  .photo-btn::after {
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: inset 0 1px 0 var(--glass-edge);
+  }
+
+  /* lightbox buttons float over the photo */
+  .lightbox__nav,
+  .lightbox__close {
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    backdrop-filter: saturate(1.4) blur(12px);
+  }
+  .lightbox__nav {
+    background: rgba(20, 16, 13, 0.45);
+    border-color: rgba(246, 236, 226, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .lightbox__close {
+    background: rgba(246, 236, 226, 0.82);
+    color: #1d1a17;
+  }
+
+  /* homepage enquiry card: a light frosted panel on the page */
+  .contact__cta {
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border-color: var(--glass-edge);
+    box-shadow:
+      0 1px 0 var(--line),
+      0 18px 40px -24px rgba(29, 26, 23, 0.35);
+  }
+}
+
+/* the mobile menu: frosted over the page instead of a flat sheet */
+@media (max-width: 900px) {
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .nav {
+      background: var(--glass);
+      -webkit-backdrop-filter: saturate(1.5) blur(22px);
+      backdrop-filter: saturate(1.5) blur(22px);
+    }
+    body.menu-open .site-header {
+      background: transparent;
+    }
+    body.menu-open .site-header::before {
+      opacity: 0;
+    }
+  }
 }
 
 /* ---------- reveal on scroll ---------- */
