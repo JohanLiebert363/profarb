@@ -330,14 +330,15 @@ async function renderServicePage(html, file, cats) {
 }
 
 async function renderHome(html, home, total) {
-  const h = await variants(home.naslovna.slika, [800, 1600], home.naslovna.where);
+  // full-width background of the hero: up to 2048 px wide so it stays sharp on large screens
+  const h = await variants(home.naslovna.slika, [800, 1600, 2048], home.naslovna.where);
   const big = h[h.length - 1];
   const hero =
-    `\n        <figure class="hero__media wrap">\n` +
+    `\n        <figure class="hero__media">\n` +
     `          <img\n` +
     `            src="${big.src}"\n` +
     `            srcset="${srcset(h)}"\n` +
-    `            sizes="(min-width: 82rem) 78rem, 100vw"\n` +
+    `            sizes="100vw"\n` +
     `            width="${big.w}"\n` +
     `            height="${big.h}"\n` +
     `            alt="${esc(home.naslovna.opis)}"\n` +

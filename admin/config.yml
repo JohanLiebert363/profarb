@@ -121,6 +121,7 @@ collections:
         fields:
           - name: naslovna
             label: Velika fotografija na vrhu
+            hint: Prikazuje se kao pozadina celog vrha strane, iza naslova. Izaberite široku, svetlu fotografiju (najmanje 2000 px širine), po mogućstvu celu kuhinju.
             widget: object
             fields:
               - { name: slika, label: Fotografija, widget: image, choose_url: false }
