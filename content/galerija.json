@@ -1,12 +1,12 @@
 {
   "kategorije": [
     {
-      "id": "kuhinje",
       "naslov": "Kuhinje",
+      "id": "kuhinje",
       "podnaslov": "Frontovi, šankovi i vitrine.",
       "fotografije": [
         {
-          "slika": "/img/radovi/11-1280.webp",
+          "slika": "/img/uploads/19.webp",
           "opis": "Bela kuhinja u obliku slova L sa farbanim frontovima"
         },
         {
@@ -56,8 +56,8 @@
       ]
     },
     {
-      "id": "namestaj",
       "naslov": "Nameštaj",
+      "id": "namestaj",
       "podnaslov": "Komode, vitrine, ormari, kreveti i stolovi.",
       "fotografije": [
         {
@@ -99,8 +99,8 @@
       ]
     },
     {
-      "id": "visoki-sjaj",
       "naslov": "Visoki sjaj i detalji",
+      "id": "visoki-sjaj",
       "podnaslov": "Površine izbliza, tokom i posle rada.",
       "fotografije": [
         {
@@ -154,8 +154,8 @@
       ]
     },
     {
-      "id": "vrata-enterijer",
       "naslov": "Vrata i enterijer",
+      "id": "vrata-enterijer",
       "podnaslov": "Sobna vrata i drugi elementi prostora.",
       "fotografije": [
         {
