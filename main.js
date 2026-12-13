@@ -223,8 +223,10 @@
     email: function (v) {
       return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Unesite ispravnu email adresu.";
     },
+    /* optional: checked only when a number is entered */
     phone: function (v) {
-      return /^[+\d][\d\s()\/.-]{5,}$/.test(v.trim()) ? "" : "Unesite ispravan broj telefona.";
+      v = v.trim();
+      return !v || /^[+\d][\d\s()\/.-]{5,}$/.test(v) ? "" : "Unesite ispravan broj telefona ili ostavite polje prazno.";
     },
   };
 

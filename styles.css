@@ -1765,6 +1765,12 @@ p {
   }
 }
 
+/* "(nije obavezno)" next to an optional field's label */
+.field__optional {
+  font-weight: 400;
+  color: var(--muted);
+}
+
 /* ---------- service pages ---------- */
 .wordmark small {
   display: block;
