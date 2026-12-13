@@ -2651,7 +2651,8 @@ h2 em,
 .js .reveal .contact__details div:nth-child(3) {
   transition-delay: 0.55s;
 }
-.js .reveal .values div:nth-child(4) {
+.js .reveal .values div:nth-child(4),
+.js .reveal .contact__details div:nth-child(4) {
   transition-delay: 0.65s;
 }
 
@@ -3184,30 +3185,67 @@ h2 em,
   z-index: 45;
   display: none;
   align-items: center;
-  gap: 0.55rem;
-  min-height: 3.25rem;
-  padding: 0.8rem 1.25rem 0.8rem 1rem;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--paper);
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-decoration: none;
-  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.55);
+  gap: 0.6rem;
   transition:
     transform 0.4s var(--ease),
     opacity 0.4s var(--ease);
   animation: fab-in 0.7s 1.4s var(--ease) backwards;
 }
-.call-fab svg {
+.call-fab a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.55);
+  transition: transform 0.3s var(--ease);
+}
+.call-fab a:active {
+  transform: scale(0.94);
+}
+.call-fab__app {
+  width: 3.25rem;
+}
+.call-fab__app--viber {
+  background: #7360f2;
+}
+.call-fab__app--whatsapp {
+  background: #1fa855;
+}
+.call-fab__call {
+  gap: 0.55rem;
+  padding: 0.8rem 1.25rem 0.8rem 1rem;
+  background: var(--accent);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+:root[data-theme="dark"] .call-fab__call {
+  color: var(--bg);
+}
+.call-fab__call svg {
   animation: ring 4s 3s ease-in-out infinite;
+}
+/* the three buttons pop in one after the other */
+.call-fab a {
+  animation: fab-in 0.6s var(--ease) backwards;
+}
+.call-fab a:nth-child(1) {
+  animation-delay: 1.6s;
+}
+.call-fab a:nth-child(2) {
+  animation-delay: 1.5s;
+}
+.call-fab a:nth-child(3) {
+  animation-delay: 1.4s;
 }
 .call-fab.is-hidden {
   transform: translateY(150%);
   opacity: 0;
   pointer-events: none;
 }
-.call-fab:focus-visible {
+.call-fab a:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }

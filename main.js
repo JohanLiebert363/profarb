@@ -228,12 +228,17 @@
 
   /* ---------- call button on phones (not on the enquiry form, where it would cover the buttons) ---------- */
   if (!document.getElementById("contact-form")) {
-    var fab = document.createElement("a");
+    var phoneIcon =
+      '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>';
+    /* a chat bubble with a small phone inside, for the two messaging apps */
+    var chatIcon =
+      '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 7.6c.3-.3.8-.3 1 .1l.8 1.5c.2.3.1.7-.1 1l-.5.5a6.3 6.3 0 0 0 2.9 2.9l.5-.5c.3-.3.7-.3 1-.1l1.5.8c.4.2.4.7.1 1l-.6.7c-.5.5-1.3.6-2 .3a9.4 9.4 0 0 1-5-5c-.3-.7-.2-1.5.3-2z" fill="currentColor"/></svg>';
+    var fab = document.createElement("div");
     fab.className = "call-fab is-hidden";
-    fab.href = "tel:+381616115567";
-    fab.setAttribute("aria-label", "Pozovite nas: +381 61 6115 567");
     fab.innerHTML =
-      '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span>Pozovite</span>';
+      '<a class="call-fab__app call-fab__app--viber" href="viber://chat?number=%2B381616115567" aria-label="Pišite nam na Viberu" title="Viber">' + chatIcon + "</a>" +
+      '<a class="call-fab__app call-fab__app--whatsapp" href="https://wa.me/381616115567" target="_blank" rel="noopener" aria-label="Pišite nam na WhatsAppu" title="WhatsApp">' + chatIcon + "</a>" +
+      '<a class="call-fab__call" href="tel:+381616115567" aria-label="Pozovite nas: +381 61 6115 567">' + phoneIcon + "<span>Pozovite</span></a>";
     document.body.appendChild(fab);
     /* shows once the visitor starts scrolling, so it doesn't sit over the hero */
     var toggleFab = function () {
