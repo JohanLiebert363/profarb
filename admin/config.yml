@@ -44,6 +44,24 @@ media_libraries:
           width: 2560
           height: 2560
 
+# The site's existing photos live outside the upload folder (img/uploads): the gallery photos in
+# img/radovi and the large homepage photo in img. Registered here as read-only asset collections,
+# the panel can find them, so their thumbnails and previews show while editing, and they can be
+# picked again under "Select" without uploading. They can't be changed or deleted from the panel.
+asset_collections:
+  - name: radovi
+    label: Fotografije radova
+    icon: photo_library
+    media_folder: img/radovi
+    public_folder: /img/radovi
+    readonly: true
+  - name: naslovna
+    label: Naslovne fotografije
+    icon: image
+    media_folder: img
+    public_folder: /img
+    readonly: true
+
 collections:
   - name: slike
     label: Fotografije

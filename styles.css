@@ -679,6 +679,23 @@ p {
 .hero__aside {
   padding-bottom: 0.6rem;
 }
+/* small line drawing of a spray gun above the hero text (decorative) */
+.hero__detail {
+  display: block;
+  width: clamp(6.5rem, 9vw, 8.75rem);
+  height: auto;
+  margin-bottom: 1.75rem;
+  color: var(--ink-soft);
+}
+.hero__mist {
+  fill: var(--accent);
+}
+.hero__mist circle:nth-child(n + 7) {
+  fill-opacity: 0.7;
+}
+.hero__mist circle:nth-child(n + 12) {
+  fill-opacity: 0.45;
+}
 .hero__aside .lead {
   margin-bottom: 2rem;
 }
