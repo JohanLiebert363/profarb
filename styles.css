@@ -680,7 +680,7 @@ p {
 
 /* ---------- hero ---------- */
 /* The large homepage photo fills the whole hero as its background. Text never relies on the
-   photo for contrast: a band of the page colour sits behind the header (92%), and the hero text
+   photo for contrast: a frosted band sits behind the header (80% + blur), and the hero text
    sits on a panel of the page colour (80%, no blur), so the ratios hold over a black or a white photo
    (ink-soft ≥5:1 in both themes). */
 .hero {
@@ -698,23 +698,19 @@ p {
     6rem
   ); /* space before the section under the hero */
 }
+/* frosted band behind the header at the top of the page; it fades out below the header */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
   z-index: -1;
-  height: calc(var(--header-h) + 4rem);
+  height: calc(var(--header-h) + 2.5rem);
   pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    var(--bg) var(--header-h),
-    transparent
-  );
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--bg) 92%, transparent) var(--header-h),
-    transparent
-  );
+  background: var(--hero-panel);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  -webkit-mask-image: linear-gradient(to bottom, #000 var(--header-h), transparent);
+  mask-image: linear-gradient(to bottom, #000 var(--header-h), transparent);
 }
 .hero__inner {
   position: relative;
@@ -821,17 +817,35 @@ p {
   .hero__media img {
     object-position: 50% 60%;
   }
+  /* the spray gun sits to the right of the heading, spraying toward it; text and buttons
+     run full width below. The aside's children join the hero grid for this. */
   .hero__inner {
-    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.5rem 1rem;
     padding-block: 1.75rem 0.5rem;
     background: var(--bg);
   }
+  .hero__aside {
+    display: contents;
+  }
   .hero__title {
+    grid-column: 1;
+    grid-row: 1;
     font-size: clamp(2.3rem, 10.5vw, 3.6rem);
   }
   .hero__detail {
-    width: 5.75rem;
-    margin-bottom: 1.25rem;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    width: clamp(4.5rem, 21vw, 6rem);
+    margin: 0;
+  }
+  .hero__aside .lead,
+  .hero__actions {
+    grid-column: 1 / -1;
+  }
+  .hero__aside .lead {
+    margin-bottom: 0;
   }
   .hero__media figcaption {
     top: auto;
@@ -1905,7 +1919,7 @@ p {
   font: 600 0.62rem/1.2 var(--sans);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 @media (max-width: 480px) {
   .wordmark small {
