@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { ContentError, esc, imagePath, parseGallery, parseHome, slug, slugFromTitle, srPhotos, text,
-  PUBLIC_PAGES, SOURCE_URL, applySeo, gaMeasurementId, publicUrl, robotsTxt, searchConsole, sitemapXml } from "../scripts/build.mjs";
+  PUBLIC_PAGES, SERVICE_PHOTOS, pickServicePhotos, SOURCE_URL, applySeo, gaMeasurementId, publicUrl, robotsTxt, searchConsole, sitemapXml } from "../scripts/build.mjs";
 
 test("esc neutralises HTML", () => {
   assert.equal(esc(`"><script>alert('x')</script>&`), "&quot;&gt;&lt;script&gt;alert(&#39;x&#39;)&lt;/script&gt;&amp;");
@@ -144,7 +144,15 @@ test("robots.txt: search crawlers allowed, private paths blocked in every group,
 test("sitemap lists exactly the public pages, absolute, escaped, no admin", () => {
   const xml = sitemapXml("https://x.rs", PUBLIC_PAGES.map((p, i) => ({ ...p, lastmod: i ? "" : "2026-12-12T22:46:21+01:00" })));
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locs, ["https://x.rs/", "https://x.rs/galerija.html", "https://x.rs/upit.html", "https://x.rs/politika-privatnosti.html"]);
+  assert.deepEqual(locs, [
+    "https://x.rs/",
+    "https://x.rs/farbanje-kuhinjskih-frontova/",
+    "https://x.rs/farbanje-medijapana/",
+    "https://x.rs/restauracija-kuhinja/",
+    "https://x.rs/galerija.html",
+    "https://x.rs/upit.html",
+    "https://x.rs/politika-privatnosti.html",
+  ]);
   assert.equal((xml.match(/<lastmod>/g) || []).length, 1);
   assert.doesNotMatch(xml, /admin|api/);
 });
@@ -171,7 +179,7 @@ test("applySeo swaps the URL and adds analytics / verification only when configu
   assert.doesNotMatch(off, /consent\.js|googletagmanager|google-site-verification/);
 
   const on = applySeo(home, "index.html", { base: SOURCE_URL, ga: "G-AB12CD34EF", gscMeta: "tok_en1234567" });
-  assert.match(on, /<script src="consent\.js" data-ga-id="G-AB12CD34EF" defer><\/script>\n  <\/head>/);
+  assert.match(on, /<script src="\/consent\.js" data-ga-id="G-AB12CD34EF" defer><\/script>\n  <\/head>/);
   assert.match(on, /<meta name="google-site-verification" content="tok_en1234567" \/>/);
   assert.doesNotMatch(on, /googletagmanager/); // Google's script loads only from consent.js, after consent
 
@@ -181,4 +189,102 @@ test("applySeo swaps the URL and adds analytics / verification only when configu
   assert.match(pOff, /8\. Kolačići i analitika/);
   assert.doesNotMatch(pOff, /Google Analytics je aktiviran/);
   assert.match(pOn, /8\. Kolačići i analitika[\s\S]*Google Analytics je aktiviran[\s\S]*9\. Pravni osnov/);
+});
+
+test("public pages: unique titles and descriptions, one h1, valid JSON-LD, brand and area consistent", async () => {
+  const titles = new Set();
+  const descs = new Set();
+  for (const p of PUBLIC_PAGES) {
+    const html = await src(p.file);
+    const title = html.match(/<title>([^<]+)<\/title>/)[1];
+    const desc = html.match(/<meta name="description" content="([^"]+)"/)[1];
+    assert.ok(!titles.has(title), `duplicate title: ${title}`);
+    assert.ok(!descs.has(desc), `duplicate description on ${p.file}`);
+    titles.add(title);
+    descs.add(desc);
+    assert.ok(title.length <= 70, `${p.file}: title is ${title.length} characters`);
+    assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${p.file}: exactly one h1`);
+    assert.match(html, /<html lang="sr-Latn">/);
+    for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      const ld = JSON.parse(m[1]); // throws on invalid JSON
+      const nodes = ld["@graph"] || [ld];
+      for (const n of nodes) {
+        assert.ok(!("aggregateRating" in n) && !("review" in n) && !("openingHours" in n) && !("priceRange" in n) && !("geo" in n), `${p.file}: unverified schema field`);
+        if (n["@type"] === "LocalBusiness") {
+          assert.equal(n.name, "Profarb");
+          assert.ok(!n.address || !n.address.streetAddress, "no street address");
+        }
+        if (n.areaServed) assert.equal(n.areaServed.name, "Beograd");
+      }
+    }
+    assert.doesNotMatch(html, /Profesionalno<br \/>farbanje/, `${p.file}: old wordmark`);
+  }
+});
+
+test("FAQ structured data matches the visible questions", async () => {
+  const html = await src("farbanje-kuhinjskih-frontova/index.html");
+  const visible = [...html.matchAll(/<summary>([^<]+)<\/summary>/g)].map((m) => m[1]);
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const faq = ld["@graph"].find((n) => n["@type"] === "FAQPage");
+  assert.deepEqual(faq.mainEntity.map((q) => q.name), visible);
+  assert.ok(visible.length >= 6);
+});
+
+test("internal links and #anchors on public pages point to files and ids that exist", async () => {
+  const { stat } = await import("node:fs/promises");
+  const root = new URL("../", import.meta.url);
+  const pages = new Map();
+  for (const p of PUBLIC_PAGES) pages.set(p.file, await src(p.file));
+  const fileFor = (urlPath) => (urlPath.endsWith("/") ? urlPath.slice(1) + "index.html" : urlPath.slice(1)) || "index.html";
+  for (const [file, html] of pages) {
+    const base = new URL("https://site/" + file);
+    for (const m of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+      const raw = m[1];
+      if (/^(https?:|mailto:|tel:|data:)/.test(raw) || raw.startsWith("/admin/")) continue;
+      const u = new URL(raw, base);
+      if (u.origin !== "https://site") continue;
+      const target = fileFor(u.pathname);
+      if (target === "consent.js" || target.startsWith("img/og") || target.startsWith("img/gen/")) continue; // made by the build
+      const st = await stat(new URL(target, root)).catch(() => null);
+      assert.ok(st && st.isFile(), `${file}: broken link ${raw}`);
+      if (u.hash && pages.has(target)) {
+        const id = decodeURIComponent(u.hash.slice(1));
+        assert.ok(pages.get(target).includes(`id="${id}"`), `${file}: missing anchor ${raw}`);
+      }
+    }
+  }
+});
+
+test("service pages pick photos from the gallery content", () => {
+  const ph = (opis, i) => ({ slika: `/img/radovi/x${i}-1280.webp`, opis });
+  const cats = [
+    { id: "kuhinje", fotografije: Array.from({ length: 8 }, (_, i) => ph(`Kuhinja ${i}`, i)) },
+    { id: "visoki-sjaj", fotografije: [ph("Roze front u visokom sjaju", 20), ph("Detalj drveta", 21)] },
+  ];
+  assert.equal(pickServicePhotos(cats, SERVICE_PHOTOS["farbanje-kuhinjskih-frontova/index.html"]).length, 6);
+  assert.deepEqual(pickServicePhotos(cats, SERVICE_PHOTOS["restauracija-kuhinja/index.html"]).map((p) => p.opis), ["Kuhinja 6", "Kuhinja 7"]);
+  assert.deepEqual(pickServicePhotos(cats, SERVICE_PHOTOS["farbanje-medijapana/index.html"]).map((p) => p.opis), ["Roze front u visokom sjaju"]);
+  assert.deepEqual(pickServicePhotos([], SERVICE_PHOTOS["farbanje-medijapana/index.html"]), []);
+});
+
+test("service-page links preselect a choice that exists in the enquiry form", async () => {
+  const form = await src("upit.html");
+  for (const p of PUBLIC_PAGES) {
+    for (const m of (await src(p.file)).matchAll(/upit\.html\?usluga=([a-z]+)/g)) {
+      assert.ok(form.includes(`data-usluga="${m[1]}"`), `${p.file}: ?usluga=${m[1]}`);
+    }
+  }
+});
+
+test("business facts: PVC foil fronts are not accepted, no unverified eco/health claims, family team", async () => {
+  for (const f of ["farbanje-kuhinjskih-frontova/index.html", "farbanje-medijapana/index.html", "restauracija-kuhinja/index.html"]) {
+    assert.match(await src(f), /PVC folijom ne primamo za farbanje/, f);
+  }
+  for (const p of PUBLIC_PAGES) {
+    const html = await src(p.file);
+    assert.doesNotMatch(html, /ekološ|štetnih mirisa|netoksi|zdrav/i, p.file);
+    assert.doesNotMatch(html, /(skid|uklan)\w* (PVC )?folij|folij\w* (se )?(može|mogu) (da se )?(skinu|ukloni|obnovi)/i, p.file);
+  }
+  assert.match(await src("index.html"), /porodični tim/);
+  assert.match(await src("politika-privatnosti.html"), /porodični tim/);
 });

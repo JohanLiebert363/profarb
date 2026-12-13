@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Pošaljite upit — Profesionalno farbanje</title>
-    <meta name="description" content="Pošaljite upit za farbanje nameštaja, kuhinjskih frontova ili vrata u četiri kratka koraka." />
+    <title>Zatražite procenu za farbanje frontova i nameštaja — Profarb</title>
+    <meta name="description" content="Pošaljite upit za farbanje kuhinjskih frontova, restauraciju kuhinje ili farbanje nameštaja u Beogradu, u četiri kratka koraka." />
     <meta name="theme-color" content="#f6ece2" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d1a17'/%3E%3Cpath d='M9 24V8h8a5 5 0 010 10h-8' fill='none' stroke='%23f6ece2' stroke-width='3'/%3E%3C/svg%3E" />
     <link rel="preload" href="fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -20,11 +20,11 @@
     </script>
     <link rel="canonical" href="https://profarb.vercel.app/upit.html" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Profesionalno farbanje" />
+    <meta property="og:site_name" content="Profarb" />
     <meta property="og:locale" content="sr_RS" />
     <meta property="og:url" content="https://profarb.vercel.app/upit.html" />
-    <meta property="og:title" content="Pošaljite upit — Profesionalno farbanje" />
-    <meta property="og:description" content="Pošaljite upit za farbanje nameštaja, kuhinjskih frontova ili vrata u četiri kratka koraka." />
+    <meta property="og:title" content="Zatražite procenu za farbanje frontova i nameštaja — Profarb" />
+    <meta property="og:description" content="Pošaljite upit za farbanje kuhinjskih frontova, restauraciju kuhinje ili farbanje nameštaja u Beogradu, u četiri kratka koraka." />
     <meta property="og:image" content="https://profarb.vercel.app/img/og.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
@@ -36,9 +36,9 @@
     <a class="skip" href="#sadrzaj">Pređi na sadržaj</a>
 
     <header class="site-header" id="top">
-      <a class="wordmark" href="index.html" aria-label="Profesionalno farbanje — početna">
+      <a class="wordmark" href="/" aria-label="Profarb — početna">
         <span class="wordmark__mark" aria-hidden="true"></span>
-        <span>Profesionalno<br />farbanje</span>
+        <span>Profarb<small>Profesionalno farbanje</small></span>
       </a>
       <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Tamni režim" title="Tamni režim">
         <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
@@ -50,14 +50,14 @@
       </button>
       <nav id="nav" class="nav" aria-label="Glavna navigacija">
         <ul>
-          <li><a href="index.html#usluge">Usluge</a></li>
-          <li><a href="index.html#radovi">Radovi</a></li>
-          <li><a href="index.html#proces">Proces</a></li>
-          <li><a href="index.html#o-nama">O nama</a></li>
-          <li><a href="index.html#kontakt">Kontakt</a></li>
+          <li><a href="/#usluge">Usluge</a></li>
+          <li><a href="/#radovi">Radovi</a></li>
+          <li><a href="/#proces">Proces</a></li>
+          <li><a href="/#o-nama">O nama</a></li>
+          <li><a href="/#kontakt">Kontakt</a></li>
         </ul>
       </nav>
-      <a class="btn btn--dark header-cta" href="upit.html" aria-current="page" aria-label="Zatražite ponudu"><span class="header-cta__full">Zatražite ponudu</span><span class="header-cta__short" aria-hidden="true">Ponuda</span></a>
+      <a class="btn btn--dark header-cta" href="/upit.html" aria-current="page" aria-label="Zatražite ponudu"><span class="header-cta__full">Zatražite ponudu</span><span class="header-cta__short" aria-hidden="true">Ponuda</span></a>
     </header>
 
     <main id="sadrzaj">
@@ -76,8 +76,8 @@
 
         <form class="form wizard__form" id="contact-form" novalidate aria-labelledby="form-h">
             <input type="hidden" name="access_key" value="88676f07-f0fc-4557-a74c-319f40ec299e" />
-            <input type="hidden" name="subject" value="Novi upit sa sajta Profesionalno farbanje" />
-            <input type="hidden" name="from_name" value="Sajt Profesionalno farbanje" />
+            <input type="hidden" name="subject" value="Novi upit sa sajta Profarb" />
+            <input type="hidden" name="from_name" value="Sajt Profarb" />
             <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <div class="wizard__progress">
@@ -88,12 +88,11 @@
           <fieldset class="wizard__step" data-fields="service">
             <legend class="wizard__step-title">Šta treba farbati?</legend>
             <div class="choices" id="f-service" role="radiogroup">
-                <label class="choice"><input type="radio" name="service" value="Farbanje nameštaja" /><span>Farbanje nameštaja</span></label>
-                <label class="choice"><input type="radio" name="service" value="Kuhinjski frontovi" /><span>Kuhinjski frontovi</span></label>
-                <label class="choice"><input type="radio" name="service" value="Restauracija i obnova" /><span>Restauracija i obnova</span></label>
-                <label class="choice"><input type="radio" name="service" value="Vrata i unutrašnja stolarija" /><span>Vrata i unutrašnja stolarija</span></label>
-                <label class="choice"><input type="radio" name="service" value="Završni sloj i zaštita" /><span>Završni sloj i zaštita</span></label>
-                <label class="choice"><input type="radio" name="service" value="Nešto drugo" /><span>Nešto drugo</span></label>
+                <label class="choice"><input type="radio" name="service" value="Kuhinjski frontovi" data-usluga="frontovi" /><span>Kuhinjski frontovi</span></label>
+                <label class="choice"><input type="radio" name="service" value="Restauracija kuhinje" data-usluga="restauracija" /><span>Restauracija kuhinje</span></label>
+                <label class="choice"><input type="radio" name="service" value="Farbanje nameštaja" data-usluga="namestaj" /><span>Farbanje nameštaja</span></label>
+                <label class="choice"><input type="radio" name="service" value="Vrata i unutrašnja stolarija" data-usluga="vrata" /><span>Vrata i unutrašnja stolarija</span></label>
+                <label class="choice"><input type="radio" name="service" value="Nešto drugo" data-usluga="drugo" /><span>Nešto drugo</span></label>
             </div>
             <p class="field__error" id="e-service"></p>
           </fieldset>
@@ -102,7 +101,7 @@
             <legend class="wizard__step-title">Opišite posao</legend>
             <div class="field">
               <label for="f-message">Poruka</label>
-              <p class="field__hint" id="h-message">Šta treba farbati, približne dimenzije, željena boja ili sjaj.</p>
+              <p class="field__hint" id="h-message">Šta treba farbati, broj frontova ili približne dimenzije, materijal ako ga znate (medijapan, drvo), stanje i željena boja i sjaj. Fotografije pošaljite emailom ili na Instagram.</p>
               <textarea id="f-message" name="message" rows="6" required minlength="10" aria-describedby="h-message"></textarea>
               <p class="field__error" id="e-message"></p>
             </div>
@@ -146,8 +145,8 @@
           </div>
           <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
           <div class="form__done-actions">
-            <a class="btn btn--dark" href="index.html">← Nazad na sajt</a>
-            <a class="btn btn--ghost" href="galerija.html">Pogledajte galeriju</a>
+            <a class="btn btn--dark" href="/">← Nazad na sajt</a>
+            <a class="btn btn--ghost" href="/galerija.html">Pogledajte galeriju</a>
           </div>
         </form>
       </section>
@@ -157,16 +156,18 @@
       <div class="wrap">
         <div class="footer__top">
           <div>
-            <p class="footer__brand">Profesionalno<br />farbanje</p>
-            <p class="footer__brand-note">Farbanje i obnova nameštaja, kuhinjskih frontova i vrata.</p>
+            <p class="footer__brand">Profarb</p>
+            <p class="footer__brand-note">Profesionalno farbanje: farbanje i obnova kuhinjskih frontova i nameštaja u Beogradu.</p>
           </div>
           <nav aria-label="Navigacija u podnožju">
-            <h2>Sajt</h2>
+            <h2>Usluge</h2>
             <ul>
-              <li><a href="index.html#usluge">Usluge</a></li>
-              <li><a href="galerija.html">Galerija radova</a></li>
-              <li><a href="index.html#proces">Proces</a></li>
-              <li><a href="index.html#kontakt">Kontakt</a></li>
+              <li><a href="/farbanje-kuhinjskih-frontova/">Farbanje kuhinjskih frontova</a></li>
+              <li><a href="/farbanje-medijapana/">Farbanje medijapana</a></li>
+              <li><a href="/restauracija-kuhinja/">Restauracija kuhinja</a></li>
+              <li><a href="/galerija.html">Galerija radova</a></li>
+              <li><a href="/farbanje-kuhinjskih-frontova/#pitanja">Česta pitanja</a></li>
+              <li><a href="/upit.html">Zatražite ponudu</a></li>
             </ul>
           </nav>
           <div>
@@ -174,13 +175,14 @@
             <address>
               <a href="tel:+381616115567">+381 61 6115 567</a><br />
               <a href="mailto:adistahiri97@gmail.com">adistahiri97@gmail.com</a><br />
-              <a href="https://www.instagram.com/profesionalno_farbanje" target="_blank" rel="noopener" class="ig-link"><svg class="ig-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</a>
+              <a href="https://www.instagram.com/profesionalno_farbanje" target="_blank" rel="noopener" class="ig-link"><svg class="ig-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</a><br />
+              Beograd
             </address>
           </div>
         </div>
         <div class="footer__bottom">
-          <p>© <span class="js-year">2026</span> Profesionalno farbanje</p>
-          <p class="footer__links"><a href="politika-privatnosti.html">Politika privatnosti</a><a class="footer__admin" href="/admin/" rel="nofollow"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="11" x="4" y="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></g></svg>Administracija</a></p>
+          <p>© <span class="js-year">2026</span> Profarb</p>
+          <p class="footer__links"><a href="/politika-privatnosti.html">Politika privatnosti</a><a class="footer__admin" href="/admin/" rel="nofollow"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="11" x="4" y="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></g></svg>Administracija</a></p>
         </div>
       </div>
     </footer>

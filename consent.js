@@ -97,7 +97,7 @@
     notice.setAttribute("aria-label", "Kolačići");
     var p = el("p", "consent__text", "Uz vašu saglasnost koristimo Google Analytics da bismo videli koliko ljudi posećuje sajt. ");
     var more = el("a", null, "Više u politici privatnosti");
-    more.href = "politika-privatnosti.html";
+    more.href = "/politika-privatnosti.html";
     p.appendChild(more);
     p.appendChild(document.createTextNode("."));
     var actions = el("div", "consent__actions");

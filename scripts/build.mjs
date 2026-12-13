@@ -239,11 +239,12 @@ function replaceBlock(html, name, inner, file) {
 
 const srcset = (v) => v.map((x) => `${x.src} ${x.w}w`).join(", ");
 
-function photoButton(v, alt, sizes, indent) {
+function photoButton(v, alt, sizes, indent, prefix = "") {
   const [small, full] = [v[0], v[v.length - 1]];
+  const set = v.map((x) => `${prefix}${x.src} ${x.w}w`).join(", ");
   return (
-    `${indent}<button type="button" class="photo-btn" data-full="${full.src}" aria-label="Uvećaj fotografiju: ${esc(alt)}">\n` +
-    `${indent}  <img src="${small.src}" srcset="${srcset(v)}" sizes="${sizes}" width="${full.w}" height="${full.h}" alt="${esc(alt)}" loading="lazy" decoding="async" />\n` +
+    `${indent}<button type="button" class="photo-btn" data-full="${prefix}${full.src}" aria-label="Uvećaj fotografiju: ${esc(alt)}">\n` +
+    `${indent}  <img src="${prefix}${small.src}" srcset="${set}" sizes="${sizes}" width="${full.w}" height="${full.h}" alt="${esc(alt)}" loading="lazy" decoding="async" />\n` +
     `${indent}</button>\n`
   );
 }
@@ -283,6 +284,50 @@ const WORK_SLOTS = [
   { cls: "work-item--square", sizes: "(min-width: 760px) 26vw, 50vw" },
   { cls: "work-item--square", sizes: "(min-width: 760px) 26vw, 50vw" },
 ];
+
+/**
+ * Photos on the service pages come from the gallery (admin panel), so a photo removed there
+ * disappears here too. Each page takes photos from the named categories (by id), optionally only
+ * those whose description matches, skipping the first `skip`. With no matching photo the whole
+ * section is left out.
+ */
+export const SERVICE_PHOTOS = {
+  "farbanje-kuhinjskih-frontova/index.html": { title: "Kuhinje sa farbanim frontovima", from: ["kuhinje"], max: 6 },
+  "farbanje-medijapana/index.html": { title: "Frontovi i ploče u visokom sjaju", from: ["visoki-sjaj", "kuhinje"], match: /front|ploč/i, max: 6 },
+  "restauracija-kuhinja/index.html": { title: "Obnovljene kuhinje i elementi", from: ["kuhinje"], skip: 6, max: 6 },
+};
+
+export function pickServicePhotos(cats, cfg) {
+  const all = cfg.from.flatMap((id) => cats.find((c) => c.id === id)?.fotografije || []);
+  const seen = new Set();
+  return all
+    .filter((p) => (cfg.match ? cfg.match.test(p.opis) : true))
+    .filter((p) => !seen.has(p.slika) && seen.add(p.slika))
+    .slice(cfg.skip || 0, (cfg.skip || 0) + cfg.max);
+}
+
+async function renderServicePage(html, file, cats) {
+  const cfg = SERVICE_PHOTOS[file];
+  if (!cfg) return html;
+  const photos = pickServicePhotos(cats, cfg);
+  let inner = "";
+  if (photos.length) {
+    let items = "";
+    for (const p of photos) {
+      const v = await variants(p.slika, [640, 1280], p.where);
+      items += `          <figure class="gal-item">\n` + photoButton(v, p.opis, "(min-width: 1000px) 30vw, 48vw", "            ", "/") + `          </figure>\n`;
+    }
+    inner =
+      `\n      <section class="gal-chapter wrap" aria-labelledby="foto-h">\n` +
+      `        <div class="gal-chapter__head">\n` +
+      `          <h2 id="foto-h">${esc(cfg.title)}</h2>\n` +
+      `          <p><a href="/galerija.html">Sva galerija radova</a></p>\n` +
+      `        </div>\n` +
+      `        <div class="gal-grid">\n${items}        </div>\n` +
+      `      </section>\n      `;
+  }
+  return replaceBlock(html, "usluga-fotografije", inner, file);
+}
 
 async function renderHome(html, home, total) {
   const h = await variants(home.naslovna.slika, [800, 1600], home.naslovna.where);
@@ -338,6 +383,9 @@ export const SOURCE_URL = "https://profarb.vercel.app";
 /** Public, indexable pages: these get a canonical URL and go into sitemap.xml. */
 export const PUBLIC_PAGES = [
   { file: "index.html", loc: "/", deps: ["content/pocetna.json"] },
+  { file: "farbanje-kuhinjskih-frontova/index.html", loc: "/farbanje-kuhinjskih-frontova/", deps: ["content/galerija.json"] },
+  { file: "farbanje-medijapana/index.html", loc: "/farbanje-medijapana/", deps: ["content/galerija.json"] },
+  { file: "restauracija-kuhinja/index.html", loc: "/restauracija-kuhinja/", deps: ["content/galerija.json"] },
   { file: "galerija.html", loc: "/galerija.html", deps: ["content/galerija.json"] },
   { file: "upit.html", loc: "/upit.html", deps: [] },
   { file: "politika-privatnosti.html", loc: "/politika-privatnosti.html", deps: [] },
@@ -453,7 +501,7 @@ export function applySeo(html, file, { base, ga, gscMeta }) {
     out = out.replace("</title>", `</title>\n    <meta name="google-site-verification" content="${esc(gscMeta)}" />`);
   }
   if (ga) {
-    out = out.replace("</head>", `  <script src="consent.js" data-ga-id="${esc(ga)}" defer></script>\n  </head>`);
+    out = out.replace("</head>", `  <script src="/consent.js" data-ga-id="${esc(ga)}" defer></script>\n  </head>`);
     if (file === "politika-privatnosti.html") {
       out = replaceBlock(out, "kolacici", ANALYTICS_PRIVACY_TEXT, file);
     }
@@ -545,15 +593,18 @@ async function main() {
   const gsc = searchConsole();
   const seo = { base, ga, gscMeta: gsc.meta };
 
-  const rendered = {
-    "galerija.html": await renderGallery(await readFile(path.join(ROOT, "galerija.html"), "utf8"), cats),
-    "index.html": await renderHome(await readFile(path.join(ROOT, "index.html"), "utf8"), home, total),
-    "upit.html": await readFile(path.join(ROOT, "upit.html"), "utf8"),
-    "politika-privatnosti.html": await readFile(path.join(ROOT, "politika-privatnosti.html"), "utf8"),
-  };
+  const rendered = {};
+  for (const { file } of PUBLIC_PAGES) {
+    let html = await readFile(path.join(ROOT, file), "utf8");
+    if (file === "index.html") html = await renderHome(html, home, total);
+    else if (file === "galerija.html") html = await renderGallery(html, cats);
+    else html = await renderServicePage(html, file, cats);
+    rendered[file] = html;
+  }
   const pages = [];
   for (const [f, html] of Object.entries(rendered)) {
     const out = applySeo(html, f, seo);
+    await mkdir(path.dirname(path.join(OUT, f)), { recursive: true });
     await writeFile(path.join(OUT, f), out);
     pages.push([f, out]);
   }

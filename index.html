@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Profesionalno farbanje — farbanje i obnova nameštaja, kuhinja i vrata</title>
-    <meta name="description" content="Farbanje i obnova nameštaja, kuhinjskih frontova i sobnih vrata. Mat ili visoki sjaj, pažljiva priprema i uredan završetak. Pošaljite upit za ponudu." />
+    <title>Profarb — farbanje kuhinjskih frontova i nameštaja u Beogradu</title>
+    <meta name="description" content="Farbanje i lakiranje kuhinjskih frontova od medijapana i drveta, restauracija kuhinja i nameštaja u Beogradu. Mat ili visoki sjaj, uredan završetak." />
     <meta name="theme-color" content="#f6ece2" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d1a17'/%3E%3Cpath d='M9 24V8h8a5 5 0 010 10h-8' fill='none' stroke='%23f6ece2' stroke-width='3'/%3E%3C/svg%3E" />
     <link rel="preload" href="fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -20,11 +20,11 @@
     </script>
     <link rel="canonical" href="https://profarb.vercel.app/" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Profesionalno farbanje" />
+    <meta property="og:site_name" content="Profarb" />
     <meta property="og:locale" content="sr_RS" />
     <meta property="og:url" content="https://profarb.vercel.app/" />
-    <meta property="og:title" content="Profesionalno farbanje — farbanje i obnova nameštaja, kuhinja i vrata" />
-    <meta property="og:description" content="Farbanje i obnova nameštaja, kuhinjskih frontova i sobnih vrata. Mat ili visoki sjaj, pažljiva priprema i uredan završetak." />
+    <meta property="og:title" content="Profarb — farbanje kuhinjskih frontova i nameštaja u Beogradu" />
+    <meta property="og:description" content="Farbanje i lakiranje kuhinjskih frontova od medijapana i drveta, restauracija kuhinja i nameštaja u Beogradu. Mat ili visoki sjaj, uredan završetak." />
     <meta property="og:image" content="https://profarb.vercel.app/img/og.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
@@ -38,22 +38,51 @@
           {
             "@type": "LocalBusiness",
             "@id": "https://profarb.vercel.app/#firma",
-            "name": "Profesionalno farbanje",
-            "description": "Farbanje i obnova nameštaja, kuhinjskih frontova i sobnih vrata, u mat završnici ili visokom sjaju.",
+            "name": "Profarb",
+            "alternateName": "Profesionalno farbanje",
+            "description": "Farbanje i lakiranje kuhinjskih frontova od medijapana (MDF) i drveta, restauracija postojećih kuhinja i obnova nameštaja u Beogradu.",
             "url": "https://profarb.vercel.app/",
             "image": "https://profarb.vercel.app/img/og.jpg",
             "telephone": "+381616115567",
             "email": "adistahiri97@gmail.com",
-            "address": { "@type": "PostalAddress", "addressCountry": "RS" },
-            "sameAs": ["https://www.instagram.com/profesionalno_farbanje"]
+            "areaServed": {
+              "@type": "City",
+              "name": "Beograd"
+            },
+            "sameAs": [
+              "https://www.instagram.com/profesionalno_farbanje"
+            ],
+            "makesOffer": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@id": "https://profarb.vercel.app/farbanje-kuhinjskih-frontova/#usluga"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@id": "https://profarb.vercel.app/farbanje-medijapana/#usluga"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@id": "https://profarb.vercel.app/restauracija-kuhinja/#usluga"
+                }
+              }
+            ]
           },
           {
             "@type": "WebSite",
             "@id": "https://profarb.vercel.app/#sajt",
             "url": "https://profarb.vercel.app/",
-            "name": "Profesionalno farbanje",
+            "name": "Profarb",
+            "alternateName": "Profesionalno farbanje",
             "inLanguage": "sr-Latn",
-            "publisher": { "@id": "https://profarb.vercel.app/#firma" }
+            "publisher": {
+              "@id": "https://profarb.vercel.app/#firma"
+            }
           }
         ]
       }
@@ -63,9 +92,9 @@
     <a class="skip" href="#sadrzaj">Pređi na sadržaj</a>
 
     <header class="site-header" id="top">
-      <a class="wordmark" href="#top" aria-label="Profesionalno farbanje — početna">
+      <a class="wordmark" href="#top" aria-label="Profarb — početna">
         <span class="wordmark__mark" aria-hidden="true"></span>
-        <span>Profesionalno<br />farbanje</span>
+        <span>Profarb<small>Profesionalno farbanje</small></span>
       </a>
       <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Tamni režim" title="Tamni režim">
         <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
@@ -84,23 +113,24 @@
           <li><a href="#kontakt">Kontakt</a></li>
         </ul>
       </nav>
-      <a class="btn btn--dark header-cta" href="upit.html" aria-label="Zatražite ponudu"><span class="header-cta__full">Zatražite ponudu</span><span class="header-cta__short" aria-hidden="true">Ponuda</span></a>
+      <a class="btn btn--dark header-cta" href="/upit.html" aria-label="Zatražite ponudu"><span class="header-cta__full">Zatražite ponudu</span><span class="header-cta__short" aria-hidden="true">Ponuda</span></a>
     </header>
 
     <main id="sadrzaj">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero__inner wrap">
           <h1 class="hero__title" id="hero-title">
-            <span class="line"><span>Nameštaj kao nov.</span></span>
-            <span class="line"><span><em>Rad s pažnjom.</em></span></span>
+            <span class="line"><span>Kuhinjski frontovi</span></span>
+            <span class="line"><span><em>kao novi.</em></span></span>
           </h1>
           <div class="hero__aside">
             <p class="lead">
-              Farbanje i obnova nameštaja, kuhinjskih frontova i vrata — mat ili
-              u visokom sjaju, sa pažljivom pripremom i urednim završetkom.
+              Farbanje i lakiranje kuhinjskih frontova od medijapana i drveta,
+              obnova postojećih kuhinja i nameštaja u Beogradu, mat ili u visokom
+              sjaju, sa pažljivom pripremom i urednim završetkom.
             </p>
             <div class="hero__actions">
-              <a class="btn btn--accent" href="upit.html">Zatražite ponudu</a>
+              <a class="btn btn--accent" href="/upit.html">Zatražite ponudu</a>
               <a class="link-arrow" href="#radovi">Pogledajte radove</a>
             </div>
           </div>
@@ -129,7 +159,7 @@
         <ul class="highlights__list">
           <li class="highlight reveal">
             <svg class="highlight__icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="6" x="2" y="2" rx="2"/><path d="M10 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect width="4" height="6" x="8" y="16" rx="1"/></g></svg>
-            <h3>Profesionalno farbanje</h3>
+            <h3>Medijapan i drvo</h3>
             <p>MDF i masivno drvo, glatka i postojana završna obrada u boji po vašem izboru.</p>
           </li>
           <li class="highlight reveal">
@@ -138,14 +168,14 @@
             <p>Starom nameštaju vraćamo karakter i funkciju, čuvajući ono što ga čini posebnim.</p>
           </li>
           <li class="highlight reveal">
-            <svg class="highlight__icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></g></svg>
-            <h3>Ekološke boje</h3>
-            <p>Bezbedne, otporne i dugotrajne boje — bez štetnih mirisa u vašem prostoru.</p>
+            <svg class="highlight__icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/></g></svg>
+            <h3>Rad van vašeg stana</h3>
+            <p>Frontovi se skidaju, farbaju van vašeg stana i vraćaju na mesto. Korpus kuhinje ostaje gde jeste.</p>
           </li>
           <li class="highlight reveal">
             <svg class="highlight__icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/></g></svg>
-            <h3>Unikatna rešenja</h3>
-            <p>Kuhinje i nameštaj po meri prostora — boja, završna obrada i detalji koje birate vi.</p>
+            <h3>Boja po vašem izboru</h3>
+            <p>Boja, stepen sjaja i detalji koje birate vi, za kuhinju i nameštaj koje već imate.</p>
           </li>
         </ul>
       </section>
@@ -155,35 +185,38 @@
           <p class="eyebrow">01 — Usluge</p>
           <h2 id="usluge-h">Od pripreme površine do poslednjeg sloja.</h2>
           <p class="lead">
-            Od jedne komode do cele kuhinje: komadi koje želite da sačuvate
-            dobijaju novu boju i novu završnu površinu.
+            Najviše radimo kuhinjske frontove i postojeće kuhinje, ali i
+            nameštaj koji želite da sačuvate: od jedne komode do cele kuhinje.
           </p>
         </div>
         <ol class="service-list">
           <li class="service reveal">
             <span class="service__no">01</span>
-            <h3>Farbanje nameštaja</h3>
-            <p>Stolovi, stolice, komode, ormari i kreveti. Površina se priprema, farba i ostavlja glatka na dodir.</p>
+            <h3><a href="/farbanje-kuhinjskih-frontova/">Farbanje kuhinjskih frontova</a></h3>
+            <p>Frontovi od medijapana i drveta, mat ili u visokom sjaju, bez zamene cele kuhinje. Frontovi se skidaju, farbaju i vraćaju na mesto. Frontove presvučene PVC folijom ne farbamo.</p>
+            <a class="service__link" href="/farbanje-kuhinjskih-frontova/">Više o farbanju frontova</a>
           </li>
           <li class="service reveal">
             <span class="service__no">02</span>
-            <h3>Kuhinjski frontovi</h3>
-            <p>Farbanje frontova i elemenata kuhinje, mat ili u visokom sjaju, bez zamene cele kuhinje.</p>
+            <h3><a href="/farbanje-medijapana/">Farbanje i lakiranje medijapana</a></h3>
+            <p>Ravni i profilisani MDF frontovi. Posebna pažnja na ivicama i profilima, koji upijaju drugačije od ravne površine.</p>
+            <a class="service__link" href="/farbanje-medijapana/">Više o medijapanu</a>
           </li>
           <li class="service reveal">
             <span class="service__no">03</span>
-            <h3>Restauracija i obnova</h3>
-            <p>Skidanje starog sloja, popravka oštećenja, brušenje i novi završni sloj. Stari komadi dobijaju novi život.</p>
+            <h3><a href="/restauracija-kuhinja/">Restauracija kuhinja</a></h3>
+            <p>Obnova postojećih kuhinja: popravka oštećenja i nova boja za frontove, šankove i vitrine.</p>
+            <a class="service__link" href="/restauracija-kuhinja/">Više o restauraciji kuhinja</a>
           </li>
           <li class="service reveal">
             <span class="service__no">04</span>
-            <h3>Vrata i unutrašnja stolarija</h3>
-            <p>Farbanje sobnih vrata, štokova i drugih drvenih elemenata u prostoru.</p>
+            <h3>Farbanje i obnova nameštaja</h3>
+            <p>Komode, ormari, vitrine, stolovi i kreveti. Skidanje starog sloja, popravka oštećenja, brušenje i novi završni sloj.</p>
           </li>
           <li class="service reveal">
             <span class="service__no">05</span>
-            <h3>Završni sloj i zaštita</h3>
-            <p>Poslednji slojevi, ispravke i detalji koji razdvajaju završen posao od dobro završenog posla.</p>
+            <h3>Vrata i unutrašnja stolarija</h3>
+            <p>Farbanje sobnih vrata, štokova i drugih drvenih elemenata u prostoru.</p>
           </li>
         </ol>
       </section>
@@ -200,27 +233,27 @@
           <div class="work-grid">
           <!-- cms:izdvojeni-radovi -->
           <figure class="work-item work-item--tall reveal">
-            <button type="button" class="photo-btn" data-full="img/radovi/33-1280.webp" aria-label="Uvećaj fotografiju: Stočić sa intarzijom u visokom sjaju">
-              <img src="img/radovi/33-640.webp" srcset="img/radovi/33-640.webp 480w, img/radovi/33-1280.webp 960w" sizes="(min-width: 760px) 38vw, 100vw" width="960" height="1280" alt="Stočić sa intarzijom u visokom sjaju" loading="lazy" decoding="async" />
+            <button type="button" class="photo-btn" data-full="img/radovi/stocic-sa-intarzijom-u-visokom-sjaju-1280.webp" aria-label="Uvećaj fotografiju: Stočić sa intarzijom u visokom sjaju">
+              <img src="img/radovi/stocic-sa-intarzijom-u-visokom-sjaju-640.webp" srcset="img/radovi/stocic-sa-intarzijom-u-visokom-sjaju-640.webp 480w, img/radovi/stocic-sa-intarzijom-u-visokom-sjaju-1280.webp 960w" sizes="(min-width: 760px) 38vw, 100vw" width="960" height="1280" alt="Stočić sa intarzijom u visokom sjaju" loading="lazy" decoding="async" />
             </button>
             <figcaption>Stočić sa intarzijom u visokom sjaju</figcaption>
           </figure>
             <div class="work-grid__side">
           <figure class="work-item work-item--wide reveal">
-            <button type="button" class="photo-btn" data-full="img/radovi/21-1280.webp" aria-label="Uvećaj fotografiju: Bela kuhinja sa vitrinama i zidom od kamena">
-              <img src="img/radovi/21-640.webp" srcset="img/radovi/21-640.webp 640w, img/radovi/21-1280.webp 1280w" sizes="(min-width: 760px) 54vw, 100vw" width="1280" height="720" alt="Bela kuhinja sa vitrinama i zidom od kamena" loading="lazy" decoding="async" />
+            <button type="button" class="photo-btn" data-full="img/radovi/bela-kuhinja-sa-vitrinama-i-zidom-od-kamena-1280.webp" aria-label="Uvećaj fotografiju: Bela kuhinja sa vitrinama i zidom od kamena">
+              <img src="img/radovi/bela-kuhinja-sa-vitrinama-i-zidom-od-kamena-640.webp" srcset="img/radovi/bela-kuhinja-sa-vitrinama-i-zidom-od-kamena-640.webp 640w, img/radovi/bela-kuhinja-sa-vitrinama-i-zidom-od-kamena-1280.webp 1280w" sizes="(min-width: 760px) 54vw, 100vw" width="1280" height="720" alt="Bela kuhinja sa vitrinama i zidom od kamena" loading="lazy" decoding="async" />
             </button>
             <figcaption>Bela kuhinja sa vitrinama</figcaption>
           </figure>
           <figure class="work-item work-item--square reveal">
-            <button type="button" class="photo-btn" data-full="img/radovi/17-1280.webp" aria-label="Uvećaj fotografiju: Bela komoda sa dekorativnim ornamentima i izvijenim nogama">
-              <img src="img/radovi/17-640.webp" srcset="img/radovi/17-640.webp 640w, img/radovi/17-1280.webp 1280w" sizes="(min-width: 760px) 26vw, 50vw" width="1280" height="960" alt="Bela komoda sa dekorativnim ornamentima i izvijenim nogama" loading="lazy" decoding="async" />
+            <button type="button" class="photo-btn" data-full="img/radovi/bela-komoda-sa-dekorativnim-ornamentima-i-izvijenim-nogama-1280.webp" aria-label="Uvećaj fotografiju: Bela komoda sa dekorativnim ornamentima i izvijenim nogama">
+              <img src="img/radovi/bela-komoda-sa-dekorativnim-ornamentima-i-izvijenim-nogama-640.webp" srcset="img/radovi/bela-komoda-sa-dekorativnim-ornamentima-i-izvijenim-nogama-640.webp 640w, img/radovi/bela-komoda-sa-dekorativnim-ornamentima-i-izvijenim-nogama-1280.webp 1280w" sizes="(min-width: 760px) 26vw, 50vw" width="1280" height="960" alt="Bela komoda sa dekorativnim ornamentima i izvijenim nogama" loading="lazy" decoding="async" />
             </button>
             <figcaption>Komoda sa ornamentima</figcaption>
           </figure>
           <figure class="work-item work-item--square reveal">
-            <button type="button" class="photo-btn" data-full="img/radovi/40-1280.webp" aria-label="Uvećaj fotografiju: Hodnik sa dvoje belih sobnih vrata">
-              <img src="img/radovi/40-640.webp" srcset="img/radovi/40-640.webp 480w, img/radovi/40-1280.webp 960w" sizes="(min-width: 760px) 26vw, 50vw" width="960" height="1280" alt="Hodnik sa dvoje belih sobnih vrata" loading="lazy" decoding="async" />
+            <button type="button" class="photo-btn" data-full="img/radovi/hodnik-sa-dvoje-belih-sobnih-vrata-1280.webp" aria-label="Uvećaj fotografiju: Hodnik sa dvoje belih sobnih vrata">
+              <img src="img/radovi/hodnik-sa-dvoje-belih-sobnih-vrata-640.webp" srcset="img/radovi/hodnik-sa-dvoje-belih-sobnih-vrata-640.webp 480w, img/radovi/hodnik-sa-dvoje-belih-sobnih-vrata-1280.webp 960w" sizes="(min-width: 760px) 26vw, 50vw" width="960" height="1280" alt="Hodnik sa dvoje belih sobnih vrata" loading="lazy" decoding="async" />
             </button>
             <figcaption>Sobna vrata</figcaption>
           </figure>
@@ -276,7 +309,7 @@
         <div class="about__grid wrap">
           <!-- cms:o-nama -->
           <figure class="about__media reveal">
-            <img src="img/radovi/14-640.webp" srcset="img/radovi/14-640.webp 480w, img/radovi/14-1280.webp 960w" sizes="(min-width: 900px) 40vw, 100vw" width="960" height="1280" alt="Komoda u tamnocrvenoj boji u visokom sjaju, detalj ploče" loading="lazy" decoding="async" />
+            <img src="img/radovi/komoda-u-tamnocrvenoj-boji-u-visokom-sjaju-detalj-ploce-640.webp" srcset="img/radovi/komoda-u-tamnocrvenoj-boji-u-visokom-sjaju-detalj-ploce-640.webp 480w, img/radovi/komoda-u-tamnocrvenoj-boji-u-visokom-sjaju-detalj-ploce-1280.webp 960w" sizes="(min-width: 900px) 40vw, 100vw" width="960" height="1280" alt="Komoda u tamnocrvenoj boji u visokom sjaju, detalj ploče" loading="lazy" decoding="async" />
             <figcaption>Komoda u visokom sjaju, detalj ploče</figcaption>
           </figure>
           <!-- /cms:o-nama -->
@@ -284,9 +317,9 @@
             <p class="eyebrow">04 — O nama</p>
             <h2 id="o-nama-h">Posao se vidi u detaljima.</h2>
             <p class="lead">
-              Iza Profesionalnog farbanja stoji majstor koji je sa vama od prve
-              procene do poslednjeg sloja — razgovarate sa osobom koja će raditi
-              na vašem nameštaju.
+              Iza Profarba stoji porodični tim koji je sa vama od prve
+              procene do poslednjeg sloja — razgovarate sa ljudima koji će raditi
+              na vašoj kuhinji ili nameštaju.
             </p>
             <dl class="values">
               <div><dt>Preciznost</dt><dd>Ravne ivice i ujednačen nanos.</dd></div>
@@ -304,8 +337,8 @@
             <p class="eyebrow">05 — Kontakt</p>
             <h2 id="kontakt-h">Recite nam šta farbamo.</h2>
             <p class="lead">
-              Opišite komad nameštaja, kuhinju ili vrata i javićemo vam se sa
-              predlogom ili ponudom.
+              Opišite kuhinju, komad nameštaja ili vrata i javićemo vam se sa
+              predlogom ili ponudom. Radimo u Beogradu.
             </p>
             <dl class="contact__details">
               <div><dt>Telefon</dt><dd><a href="tel:+381616115567">+381 61 6115 567</a></dd></div>
@@ -317,7 +350,7 @@
           <div class="contact__cta reveal">
             <h3>Pošaljite upit</h3>
             <p>Četiri kratka koraka: šta farbamo, opis posla, ime i kontakt. Odgovaramo sa predlogom ili ponudom.</p>
-            <a class="btn btn--accent" href="upit.html">Započnite upit →</a>
+            <a class="btn btn--accent" href="/upit.html">Započnite upit →</a>
           </div>
         </div>
       </section>
@@ -327,16 +360,18 @@
       <div class="wrap">
         <div class="footer__top">
           <div>
-            <p class="footer__brand">Profesionalno<br />farbanje</p>
-            <p class="footer__brand-note">Farbanje i obnova nameštaja, kuhinjskih frontova i vrata.</p>
+            <p class="footer__brand">Profarb</p>
+            <p class="footer__brand-note">Profesionalno farbanje: farbanje i obnova kuhinjskih frontova i nameštaja u Beogradu.</p>
           </div>
           <nav aria-label="Navigacija u podnožju">
-            <h2>Sajt</h2>
+            <h2>Usluge</h2>
             <ul>
-              <li><a href="#usluge">Usluge</a></li>
-              <li><a href="galerija.html">Galerija radova</a></li>
-              <li><a href="#proces">Proces</a></li>
-              <li><a href="#kontakt">Kontakt</a></li>
+              <li><a href="/farbanje-kuhinjskih-frontova/">Farbanje kuhinjskih frontova</a></li>
+              <li><a href="/farbanje-medijapana/">Farbanje medijapana</a></li>
+              <li><a href="/restauracija-kuhinja/">Restauracija kuhinja</a></li>
+              <li><a href="/galerija.html">Galerija radova</a></li>
+              <li><a href="/farbanje-kuhinjskih-frontova/#pitanja">Česta pitanja</a></li>
+              <li><a href="/upit.html">Zatražite ponudu</a></li>
             </ul>
           </nav>
           <div>
@@ -344,13 +379,14 @@
             <address>
               <a href="tel:+381616115567">+381 61 6115 567</a><br />
               <a href="mailto:adistahiri97@gmail.com">adistahiri97@gmail.com</a><br />
-              <a href="https://www.instagram.com/profesionalno_farbanje" target="_blank" rel="noopener" class="ig-link"><svg class="ig-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</a>
+              <a href="https://www.instagram.com/profesionalno_farbanje" target="_blank" rel="noopener" class="ig-link"><svg class="ig-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram</a><br />
+              Beograd
             </address>
           </div>
         </div>
         <div class="footer__bottom">
-          <p>© <span class="js-year">2026</span> Profesionalno farbanje</p>
-          <p class="footer__links"><a href="politika-privatnosti.html">Politika privatnosti</a><a class="footer__admin" href="/admin/" rel="nofollow"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="11" x="4" y="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></g></svg>Administracija</a></p>
+          <p>© <span class="js-year">2026</span> Profarb</p>
+          <p class="footer__links"><a href="/politika-privatnosti.html">Politika privatnosti</a><a class="footer__admin" href="/admin/" rel="nofollow"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="11" x="4" y="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></g></svg>Administracija</a></p>
         </div>
       </div>
     </footer>

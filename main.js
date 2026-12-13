@@ -193,6 +193,13 @@
   var form = document.getElementById("contact-form");
   if (!form) return;
 
+  /* links from the service pages (upit.html?usluga=frontovi) preselect the matching choice */
+  try {
+    var wanted = new URLSearchParams(location.search).get("usluga");
+    var choice = wanted && form.querySelector('input[name="service"][data-usluga="' + wanted.replace(/[^a-z]/g, "") + '"]');
+    if (choice) choice.checked = true;
+  } catch (e) {}
+
   var status = document.getElementById("form-status");
   var submitBtn = form.querySelector(".form__submit");
   var nextBtn = form.querySelector(".wizard__next");

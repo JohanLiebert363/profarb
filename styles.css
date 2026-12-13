@@ -1,5 +1,5 @@
 /* =========================================================
-   Profesionalno farbanje — stylesheet
+   Profarb (Profesionalno farbanje) — stylesheet
    Palette: cream / sand / ink / deep green
    Type: Lora (display), Hanken Grotesk (text)
    ========================================================= */
@@ -1763,6 +1763,204 @@ p {
     flex: 1;
     min-width: 0;
   }
+}
+
+/* ---------- service pages ---------- */
+.wordmark small {
+  display: block;
+  margin-top: 0.2rem;
+  font: 600 0.62rem/1.2 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 0.5rem;
+}
+.crumbs a {
+  display: inline-block;
+  padding-block: 0.7rem; /* 44px touch target */
+  text-decoration: none;
+}
+.crumbs a:hover {
+  text-decoration: underline;
+}
+.crumbs a[aria-current="page"] {
+  color: var(--ink-soft);
+}
+.page-head {
+  padding-top: calc(var(--header-h) + clamp(1.5rem, 5vw, 3.5rem));
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--line);
+}
+.page-head h1 {
+  font-size: clamp(2.4rem, 5.4vw, 4.75rem);
+  max-width: 18ch;
+}
+.page-head .lead {
+  margin-top: 1.5rem;
+  max-width: 56ch;
+}
+.page-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: 2.25rem;
+}
+.prose {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+.prose + .prose {
+  padding-top: 0;
+}
+.prose__body {
+  max-width: 46rem;
+}
+.prose h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  max-width: none;
+  margin: 3rem 0 1rem;
+}
+.prose h2:first-child {
+  margin-top: 0;
+}
+.prose h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.6rem;
+}
+.prose p,
+.prose li {
+  color: var(--ink-soft);
+}
+.prose strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.prose p + p {
+  margin-top: 1rem;
+}
+.prose ul,
+.prose ol {
+  margin: 1rem 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.prose ul li {
+  padding-left: 1.25rem;
+  position: relative;
+}
+.prose ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 0.5rem;
+  height: 1px;
+  background: var(--ink);
+}
+.prose ol {
+  counter-reset: korak;
+}
+.prose ol li {
+  counter-increment: korak;
+  padding-left: 2.5rem;
+  position: relative;
+}
+.prose ol li::before {
+  content: counter(korak, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.compare > div {
+  padding: 1.5rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+}
+@media (max-width: 700px) {
+  .compare {
+    grid-template-columns: 1fr;
+  }
+}
+.faq {
+  border-top: 1px solid var(--line);
+}
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+.faq summary {
+  position: relative;
+  min-height: 44px;
+  padding: 1.15rem 2.5rem 1.15rem 0;
+  font: 500 clamp(1.1rem, 1.6vw, 1.3rem)/1.3 var(--serif);
+  cursor: pointer;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 0.25rem;
+  top: 1rem;
+  font: 400 1.5rem/1 var(--sans);
+  color: var(--accent);
+  transition: transform 0.3s var(--ease);
+}
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+.faq summary:hover {
+  color: var(--accent);
+}
+.faq details > div {
+  padding-bottom: 1.25rem;
+}
+.gal-cta__note {
+  margin: -1rem auto 2rem;
+  color: var(--ink-soft);
+}
+.gal-chapter__head p a {
+  color: inherit;
+}
+.service h3 a {
+  text-decoration: none;
+}
+.service h3 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.service__link {
+  grid-column: 2;
+  justify-self: start;
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding-block: 0.6rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--accent);
 }
 
 /* ---------- legal page ---------- */

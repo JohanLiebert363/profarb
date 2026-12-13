@@ -21,7 +21,7 @@ backend:
     uploadMedia: "Admin: otpremi {{path}}"
     deleteMedia: "Admin: obriši {{path}}"
 
-app_title: Profesionalno farbanje — administracija
+app_title: Profarb — administracija
 site_url: __SITE_URL__
 publish_mode: simple
 

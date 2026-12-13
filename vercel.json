@@ -5,7 +5,10 @@
   "outputDirectory": "dist",
   "redirects": [
     { "source": "/admin", "destination": "/admin/", "permanent": true },
-    { "source": "/admin/login", "destination": "/admin/login/", "permanent": true }
+    { "source": "/admin/login", "destination": "/admin/login/", "permanent": true },
+    { "source": "/farbanje-kuhinjskih-frontova", "destination": "/farbanje-kuhinjskih-frontova/", "permanent": true },
+    { "source": "/farbanje-medijapana", "destination": "/farbanje-medijapana/", "permanent": true },
+    { "source": "/restauracija-kuhinja", "destination": "/restauracija-kuhinja/", "permanent": true }
   ],
   "rewrites": [{ "source": "/api/github/:path*", "destination": "/api/github?path=:path*" }],
   "functions": { "api/github.js": { "maxDuration": 60 } },
