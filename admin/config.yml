@@ -25,6 +25,10 @@ app_title: Profesionalno farbanje — administracija
 site_url: __SITE_URL__
 publish_mode: simple
 
+# One simple editing column (no side-by-side preview); the photos themselves are the preview.
+editor:
+  preview: false
+
 media_folder: img/uploads
 public_folder: /img/uploads
 media_libraries:
@@ -42,8 +46,8 @@ media_libraries:
 
 collections:
   - name: slike
-    label: Slike
-    description: Fotografije na naslovnoj strani i u galeriji. Posle čuvanja sajt se osvežava za 1–2 minuta.
+    label: Fotografije
+    description: Izaberite stranicu. Fotografije se dodaju, brišu i premeštaju prevlačenjem. Posle čuvanja sajt se osvežava za 1–2 minuta.
     files:
       - name: galerija
         label: Galerija radova
@@ -51,31 +55,36 @@ collections:
         fields:
           - name: kategorije
             label: Kategorije
-            label_singular: kategorija
+            label_singular: kategoriju
             widget: list
             min: 1
             max: 20
             summary: "{{fields.naslov}}"
             fields:
               - name: naslov
-                label: Naslov
+                label: Naziv kategorije
                 widget: string
                 pattern: ['^.{1,80}$', 'Najviše 80 karaktera']
+              # Link anchor (galerija.html#kuhinje). Not shown in the panel: existing ones are kept
+              # as they are, and for a new category the build makes one from the name.
               - name: id
                 label: Oznaka za link
-                hint: "Samo mala slova bez kvačica, brojevi i crtice, npr. kuhinje ili vrata-enterijer. Koristi se u adresi: galerija.html#kuhinje"
-                widget: string
-                pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Samo mala slova (a–z), brojevi i crtice']
+                widget: hidden
+                required: false
               - name: podnaslov
-                label: Kratak opis
+                label: Kratak opis (nije obavezno)
                 widget: string
                 required: false
                 pattern: ['^.{0,160}$', 'Najviše 160 karaktera']
               - name: fotografije
                 label: Fotografije
-                label_singular: fotografija
+                label_singular: fotografiju
+                hint: Kliknite na fotografiju da je promenite. Prevucite je da promenite redosled.
                 widget: list
                 max: 200
+                collapsed: true
+                add_to_top: true
+                thumbnail: slika
                 summary: "{{fields.opis}}"
                 fields:
                   - name: slika
@@ -83,8 +92,8 @@ collections:
                     widget: image
                     choose_url: false
                   - name: opis
-                    label: Opis fotografije
-                    hint: Šta se vidi na slici. Prikazuje se ispod uvećane slike i čitaju ga čitači ekrana i Google.
+                    label: Šta se vidi na slici
+                    hint: Kratko, npr. „Bela kuhinja sa vitrinama”. Vidi se ispod uvećane slike i koristi ga Google.
                     widget: string
                     pattern: ['^.{3,160}$', 'Između 3 i 160 karaktera']
 
@@ -97,24 +106,29 @@ collections:
             widget: object
             fields:
               - { name: slika, label: Fotografija, widget: image, choose_url: false }
-              - { name: opis, label: Opis fotografije, widget: string, pattern: ['^.{3,160}$', 'Između 3 i 160 karaktera'] }
-              - { name: natpis, label: Natpis ispod, widget: string, pattern: ['^.{1,80}$', 'Najviše 80 karaktera'] }
+              - { name: opis, label: Šta se vidi na slici, widget: string, pattern: ['^.{3,160}$', 'Između 3 i 160 karaktera'] }
+              - { name: natpis, label: Natpis ispod fotografije, widget: string, pattern: ['^.{1,80}$', 'Najviše 80 karaktera'] }
           - name: izdvojeni_radovi
-            label: Izdvojeni radovi (tačno 4)
-            hint: Prva je visoka, druga široka, treća i četvrta su kvadratne.
+            label: Izdvojeni radovi (4 fotografije)
+            hint: Redom na sajtu — prva je visoka, druga široka, treća i četvrta su kvadratne. Kliknite na fotografiju da je promenite.
             label_singular: rad
             widget: list
             min: 4
             max: 4
+            allow_add: false
+            allow_remove: false
+            allow_duplicate: false
+            collapsed: true
+            thumbnail: slika
             summary: "{{fields.natpis}}"
             fields:
               - { name: slika, label: Fotografija, widget: image, choose_url: false }
-              - { name: opis, label: Opis fotografije, widget: string, pattern: ['^.{3,160}$', 'Između 3 i 160 karaktera'] }
-              - { name: natpis, label: Natpis ispod, widget: string, pattern: ['^.{1,80}$', 'Najviše 80 karaktera'] }
+              - { name: opis, label: Šta se vidi na slici, widget: string, pattern: ['^.{3,160}$', 'Između 3 i 160 karaktera'] }
+              - { name: natpis, label: Natpis ispod fotografije, widget: string, pattern: ['^.{1,80}$', 'Najviše 80 karaktera'] }
           - name: o_nama
             label: Fotografija u odeljku „O nama”
             widget: object
             fields:
               - { name: slika, label: Fotografija, widget: image, choose_url: false }
-              - { name: opis, label: Opis fotografije, widget: string, pattern: ['^.{3,160}$', 'Između 3 i 160 karaktera'] }
-              - { name: natpis, label: Natpis ispod, widget: string, pattern: ['^.{1,80}$', 'Najviše 80 karaktera'] }
+              - { name: opis, label: Šta se vidi na slici, widget: string, pattern: ['^.{3,160}$', 'Između 3 i 160 karaktera'] }
+              - { name: natpis, label: Natpis ispod fotografije, widget: string, pattern: ['^.{1,80}$', 'Najviše 80 karaktera'] }

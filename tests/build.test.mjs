@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, symlink, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { ContentError, esc, imagePath, parseGallery, parseHome, slug, srPhotos, text } from "../scripts/build.mjs";
+import { ContentError, esc, imagePath, parseGallery, parseHome, slug, slugFromTitle, srPhotos, text,
+  PUBLIC_PAGES, SOURCE_URL, applySeo, gaMeasurementId, publicUrl, robotsTxt, searchConsole, sitemapXml } from "../scripts/build.mjs";
 
 test("esc neutralises HTML", () => {
   assert.equal(esc(`"><script>alert('x')</script>&`), "&quot;&gt;&lt;script&gt;alert(&#39;x&#39;)&lt;/script&gt;&amp;");
@@ -73,4 +74,111 @@ test("parseHome needs exactly 4 featured works", () => {
   assert.ok(parseHome({ naslovna: p, izdvojeni_radovi: [p, p, p, p], o_nama: p }));
   assert.throws(() => parseHome({ naslovna: p, izdvojeni_radovi: [p, p, p], o_nama: p }), ContentError);
   assert.throws(() => parseHome({ izdvojeni_radovi: [p, p, p, p], o_nama: p }), ContentError);
+});
+
+test("a category without an id gets one from its name", () => {
+  assert.equal(slugFromTitle("Vrata i enterijer"), "vrata-i-enterijer");
+  assert.equal(slugFromTitle("Šank, đubrovnik & Žuto"), "sank-djubrovnik-zuto");
+  assert.equal(slugFromTitle("!!!"), "kategorija");
+  const photo = { slika: "/img/a.webp", opis: "Opis" };
+  const out = parseGallery({
+    kategorije: [
+      { id: "kuhinje", naslov: "Kuhinje", fotografije: [photo] },
+      { naslov: "Kuhinje", fotografije: [photo] },
+      { id: "", naslov: "Nova kategorija", fotografije: [photo] },
+    ],
+  });
+  assert.deepEqual(out.map((c) => c.id), ["kuhinje", "kuhinje-2", "nova-kategorija"]);
+});
+
+// ---------- SEO, crawlers, analytics ----------
+
+const src = (f) => readFile(new URL(`../${f}`, import.meta.url), "utf8");
+
+test("publicUrl: https SITE_URL, else the Vercel production domain, else profarb.vercel.app", () => {
+  assert.equal(publicUrl({ SITE_URL: "https://farbanje.rs/" }), "https://farbanje.rs");
+  assert.equal(publicUrl({ SITE_URL: "http://localhost:5600" }), SOURCE_URL);
+  assert.equal(publicUrl({ VERCEL_PROJECT_PRODUCTION_URL: "profarb.example.app" }), "https://profarb.example.app");
+  assert.equal(publicUrl({}), SOURCE_URL);
+});
+
+test("GA4 id and Search Console values are validated, never invented", () => {
+  assert.equal(gaMeasurementId({}), "");
+  assert.equal(gaMeasurementId({ GA_MEASUREMENT_ID: " G-AB12CD34EF " }), "G-AB12CD34EF");
+  for (const bad of ["UA-1234-1", "G-", "G-ab12", 'G-1234"><script>']) {
+    assert.throws(() => gaMeasurementId({ GA_MEASUREMENT_ID: bad }), Error, bad);
+  }
+  assert.deepEqual(searchConsole({}), { meta: "", file: "" });
+  assert.equal(searchConsole({ GOOGLE_SITE_VERIFICATION: "aBc_123-xyzXYZ0987" }).meta, "aBc_123-xyzXYZ0987");
+  assert.throws(() => searchConsole({ GOOGLE_SITE_VERIFICATION: '<meta name="x">' }));
+  assert.throws(() => searchConsole({ GOOGLE_SITE_VERIFICATION_FILE: "../index.html" }));
+});
+
+/** Parses robots.txt into groups of { agents, rules }. */
+function robotsGroups(txt) {
+  const groups = [];
+  let cur = null;
+  for (const line of txt.split("\n").map((l) => l.replace(/#.*/, "").trim()).filter(Boolean)) {
+    const [k, ...rest] = line.split(":");
+    const v = rest.join(":").trim();
+    if (/^user-agent$/i.test(k)) {
+      if (!cur || cur.rules.length) groups.push((cur = { agents: [], rules: [] }));
+      cur.agents.push(v);
+    } else if (/^(allow|disallow)$/i.test(k)) cur.rules.push(`${k.toLowerCase()} ${v}`);
+  }
+  return groups;
+}
+const rulesFor = (txt, agent) => robotsGroups(txt).find((g) => g.agents.includes(agent))?.rules;
+
+test("robots.txt: search crawlers allowed, private paths blocked in every group, training separate", () => {
+  const txt = robotsTxt("https://x.rs");
+  assert.match(txt, /^Sitemap: https:\/\/x\.rs\/sitemap\.xml$/m);
+  for (const bot of ["*", "Googlebot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"]) {
+    assert.deepEqual(rulesFor(txt, bot), ["allow /", "disallow /admin/", "disallow /api/"], bot);
+  }
+  for (const bot of ["GPTBot", "ClaudeBot", "Google-Extended", "CCBot"]) assert.deepEqual(rulesFor(txt, bot), ["disallow /"], bot);
+  const open = robotsTxt("https://x.rs", { aiTraining: true });
+  assert.deepEqual(rulesFor(open, "GPTBot"), ["allow /", "disallow /admin/", "disallow /api/"]);
+});
+
+test("sitemap lists exactly the public pages, absolute, escaped, no admin", () => {
+  const xml = sitemapXml("https://x.rs", PUBLIC_PAGES.map((p, i) => ({ ...p, lastmod: i ? "" : "2026-12-12T22:46:21+01:00" })));
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.deepEqual(locs, ["https://x.rs/", "https://x.rs/galerija.html", "https://x.rs/upit.html", "https://x.rs/politika-privatnosti.html"]);
+  assert.equal((xml.match(/<lastmod>/g) || []).length, 1);
+  assert.doesNotMatch(xml, /admin|api/);
+});
+
+test("every public page has its canonical URL, description, Open Graph and no noindex", async () => {
+  for (const p of PUBLIC_PAGES) {
+    const html = await src(p.file);
+    assert.ok(html.includes(`<link rel="canonical" href="${SOURCE_URL}${p.loc}" />`), p.file);
+    assert.ok(html.includes(`<meta property="og:url" content="${SOURCE_URL}${p.loc}" />`), p.file);
+    assert.match(html, /<meta name="description" content="[^"]{50,160}" \/>/, p.file);
+    assert.match(html, /<meta property="og:image" content="https:\/\/[^"]+" \/>/, p.file);
+    assert.doesNotMatch(html, /noindex/, p.file);
+  }
+  const ld = (await src("index.html")).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
+  const graph = JSON.parse(ld)["@graph"];
+  assert.equal(graph.find((n) => n["@type"] === "LocalBusiness").url, `${SOURCE_URL}/`);
+});
+
+test("applySeo swaps the URL and adds analytics / verification only when configured", async () => {
+  const home = await src("index.html");
+  const off = applySeo(home, "index.html", { base: "https://x.rs", ga: "", gscMeta: "" });
+  assert.ok(!off.includes(SOURCE_URL));
+  assert.ok(off.includes('<link rel="canonical" href="https://x.rs/" />'));
+  assert.doesNotMatch(off, /consent\.js|googletagmanager|google-site-verification/);
+
+  const on = applySeo(home, "index.html", { base: SOURCE_URL, ga: "G-AB12CD34EF", gscMeta: "tok_en1234567" });
+  assert.match(on, /<script src="consent\.js" data-ga-id="G-AB12CD34EF" defer><\/script>\n  <\/head>/);
+  assert.match(on, /<meta name="google-site-verification" content="tok_en1234567" \/>/);
+  assert.doesNotMatch(on, /googletagmanager/); // Google's script loads only from consent.js, after consent
+
+  const privacy = await src("politika-privatnosti.html");
+  const pOff = applySeo(privacy, "politika-privatnosti.html", { base: SOURCE_URL, ga: "", gscMeta: "" });
+  const pOn = applySeo(privacy, "politika-privatnosti.html", { base: SOURCE_URL, ga: "G-AB12CD34EF", gscMeta: "" });
+  assert.match(pOff, /8\. Kolačići i analitika/);
+  assert.doesNotMatch(pOff, /Google Analytics je aktiviran/);
+  assert.match(pOn, /8\. Kolačići i analitika[\s\S]*Google Analytics je aktiviran[\s\S]*9\. Pravni osnov/);
 });
