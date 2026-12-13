@@ -83,6 +83,68 @@
     });
   }
 
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  /* ---------- animate in on every page ----------
+     Blocks the HTML doesn't mark (gallery photos, service pages, footer…) get .reveal here,
+     so the CMS-generated markup stays untouched. */
+  document
+    .querySelectorAll(
+      ".gal-item, .gal-chapter__head, .gal-head > *, .gal-index, .gal-cta > *, .page-head > *, " +
+        ".prose__body > *, .faq > *, .compare, .legal__body > *, .wizard__intro, .footer__top > *, .footer__bottom",
+    )
+    .forEach(function (el) {
+      if (!el.classList.contains("reveal") && !el.parentElement.closest(".reveal")) el.classList.add("reveal");
+    });
+  /* a short stagger between neighbours that come into view together */
+  document.querySelectorAll(".reveal").forEach(function (el) {
+    var i = 0;
+    for (var s = el.previousElementSibling; s; s = s.previousElementSibling) {
+      if (s.classList.contains("reveal")) i++;
+    }
+    el.style.setProperty("--i", i % 5);
+  });
+
+  /* ---------- hero: slow parallax on the background photo ---------- */
+  var heroMedia = document.querySelector(".hero__media");
+  if (heroMedia) {
+    var ticking = false;
+    var parallax = function () {
+      ticking = false;
+      var y = Math.min(window.scrollY, window.innerHeight * 1.2);
+      heroMedia.style.transform = "translate3d(0," + (y * 0.28).toFixed(1) + "px,0)";
+    };
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(parallax);
+        }
+      },
+      { passive: true },
+    );
+    parallax();
+  }
+
+  /* ---------- photos tilt slightly toward the pointer ---------- */
+  document.querySelectorAll(".photo-btn").forEach(function (btn) {
+    btn.addEventListener("pointermove", function (e) {
+      if (!finePointer.matches) return;
+      var r = btn.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      btn.style.setProperty("--ry", (x * 6).toFixed(2) + "deg");
+      btn.style.setProperty("--rx", (-y * 6).toFixed(2) + "deg");
+      btn.style.setProperty("--mx", ((x + 0.5) * 100).toFixed(1) + "%");
+      btn.style.setProperty("--my", ((y + 0.5) * 100).toFixed(1) + "%");
+    });
+    btn.addEventListener("pointerleave", function () {
+      btn.style.removeProperty("--rx");
+      btn.style.removeProperty("--ry");
+    });
+  });
+
   /* ---------- scroll reveal ---------- */
   var items = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
@@ -126,6 +188,10 @@
       if (t) new Image().src = t.dataset.full;
     };
     var show = function (i) {
+      /* slide the new photo in from the side it comes from */
+      boxImg.classList.remove("is-from-left", "is-from-right", "is-entering");
+      void boxImg.offsetWidth;
+      boxImg.classList.add(i > current ? "is-from-right" : i < current ? "is-from-left" : "is-entering");
       current = (i + triggers.length) % triggers.length;
       var btn = triggers[current];
       boxImg.src = btn.dataset.full;
@@ -141,6 +207,7 @@
 
     triggers.forEach(function (btn, i) {
       btn.addEventListener("click", function () {
+        current = i; /* opening zooms in instead of sliding */
         show(i);
         if (typeof box.showModal === "function") box.showModal();
         else box.setAttribute("open", "");
