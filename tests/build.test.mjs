@@ -76,6 +76,20 @@ test("parseHome needs exactly 4 featured works", () => {
   assert.throws(() => parseHome({ izdvojeni_radovi: [p, p, p, p], o_nama: p }), ContentError);
 });
 
+test("parseHome: before/after pairs are optional, complete and limited", () => {
+  const p = { slika: "/img/a.webp", opis: "Opis", natpis: "Natpis" };
+  const base = { naslovna: p, izdvojeni_radovi: [p, p, p, p], o_nama: p };
+  assert.deepEqual(parseHome(base).preIPosle, []);
+  const pair = { pre: "/img/a.webp", posle: "/img/b.webp", opis: "  Komoda   pre i posle " };
+  const out = parseHome({ ...base, pre_i_posle: [pair] }).preIPosle;
+  assert.equal(out.length, 1);
+  assert.equal(out[0].opis, "Komoda pre i posle");
+  assert.throws(() => parseHome({ ...base, pre_i_posle: "x" }), ContentError);
+  assert.throws(() => parseHome({ ...base, pre_i_posle: [{ ...pair, posle: "" }] }), /both photos/);
+  assert.throws(() => parseHome({ ...base, pre_i_posle: [{ ...pair, opis: "" }] }), ContentError);
+  assert.throws(() => parseHome({ ...base, pre_i_posle: Array(7).fill(pair) }), /at most 6/);
+});
+
 test("a category without an id gets one from its name", () => {
   assert.equal(slugFromTitle("Vrata i enterijer"), "vrata-i-enterijer");
   assert.equal(slugFromTitle("Šank, đubrovnik & Žuto"), "sank-djubrovnik-zuto");
@@ -149,6 +163,8 @@ test("sitemap lists exactly the public pages, absolute, escaped, no admin", () =
     "https://x.rs/farbanje-kuhinjskih-frontova/",
     "https://x.rs/farbanje-medijapana/",
     "https://x.rs/restauracija-kuhinja/",
+    "https://x.rs/farbanje-namestaja/",
+    "https://x.rs/farbanje-vrata/",
     "https://x.rs/galerija.html",
     "https://x.rs/upit.html",
     "https://x.rs/politika-privatnosti.html",

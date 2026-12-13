@@ -70,6 +70,18 @@
                 "itemOffered": {
                   "@id": "https://profarb.vercel.app/restauracija-kuhinja/#usluga"
                 }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@id": "https://profarb.vercel.app/farbanje-namestaja/#usluga"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@id": "https://profarb.vercel.app/farbanje-vrata/#usluga"
+                }
               }
             ]
           },
@@ -228,13 +240,15 @@
           </li>
           <li class="service reveal">
             <span class="service__no">04</span>
-            <h3>Farbanje i obnova nameštaja</h3>
+            <h3><a href="/farbanje-namestaja/">Farbanje i obnova nameštaja</a></h3>
             <p>Komode, ormari, vitrine, stolovi i kreveti. Skidanje starog sloja, popravka oštećenja, brušenje i novi završni sloj.</p>
+            <a class="service__link" href="/farbanje-namestaja/">Više o farbanju nameštaja</a>
           </li>
           <li class="service reveal">
             <span class="service__no">05</span>
-            <h3>Vrata i unutrašnja stolarija</h3>
+            <h3><a href="/farbanje-vrata/">Vrata i unutrašnja stolarija</a></h3>
             <p>Farbanje sobnih vrata, štokova i drugih drvenih elemenata u prostoru.</p>
+            <a class="service__link" href="/farbanje-vrata/">Više o farbanju vrata</a>
           </li>
         </ol>
       </section>
@@ -278,6 +292,7 @@
             </div>
           <!-- /cms:izdvojeni-radovi -->
           </div>
+          <!-- cms:pre-i-posle --><!-- /cms:pre-i-posle -->
           <div class="work__foot reveal">
             <p>Novi radovi se redovno objavljuju na
               <a href="https://www.instagram.com/profesionalno_farbanje" target="_blank" rel="noopener" class="ig-link"><svg class="ig-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>Instagram profilu</a>.</p>
@@ -286,10 +301,49 @@
         </div>
       </section>
 
+      <section class="finish section wrap" id="zavrsna-obrada" aria-labelledby="finish-h">
+        <div class="finish__text reveal">
+          <p class="eyebrow">03 — Završna obrada</p>
+          <h2 id="finish-h">Mat ili <em>visoki sjaj?</em></h2>
+          <p class="lead">Isprobajte kako isti front izgleda u drugoj boji i sa drugim stepenom sjaja.</p>
+          <form class="finish__form" action="#" aria-label="Izbor završne obrade">
+            <fieldset class="finish__group">
+              <legend>Sjaj</legend>
+              <div class="finish__chips">
+                <label class="finish__chip"><input type="radio" name="sjaj" value="mat" checked /><span>Mat</span></label>
+                <label class="finish__chip"><input type="radio" name="sjaj" value="sjaj" /><span>Visoki sjaj</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="finish__group">
+              <legend>Boja <span class="finish__color-name">Bela</span></legend>
+              <div class="finish__swatches">
+                <label class="swatch swatch--bela" title="Bela"><input type="radio" name="boja" value="bela" data-naziv="Bela" checked /><span class="visually-hidden">Bela</span></label>
+                <label class="swatch swatch--krem" title="Krem"><input type="radio" name="boja" value="krem" data-naziv="Krem" /><span class="visually-hidden">Krem</span></label>
+                <label class="swatch swatch--siva" title="Siva"><input type="radio" name="boja" value="siva" data-naziv="Siva" /><span class="visually-hidden">Siva</span></label>
+                <label class="swatch swatch--zelena" title="Zelena"><input type="radio" name="boja" value="zelena" data-naziv="Zelena" /><span class="visually-hidden">Zelena</span></label>
+                <label class="swatch swatch--plava" title="Tamnoplava"><input type="radio" name="boja" value="plava" data-naziv="Tamnoplava" /><span class="visually-hidden">Tamnoplava</span></label>
+                <label class="swatch swatch--bordo" title="Bordo"><input type="radio" name="boja" value="bordo" data-naziv="Bordo" /><span class="visually-hidden">Bordo</span></label>
+                <label class="swatch swatch--crna" title="Crna"><input type="radio" name="boja" value="crna" data-naziv="Crna" /><span class="visually-hidden">Crna</span></label>
+              </div>
+            </fieldset>
+          </form>
+          <p class="finish__desc finish__desc--mat">Mat: smirena površina bez odsjaja. Manje ističe sitne neravnine i dobro se uklapa uz drvo, kamen i tamne radne ploče.</p>
+          <p class="finish__desc finish__desc--sjaj">Visoki sjaj: površina ogleda svetlo i prostor, pa se na njoj vidi i najmanja neravnina. Zato traži najviše pažnje u pripremi.</p>
+          <p class="finish__note">Boje su samo primer. Boju birate vi: ako niste sigurni, pošaljite naziv boje ili fotografiju primera uz <a href="/upit.html">upit</a>.</p>
+        </div>
+        <div class="finish__stage reveal" aria-hidden="true">
+          <div class="cabinet">
+            <div class="cabinet__front cabinet__front--drawer"><span class="cabinet__handle"></span></div>
+            <div class="cabinet__front cabinet__front--left"><span class="cabinet__handle"></span></div>
+            <div class="cabinet__front cabinet__front--right"><span class="cabinet__handle"></span></div>
+          </div>
+          <div class="cabinet__floor"></div>
+        </div>
+      </section>
       <section class="process section wrap" id="proces" aria-labelledby="proces-h">
         <div class="section-head reveal">
           <div>
-            <p class="eyebrow">03 — Proces</p>
+            <p class="eyebrow">04 — Proces</p>
             <h2 id="proces-h">Priprema je <em>pola posla.</em></h2>
             <p class="lead">Od prvog upita do završenog posla, u pet jasnih koraka.</p>
           </div>
@@ -332,7 +386,7 @@
           </figure>
           <!-- /cms:o-nama -->
           <div class="about__text reveal">
-            <p class="eyebrow">04 — O nama</p>
+            <p class="eyebrow">05 — O nama</p>
             <h2 id="o-nama-h">Posao se vidi u detaljima.</h2>
             <p class="lead">
               Iza Profarba stoji porodični tim koji je sa vama od prve
@@ -352,7 +406,7 @@
       <section class="contact section" id="kontakt" aria-labelledby="kontakt-h">
         <div class="contact__grid wrap">
           <div class="contact__intro reveal">
-            <p class="eyebrow">05 — Kontakt</p>
+            <p class="eyebrow">06 — Kontakt</p>
             <h2 id="kontakt-h">Recite nam šta farbamo.</h2>
             <p class="lead">
               Opišite kuhinju, komad nameštaja ili vrata i javićemo vam se sa
@@ -387,6 +441,8 @@
               <li><a href="/farbanje-kuhinjskih-frontova/">Farbanje kuhinjskih frontova</a></li>
               <li><a href="/farbanje-medijapana/">Farbanje medijapana</a></li>
               <li><a href="/restauracija-kuhinja/">Restauracija kuhinja</a></li>
+              <li><a href="/farbanje-namestaja/">Farbanje nameštaja</a></li>
+              <li><a href="/farbanje-vrata/">Farbanje vrata</a></li>
               <li><a href="/galerija.html">Galerija radova</a></li>
               <li><a href="/farbanje-kuhinjskih-frontova/#pitanja">Česta pitanja</a></li>
               <li><a href="/upit.html">Zatražite ponudu</a></li>

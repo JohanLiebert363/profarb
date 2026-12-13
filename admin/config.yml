@@ -144,6 +144,21 @@ collections:
               - { name: slika, label: Fotografija, widget: image, choose_url: false }
               - { name: opis, label: Šta se vidi na slici, widget: string, pattern: ['^.{3,160}$', 'Između 3 i 160 karaktera'] }
               - { name: natpis, label: Natpis ispod fotografije, widget: string, pattern: ['^.{1,80}$', 'Najviše 80 karaktera'] }
+          - name: pre_i_posle
+            label: Pre i posle (nije obavezno)
+            hint: Parovi fotografija istog komada pre i posle farbanja. Na naslovnoj strani, ispod izdvojenih radova, prikazuju se sa klizačem. Bez parova se taj deo ne prikazuje. Najbolje izgleda kada su obe fotografije snimljene iz istog ugla i istog formata.
+            label_singular: par
+            widget: list
+            required: false
+            min: 0
+            max: 6
+            collapsed: true
+            thumbnail: posle
+            summary: "{{fields.opis}}"
+            fields:
+              - { name: pre, label: Fotografija pre, widget: image, choose_url: false }
+              - { name: posle, label: Fotografija posle, widget: image, choose_url: false }
+              - { name: opis, label: Šta se vidi na fotografijama, widget: string, pattern: ['^.{3,160}$', 'Između 3 i 160 karaktera'] }
           - name: o_nama
             label: Fotografija u odeljku „O nama”
             widget: object

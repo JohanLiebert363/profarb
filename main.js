@@ -168,6 +168,81 @@
     });
   }
 
+  /* ---------- before / after sliders ---------- */
+  document.querySelectorAll(".ba").forEach(function (ba) {
+    var range = ba.querySelector(".ba__range");
+    if (!range) return;
+    var set = function (v) {
+      ba.style.setProperty("--pos", v + "%");
+    };
+    range.addEventListener("input", function () {
+      set(range.value);
+    });
+    set(range.value);
+    /* the first time it comes into view, the handle sweeps once to show it can be moved */
+    if (!("IntersectionObserver" in window)) return;
+    var seen = new IntersectionObserver(
+      function (entries) {
+        if (!entries[0].isIntersecting) return;
+        seen.disconnect();
+        var start = null;
+        var touched = false;
+        range.addEventListener("pointerdown", function () {
+          touched = true;
+        });
+        var step = function (t) {
+          if (touched) return;
+          if (start === null) start = t;
+          var p = Math.min((t - start) / 1800, 1);
+          var v = 50 + Math.sin(p * Math.PI * 2) * 22 * (1 - p);
+          set(v.toFixed(1));
+          if (p < 1) requestAnimationFrame(step);
+          else set(range.value);
+        };
+        setTimeout(function () {
+          requestAnimationFrame(step);
+        }, 700);
+      },
+      { threshold: 0.6 },
+    );
+    seen.observe(ba);
+  });
+
+  /* ---------- finish picker: name the colour, bounce the cabinet on a change ---------- */
+  var finish = document.querySelector(".finish__form");
+  if (finish) {
+    var colorName = finish.querySelector(".finish__color-name");
+    var cabinet = document.querySelector(".cabinet");
+    finish.addEventListener("submit", function (e) {
+      e.preventDefault();
+    });
+    finish.addEventListener("change", function (e) {
+      if (e.target.name === "boja" && colorName) colorName.textContent = e.target.getAttribute("data-naziv");
+      if (cabinet) {
+        cabinet.classList.remove("is-changing");
+        void cabinet.offsetWidth;
+        cabinet.classList.add("is-changing");
+      }
+    });
+  }
+
+  /* ---------- call button on phones (not on the enquiry form, where it would cover the buttons) ---------- */
+  if (!document.getElementById("contact-form")) {
+    var fab = document.createElement("a");
+    fab.className = "call-fab is-hidden";
+    fab.href = "tel:+381616115567";
+    fab.setAttribute("aria-label", "Pozovite nas: +381 61 6115 567");
+    fab.innerHTML =
+      '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span>Pozovite</span>';
+    document.body.appendChild(fab);
+    /* shows once the visitor starts scrolling, so it doesn't sit over the hero */
+    var toggleFab = function () {
+      fab.classList.toggle("is-hidden", window.scrollY < 240);
+    };
+    toggleFab();
+    window.addEventListener("scroll", toggleFab, { passive: true });
+  }
+
   /* ---------- lightbox (with previous / next) ---------- */
   var box = document.getElementById("lightbox");
   var triggers = Array.prototype.slice.call(document.querySelectorAll("[data-full]"));

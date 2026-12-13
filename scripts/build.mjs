@@ -25,6 +25,7 @@ const LIMITS = {
   text: 200,
   categories: 20,
   photosPerCategory: 200,
+  beforeAfter: 6,
   fileBytes: 30 * 1024 * 1024,
   inputPixels: 60_000_000,
 };
@@ -217,10 +218,20 @@ export function parseHome(data) {
   if (!Array.isArray(data.izdvojeni_radovi) || data.izdvojeni_radovi.length !== 4) {
     fail("pocetna › izdvojeni_radovi", "must have exactly 4 photos");
   }
+  // optional pairs of the same piece before and after, shown with a slider under "Radovi"
+  const pairs = data.pre_i_posle ?? [];
+  if (!Array.isArray(pairs)) fail("pocetna › pre_i_posle", "must be a list");
+  if (pairs.length > LIMITS.beforeAfter) fail("pocetna › pre_i_posle", `at most ${LIMITS.beforeAfter} pairs`);
   return {
     naslovna: one(data.naslovna, "pocetna › naslovna"),
     radovi: data.izdvojeni_radovi.map((p, i) => one(p, `pocetna › izdvojeni rad ${i + 1}`)),
     oNama: one(data.o_nama, "pocetna › o_nama"),
+    preIPosle: pairs.map((p, i) => {
+      const w = `pocetna › pre i posle ${i + 1}`;
+      if (!p || typeof p !== "object") fail(w, "must be an object");
+      if (!p.pre || !p.posle) fail(w, "needs both photos (pre and posle)");
+      return { pre: p.pre, posle: p.posle, opis: text(p.opis, `${w} › opis`), where: w };
+    }),
   };
 }
 
@@ -295,6 +306,8 @@ export const SERVICE_PHOTOS = {
   "farbanje-kuhinjskih-frontova/index.html": { title: "Kuhinje sa farbanim frontovima", from: ["kuhinje"], max: 6 },
   "farbanje-medijapana/index.html": { title: "Frontovi i ploče u visokom sjaju", from: ["visoki-sjaj", "kuhinje"], match: /front|ploč/i, max: 6 },
   "restauracija-kuhinja/index.html": { title: "Obnovljene kuhinje i elementi", from: ["kuhinje"], skip: 6, max: 6 },
+  "farbanje-namestaja/index.html": { title: "Farban i obnovljen nameštaj", from: ["namestaj"], max: 9 },
+  "farbanje-vrata/index.html": { title: "Vrata i drugi elementi prostora", from: ["vrata-enterijer"], max: 6 },
 };
 
 export function pickServicePhotos(cats, cfg) {
@@ -370,7 +383,41 @@ async function renderHome(html, home, total) {
     `            <figcaption>${esc(home.oNama.natpis)}</figcaption>\n` +
     `          </figure>\n          `;
 
+  // before/after sliders: the "posle" photo underneath, the "pre" photo on top, cut at the handle.
+  // Without pairs the whole block is left out.
+  let pairs = "";
+  if (home.preIPosle.length) {
+    let items = "";
+    for (const p of home.preIPosle) {
+      const pre = await variants(p.pre, [640, 1280], `${p.where} › pre`);
+      const posle = await variants(p.posle, [640, 1280], `${p.where} › posle`);
+      const img = (v, cls, alt) =>
+        `                <img class="ba__img ${cls}" src="${v[0].src}" srcset="${srcset(v)}" sizes="(min-width: 760px) 46vw, 100vw" width="${v[v.length - 1].w}" height="${v[v.length - 1].h}" alt="${esc(alt)}" loading="lazy" decoding="async" />\n`;
+      items +=
+        `            <figure class="ba reveal">\n` +
+        `              <div class="ba__frame">\n` +
+        img(posle, "ba__img--posle", `Posle: ${p.opis}`) +
+        img(pre, "ba__img--pre", `Pre: ${p.opis}`) +
+        `                <span class="ba__tag ba__tag--pre" aria-hidden="true">Pre</span>\n` +
+        `                <span class="ba__tag ba__tag--posle" aria-hidden="true">Posle</span>\n` +
+        `                <span class="ba__handle" aria-hidden="true"></span>\n` +
+        `                <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Pre i posle: ${esc(p.opis)}. Pomerite ulevo za fotografiju posle, udesno za fotografiju pre." />\n` +
+        `              </div>\n` +
+        `              <figcaption>${esc(p.opis)}</figcaption>\n` +
+        `            </figure>\n`;
+    }
+    pairs =
+      `\n          <section class="ba-section" aria-labelledby="pre-posle-h">\n` +
+      `            <div class="ba-section__head reveal">\n` +
+      `              <h3 id="pre-posle-h">Pre i posle</h3>\n` +
+      `              <p>Prevucite preko fotografije da vidite razliku.</p>\n` +
+      `            </div>\n` +
+      `            <div class="ba-list">\n${items}            </div>\n` +
+      `          </section>\n          `;
+  }
+
   html = replaceBlock(html, "naslovna", hero, "index.html");
+  html = replaceBlock(html, "pre-i-posle", pairs, "index.html");
   html = replaceBlock(html, "izdvojeni-radovi", work, "index.html");
   html = replaceBlock(html, "o-nama", about, "index.html");
   return replaceBlock(html, "ukupno", String(total), "index.html");
@@ -387,6 +434,8 @@ export const PUBLIC_PAGES = [
   { file: "farbanje-kuhinjskih-frontova/index.html", loc: "/farbanje-kuhinjskih-frontova/", deps: ["content/galerija.json"] },
   { file: "farbanje-medijapana/index.html", loc: "/farbanje-medijapana/", deps: ["content/galerija.json"] },
   { file: "restauracija-kuhinja/index.html", loc: "/restauracija-kuhinja/", deps: ["content/galerija.json"] },
+  { file: "farbanje-namestaja/index.html", loc: "/farbanje-namestaja/", deps: ["content/galerija.json"] },
+  { file: "farbanje-vrata/index.html", loc: "/farbanje-vrata/", deps: ["content/galerija.json"] },
   { file: "galerija.html", loc: "/galerija.html", deps: ["content/galerija.json"] },
   { file: "upit.html", loc: "/upit.html", deps: [] },
   { file: "politika-privatnosti.html", loc: "/politika-privatnosti.html", deps: [] },
